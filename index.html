@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Гранат — кафе</title>
+<meta name="claude:search" content="Мобильное приложение кафе для заказа еды и напитков: меню по категориям с поиском, избранное, корзина, оформление заказа в зале, с собой или с доставкой, и история заказов со статусом. Тёплые гранатовые и шафрановые цвета, нарисованные блюда, нижняя навигация как в приложении доставки.">
+<meta name="theme-color" content="#8e1b2c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: тёплое, гостеприимное, как хозяин чайханы — коротко и вкусно.
+   IDEA: дастархан — расписное блюдо-ляган, на котором раскладывают угощения.
+   PICTURE: большой ляган с пловом и чайник в шапке; каждое блюдо нарисовано.
+   COLOUR and TYPE: гранат #8e1b2c ведёт, шафран #f2b632 поддерживает, бирюза изразцов #1f8a8a — акцент; Unbounded + Manrope.
+   LAYOUT: колонка приложения до 560px, липкие категории, корзина снизу, нижние вкладки. */
+:root{color-scheme:light dark;--bg:light-dark(#fbf3e8,#1a0f11);--card:light-dark(#fff,#2a181b);--ink:light-dark(#2a1215,#f7e9e2);--mute:light-dark(#7d6263,#b99c9c);--line:light-dark(#efdccb,#3d2629);--red:#8e1b2c;--red2:light-dark(#8e1b2c,#e0566a);--saf:#f2b632;--tea:#1f8a8a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px}
+:focus-visible{outline:3px solid var(--saf);outline-offset:2px}
+.app{max-width:560px;margin:0 auto;padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+.top{background:var(--red);color:#fff6ec;padding:calc(18px + env(safe-area-inset-top)) 18px 0;position:relative;overflow:hidden}
+.top .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.top h1{font-size:32px;font-weight:800}
+.open{font-size:13px;background:rgba(255,255,255,.14);padding:6px 10px;border-radius:99px;white-space:nowrap}
+.open b{color:#9ff0c8}
+.sub{margin:6px 0 0;opacity:.85;font-size:15px}
+.hero{display:block;width:100%;height:auto;margin-top:6px}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:14px 16px 0;background:var(--card);padding:5px;border-radius:16px;border:1px solid var(--line)}
+.modes button{border-radius:12px;font-weight:600;font-size:15px}
+.modes button[aria-pressed=true]{background:var(--red);color:#fff}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 8px}
+.search{display:block;margin:0 16px 10px;width:calc(100% - 32px);height:46px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-size:16px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 16px;scrollbar-width:none}
+.chips button{flex:none;padding:0 16px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:15px;white-space:nowrap}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sec{padding:8px 16px}
+.sec h2{font-size:20px;margin:16px 0 10px}
+.item{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:10px;margin-bottom:10px}
+.pic{width:96px;height:96px;border-radius:16px;background:light-dark(#f6e4d2,#3a2226);display:grid;place-items:center;border:0;padding:0}
+.pic svg{width:86px;height:86px}
+.item h3{font:800 16px/1.25 Manrope,sans-serif;display:flex;gap:6px;align-items:start;justify-content:space-between}
+.item p{margin:2px 0 8px;font-size:14px;color:var(--mute);line-height:1.35}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.price{font-weight:800;white-space:nowrap}
+.tag{font-size:12px;font-weight:800;color:var(--tea);white-space:nowrap}
+.heart{min-height:32px;width:32px;margin:-6px -4px 0 0;flex:none;font-size:20px;color:var(--mute);line-height:1}
+.heart[aria-pressed=true]{color:#d8334a}
+.add{background:var(--saf);color:#2a1215;border-radius:12px;padding:0 16px;font-weight:800;white-space:nowrap}
+.step{display:flex;align-items:center;background:var(--saf);color:#2a1215;border-radius:12px;font-weight:800}
+.step button{width:40px}.step span{min-width:22px;text-align:center}
+.empty{text-align:center;color:var(--mute);padding:40px 16px}
+.cartbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(72px + env(safe-area-inset-bottom));width:min(528px,calc(100% - 32px));background:var(--red);color:#fff;border-radius:18px;display:flex;justify-content:space-between;align-items:center;padding:0 18px;min-height:56px;font-weight:800;box-shadow:0 10px 30px rgba(80,10,20,.35);z-index:8}
+.cartbar[hidden]{display:none}
+.nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom);z-index:9}
+.nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;font-weight:600;color:var(--mute);min-height:62px}
+.nav button svg{width:24px;height:24px}
+.nav button[aria-current=page]{color:var(--red2)}
+.nav i{font-style:normal;background:var(--red);color:#fff;border-radius:99px;font-size:11px;padding:0 6px;margin-left:2px}
+.sheet{position:fixed;inset:0;z-index:20;display:none}
+.sheet.on{display:block}
+.sheet .dim{position:absolute;inset:0;background:rgba(20,5,8,.5)}
+.panel{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(560px,100%);max-height:92vh;overflow:auto;background:var(--bg);border-radius:24px 24px 0 0;padding:10px 18px calc(20px + env(safe-area-inset-bottom));animation:up .25s ease}
+@keyframes up{from{transform:translate(-50%,40px);opacity:.4}}
+@media(prefers-reduced-motion:reduce){.panel{animation:none}}
+.grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 12px}
+.panel h2{font-size:22px;margin-bottom:12px}
+.big{background:light-dark(#f6e4d2,#3a2226);border-radius:20px;display:grid;place-items:center;height:210px;margin-bottom:14px}
+.big svg{width:190px;height:190px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.opts button{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:0 14px;font-weight:600}
+.opts button[aria-pressed=true]{border-color:var(--red2);box-shadow:inset 0 0 0 1px var(--red2)}
+.wide{width:100%;background:var(--red);color:#fff;border-radius:16px;font-weight:800;font-size:17px;min-height:54px;margin-top:8px}
+.wide:disabled{opacity:.45}
+.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.line small{display:block;color:var(--mute)}
+.sum{display:flex;justify-content:space-between;padding:4px 0;color:var(--mute)}
+.sum b{color:var(--ink);white-space:nowrap}
+.sum.total{font-size:19px;color:var(--ink);font-weight:800;padding-top:10px}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+.in{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:10px 12px;font-size:16px}
+.err{color:#d8334a;font-size:14px;min-height:20px;margin-top:6px}
+.order{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;margin-bottom:12px}
+.order header{display:flex;justify-content:space-between;gap:10px;font-weight:800}
+.track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:12px 0 6px}
+.track span{height:6px;border-radius:9px;background:var(--line)}
+.track span.d{background:var(--tea)}
+.st{font-weight:800;color:var(--tea)}
+.note{font-size:13px;color:var(--mute);text-align:center;margin:18px 16px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(140px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);border-radius:14px;padding:6px 6px 6px 16px;display:none;align-items:center;gap:12px;z-index:30;font-weight:600;width:max-content;max-width:calc(100% - 32px)}
+.toast.on{display:flex}
+.toast button{color:var(--saf);font-weight:800;padding:0 12px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="gRice" cx=".4" cy=".35"><stop offset="0" stop-color="#ffd98a"/><stop offset="1" stop-color="#d9902e"/></radialGradient>
+<linearGradient id="gPlate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fb3b0"/><stop offset="1" stop-color="#16615f"/></linearGradient>
+<linearGradient id="gDough" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c77a"/><stop offset="1" stop-color="#b8692a"/></linearGradient>
+<linearGradient id="gCup" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9d2cc"/></linearGradient>
+</defs></svg>
+
+<div class="app">
+  <header class="top">
+    <div class="row"><h1>Гранат</h1><span class="open" id="open"></span></div>
+    <p class="sub">Плов, самса из тандыра и чай. Улица Рудаки, 15</p>
+    <svg class="hero" viewBox="0 0 400 150" aria-hidden="true">
+      <ellipse cx="170" cy="138" rx="150" ry="16" fill="#5e0f1c"/>
+      <ellipse cx="170" cy="118" rx="140" ry="34" fill="url(#gPlate)"/>
+      <ellipse cx="170" cy="112" rx="118" ry="24" fill="#f2efe6"/>
+      <path d="M70 112c10-46 190-46 200 0z" fill="url(#gRice)"/>
+      <g fill="#e2672b"><rect x="110" y="84" width="40" height="5" rx="2" transform="rotate(-18 130 86)"/><rect x="180" y="80" width="44" height="5" rx="2" transform="rotate(14 200 82)"/><rect x="150" y="96" width="38" height="5" rx="2"/></g>
+      <g fill="#7a3a22"><circle cx="150" cy="76" r="11"/><circle cx="178" cy="72" r="12"/><circle cx="198" cy="92" r="9"/></g>
+      <circle cx="166" cy="70" r="8" fill="#fbf3e8"/><circle cx="160" cy="68" r="2" fill="#fff"/>
+      <g transform="translate(300 40)"><ellipse cx="40" cy="98" rx="46" ry="8" fill="#5e0f1c"/><path d="M6 50c0-30 68-30 68 0v30c0 14-68 14-68 0z" fill="#fbf3e8"/><path d="M6 64h68" stroke="#1f8a8a" stroke-width="8"/><path d="M74 54c22-4 24 16 8 26" fill="none" stroke="#fbf3e8" stroke-width="7"/><path d="M8 56c-18-6-28-16-30-24" fill="none" stroke="#fbf3e8" stroke-width="7" stroke-linecap="round"/><ellipse cx="40" cy="26" rx="18" ry="6" fill="#f2b632"/><circle cx="40" cy="18" r="6" fill="#f2b632"/></g>
+    </svg>
+  </header>
+
+  <main id="view"></main>
+  <p class="note">Меню, цены и статусы заказов — пример. Заказ сохраняется на этом телефоне.</p>
+</div>
+
+<button class="cartbar" id="cartbar" hidden><span id="cbCount"></span><span id="cbSum"></span></button>
+
+<nav class="nav" aria-label="Разделы">
+  <button data-tab="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11h16a8 8 0 0 1-16 0zM3 21h18M12 3v4"/></svg>Меню</button>
+  <button data-tab="favs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>Избранное</button>
+  <button data-tab="orders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg><span>Заказы<i id="ordN" hidden></i></span></button>
+</nav>
+
+<div class="sheet" id="sheet"><div class="dim" id="dim"></div><div class="panel" role="dialog" aria-modal="true" id="panel"></div></div>
+<div class="toast" id="toast"><span id="tMsg"></span><button id="tUndo">Вернуть</button></div>
+
+<script>
+{
+const CUR='смн';
+const CATS=[['hot','Горячее'],['bake','Выпечка'],['soup','Супы'],['salad','Салаты'],['drink','Напитки'],['sweet','Десерты']];
+const M=[
+ {id:'p1',c:'hot',n:'Плов праздничный',d:'Рис девзира, баранина, жёлтая морковь, нут, перепелиное яйцо',p:48,a:'plov',hit:1,o:[['1 порция',0],['1,5 порции',22]]},
+ {id:'p2',c:'hot',n:'Шашлык из баранины',d:'Три шампура, маринованный лук, лаваш',p:62,a:'kebab',o:[['3 шампура',0],['5 шампуров',38]]},
+ {id:'p3',c:'hot',n:'Манты',d:'Пять штук, тыква и говядина, сметана',p:38,a:'manti'},
+ {id:'p4',c:'hot',n:'Лагман жареный',d:'Тянутая лапша, говядина, перец, чеснок',p:42,a:'noodle'},
+ {id:'b1',c:'bake',n:'Самса из тандыра',d:'Слоёное тесто, рубленая баранина, курдючный жир',p:12,a:'samsa',hit:1},
+ {id:'b2',c:'bake',n:'Лепёшка тандырная',d:'Горячая, с кунжутом и чернушкой',p:6,a:'bread'},
+ {id:'b3',c:'bake',n:'Самса с тыквой',d:'Постная, с луком и зирой',p:10,a:'samsa'},
+ {id:'s1',c:'soup',n:'Шурпа',d:'Наваристый бульон, баранина на кости, картофель',p:34,a:'soup'},
+ {id:'s2',c:'soup',n:'Мастава',d:'Рисовый суп с катыком и зеленью',p:28,a:'soup'},
+ {id:'l1',c:'salad',n:'Шакароб',d:'Лепёшка, катык, помидоры, огурцы, лук, зелень',p:24,a:'salad',hit:1},
+ {id:'l2',c:'salad',n:'Ачичук',d:'Помидоры, лук, острый перец, базилик',p:16,a:'salad'},
+ {id:'d1',c:'drink',n:'Зелёный чай',d:'Чайник 0,7 л, с лимоном или без',p:10,a:'tea',o:[['Без лимона',0],['С лимоном',3]]},
+ {id:'d2',c:'drink',n:'Чёрный чай с чабрецом',d:'Чайник 0,7 л',p:12,a:'tea'},
+ {id:'d3',c:'drink',n:'Гранатовый сок',d:'Свежевыжатый',p:22,a:'juice',o:[['0,3 л',0],['0,5 л',12]]},
+ {id:'d4',c:'drink',n:'Тан',d:'Холодный кисломолочный напиток с мятой',p:9,a:'glass'},
+ {id:'w1',c:'sweet',n:'Пахлава',d:'Грецкий орех, мёд, тонкое тесто — 2 кусочка',p:18,a:'cake'},
+ {id:'w2',c:'sweet',n:'Чак-чак',d:'С мёдом и кунжутом',p:15,a:'cake'}
+];
+const ART={
+ plov:`<ellipse cx="50" cy="66" rx="44" ry="14" fill="url(#gPlate)"/><ellipse cx="50" cy="62" rx="36" ry="9" fill="#f2efe6"/><path d="M20 62c4-26 56-26 60 0z" fill="url(#gRice)"/><g fill="#7a3a22"><circle cx="42" cy="46" r="6"/><circle cx="56" cy="44" r="6"/></g><rect x="30" y="52" width="16" height="3" rx="1" fill="#e2672b"/><rect x="54" y="54" width="16" height="3" rx="1" fill="#e2672b"/>`,
+ kebab:`<ellipse cx="50" cy="68" rx="44" ry="12" fill="#f2efe6"/><g stroke="#8a8a8a" stroke-width="2"><path d="M10 40l80 24M10 52l80 18"/></g><g fill="#8b3b1f"><rect x="26" y="38" width="12" height="12" rx="4"/><rect x="42" y="43" width="12" height="12" rx="4"/><rect x="58" y="48" width="12" height="12" rx="4"/></g><g fill="#c94a6a" opacity=".85"><circle cx="34" cy="66" r="5"/><circle cx="62" cy="70" r="5"/></g>`,
+ manti:`<ellipse cx="50" cy="68" rx="44" ry="12" fill="url(#gPlate)"/><g fill="#fbf1de" stroke="#e0c9a6"><path d="M18 62c0-16 24-16 24 0z"/><path d="M38 58c0-18 24-18 24 0z"/><path d="M58 62c0-16 24-16 24 0z"/></g><ellipse cx="50" cy="66" rx="10" ry="4" fill="#fff"/>`,
+ noodle:`<path d="M10 50h80c0 22-18 32-40 32S10 72 10 50z" fill="url(#gPlate)"/><ellipse cx="50" cy="50" rx="40" ry="9" fill="#e8b25d"/><g fill="none" stroke="#f7d48a" stroke-width="3"><path d="M20 50c10-6 20 6 30 0s20 6 30 0"/></g><g fill="#c62a3d"><rect x="30" y="42" width="10" height="5" rx="2"/></g><rect x="56" y="44" width="10" height="5" rx="2" fill="#3a9a4b"/>`,
+ samsa:`<ellipse cx="50" cy="76" rx="40" ry="8" fill="#000" opacity=".12"/><path d="M14 72L50 18l36 54z" fill="url(#gDough)"/><path d="M50 18v54" stroke="#9a5420" stroke-width="1.5" opacity=".6"/><g fill="#2a1215"><circle cx="40" cy="50" r="1.5"/><circle cx="58" cy="56" r="1.5"/><circle cx="48" cy="62" r="1.5"/></g>`,
+ bread:`<ellipse cx="50" cy="56" rx="42" ry="26" fill="url(#gDough)"/><ellipse cx="50" cy="54" rx="22" ry="12" fill="#f3d9a6"/><g fill="#9a5420"><circle cx="44" cy="52" r="1.6"/><circle cx="52" cy="56" r="1.6"/><circle cx="56" cy="50" r="1.6"/><circle cx="48" cy="58" r="1.6"/></g>`,
+ soup:`<path d="M10 46h80c0 24-18 36-40 36S10 70 10 46z" fill="url(#gPlate)"/><ellipse cx="50" cy="46" rx="40" ry="10" fill="#d99a4a"/><circle cx="40" cy="46" r="6" fill="#7a3a22"/><rect x="54" y="42" width="10" height="6" rx="2" fill="#f2e0b0"/><g fill="#3a9a4b"><circle cx="30" cy="44" r="2"/><circle cx="66" cy="48" r="2"/></g>`,
+ salad:`<path d="M10 46h80c0 24-18 36-40 36S10 70 10 46z" fill="#fbf3e8" stroke="#e0c9a6"/><ellipse cx="50" cy="46" rx="40" ry="10" fill="#f6f0e6"/><g fill="#d8334a"><circle cx="34" cy="44" r="7"/><circle cx="60" cy="42" r="7"/></g><g fill="#5fb35a"><circle cx="46" cy="48" r="5"/><circle cx="72" cy="48" r="4"/></g>`,
+ tea:`<ellipse cx="50" cy="80" rx="34" ry="6" fill="#000" opacity=".12"/><path d="M22 44c0-18 50-18 50 0v20c0 16-50 16-50 0z" fill="url(#gCup)"/><path d="M22 52h50" stroke="#1f8a8a" stroke-width="5"/><path d="M72 46c16-2 16 14 4 20" fill="none" stroke="#e6e0da" stroke-width="5"/><path d="M24 50c-10-4-16-12-16-18" fill="none" stroke="#e6e0da" stroke-width="5" stroke-linecap="round"/><ellipse cx="47" cy="30" rx="12" ry="4" fill="#f2b632"/>`,
+ juice:`<path d="M30 20h40l-6 62H36z" fill="#fff" opacity=".5" stroke="#d9d2cc"/><path d="M32 36h36l-4 46H36z" fill="#b5152f"/><circle cx="70" cy="22" r="10" fill="#c62a3d"/><path d="M66 14l4-6 4 6z" fill="#f2b632"/>`,
+ glass:`<path d="M30 20h40l-6 62H36z" fill="#fff" opacity=".5" stroke="#d9d2cc"/><path d="M32 30h36l-4 52H36z" fill="#f4f1ea"/><g fill="#3a9a4b"><ellipse cx="50" cy="28" rx="6" ry="3"/><ellipse cx="58" cy="26" rx="5" ry="3"/></g>`,
+ cake:`<ellipse cx="50" cy="74" rx="40" ry="8" fill="url(#gPlate)"/><path d="M22 66l14-34h28l14 34z" fill="#d99a4a"/><path d="M26 56h48M30 46h40" stroke="#8b4a1c" stroke-width="3"/><g fill="#6b8e3a"><circle cx="44" cy="36" r="3"/><circle cx="56" cy="38" r="3"/></g>`
+};
+const art=a=>`<svg viewBox="0 0 100 100" aria-hidden="true">${ART[a]||ART.plov}</svg>`;
+const $=s=>document.querySelector(s);
+const fmt=n=>`${n.toLocaleString('ru-RU')} ${CUR}`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem('granat.'+k));return v??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem('granat.'+k,JSON.stringify(v))}catch(e){}};
+const S={tab:'menu',cat:'all',q:'',mode:load('mode','hall'),cart:load('cart',[]),favs:load('favs',[]),orders:load('orders',[]),me:load('me',{name:'',phone:'',addr:'',table:''})};
+const MODES=[['hall','В зале'],['go','С собой'],['del','Доставка']];
+const byId=id=>M.find(m=>m.id===id);
+const key=(id,o)=>id+'|'+(o||0);
+const unit=l=>{const m=byId(l.id);return m.p+(m.o?m.o[l.o||0][1]:0)};
+const qtyOf=id=>S.cart.filter(l=>l.id===id).reduce((a,l)=>a+l.q,0);
+function totals(){const sub=S.cart.reduce((a,l)=>a+unit(l)*l.q,0);const fee=S.mode==='del'?(sub>=200?0:15):0;const svc=S.mode==='hall'?Math.round(sub*.1):0;return{sub,fee,svc,all:sub+fee+svc}}
+function persist(){save('cart',S.cart);save('favs',S.favs);save('orders',S.orders);save('mode',S.mode);save('me',S.me)}
+
+function openNow(){const d=new Date(),h=d.getHours()+d.getMinutes()/60;return h>=8&&h<23}
+$('#open').innerHTML=openNow()?'<b>●</b> Открыто до 23:00':'Закрыто · откроемся в 8:00';
+
+function card(m){
+  const q=qtyOf(m.id),fav=S.favs.includes(m.id);
+  const ctl=q&&!m.o?`<div class="step"><button data-dec="${m.id}" aria-label="Меньше">−</button><span>${q}</span><button data-inc="${m.id}" aria-label="Больше">+</button></div>`
+    :`<button class="add" data-open="${m.id}">${q?'В корзине · '+q:'Добавить'}</button>`;
+  return `<article class="item"><button class="pic" data-open="${m.id}" aria-label="${esc(m.n)}">${art(m.a)}</button><div>
+   <h3><span>${esc(m.n)}</span><button class="heart" data-fav="${m.id}" aria-pressed="${fav}" aria-label="В избранное">${fav?'♥':'♡'}</button></h3>
+   <p>${esc(m.d)}</p><div class="foot"><span><span class="price">${m.o?'от ':''}${fmt(m.p)}</span>${m.hit?' <span class="tag">хит</span>':''}</span>${ctl}</div></div></article>`;
+}
+function menuView(){
+  const q=S.q.trim().toLowerCase();
+  const list=M.filter(m=>(S.cat==='all'||m.c===S.cat)&&(!q||(m.n+' '+m.d).toLowerCase().includes(q)));
+  const groups=CATS.map(([c,t])=>[t,list.filter(m=>m.c===c)]).filter(g=>g[1].length);
+  return `<div class="modes" role="group" aria-label="Как получить">${MODES.map(([k,t])=>`<button data-mode="${k}" aria-pressed="${S.mode===k}">${t}</button>`).join('')}</div>
+  <div class="bar"><input class="search" id="q" type="search" placeholder="Найти блюдо" value="${esc(S.q)}" aria-label="Поиск по меню">
+  <div class="chips">${[['all','Всё'],...CATS].map(([k,t])=>`<button data-cat="${k}" aria-pressed="${S.cat===k}">${t}</button>`).join('')}</div></div>
+  <div class="sec">${groups.length?groups.map(([t,ms])=>`<h2>${t}</h2>${ms.map(card).join('')}`).join(''):'<p class="empty">Ничего не нашлось. Попробуйте «плов» или «чай».</p>'}</div>`;
+}
+function favView(){const ms=M.filter(m=>S.favs.includes(m.id));
+  return `<div class="sec"><h2>Избранное</h2>${ms.length?ms.map(card).join(''):'<p class="empty">Нажмите ♡ у блюда в меню, и оно появится здесь.</p>'}</div>`}
+const STEPS=['Принят','Готовится','Готов','Выдан'];
+function stage(o){const min=(Date.now()-o.t)/60000;return min<2?0:min<15?1:min<25?2:3}
+function stName(o,i){if(o.mode==='del'&&i===2)return'В пути';if(o.mode==='del'&&i===3)return'Доставлен';return STEPS[i]}
+function ordersView(){
+  if(!S.orders.length)return `<div class="sec"><h2>Заказы</h2><p class="empty">Пока заказов нет. Соберите корзину в меню.</p></div>`;
+  return `<div class="sec"><h2>Заказы</h2>${S.orders.map(o=>{const i=stage(o);const d=new Date(o.t);
+   return `<div class="order"><header><span>№ ${o.no}</span><span class="price">${fmt(o.total)}</span></header>
+   <small style="color:var(--mute)">${d.toLocaleDateString('ru-RU')} ${d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})} · ${MODES.find(m=>m[0]===o.mode)[1]}${o.mode==='hall'&&o.table?', стол '+esc(o.table):''}</small>
+   <div class="track">${STEPS.map((_,k)=>`<span class="${k<=i?'d':''}"></span>`).join('')}</div>
+   <div class="st">${stName(o,i)}</div>
+   <p style="margin:6px 0;font-size:14px">${o.items.map(l=>`${esc(l.n)} × ${l.q}`).join(', ')}</p>
+   <button class="wide ghost" data-repeat="${o.no}">Повторить заказ</button></div>`}).join('')}</div>`;
+}
+function render(){
+  const y=scrollY;
+  $('#view').innerHTML=S.tab==='menu'?menuView():S.tab==='favs'?favView():ordersView();
+  document.querySelectorAll('.nav button').forEach(b=>b.dataset.tab===S.tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  const n=S.cart.reduce((a,l)=>a+l.q,0),cb=$('#cartbar');
+  cb.hidden=!n||S.tab==='orders';$('#cbCount').textContent=`Корзина · ${n}`;$('#cbSum').textContent=fmt(totals().all);
+  const act=S.orders.filter(o=>stage(o)<3).length,on=$('#ordN');on.hidden=!act;on.textContent=act;
+  scrollTo(0,y);persist();
+}
+function addLine(id,o,q){const k=key(id,o),l=S.cart.find(x=>key(x.id,x.o)===k);if(l)l.q+=q;else S.cart.push({id,o:o||0,q});S.cart=S.cart.filter(x=>x.q>0)}
+
+let tmr,undoFn;
+function toast(msg,undo){$('#tMsg').textContent=msg;undoFn=undo;$('#tUndo').style.display=undo?'':'none';$('#toast').classList.add('on');clearTimeout(tmr);tmr=setTimeout(()=>$('#toast').classList.remove('on'),4000)}
+$('#tUndo').onclick=()=>{undoFn&&undoFn();$('#toast').classList.remove('on');render();if($('#sheet').classList.contains('on')&&sheetKind==='cart')cartSheet()};
+
+let sheetKind='';
+function openSheet(html,k){sheetKind=k;$('#panel').innerHTML='<div class="grab"></div>'+html;$('#sheet').classList.add('on');document.body.style.overflow='hidden'}
+function closeSheet(){$('#sheet').classList.remove('on');document.body.style.overflow='';sheetKind=''}
+$('#dim').onclick=closeSheet;
+addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+
+function itemSheet(id){const m=byId(id);let o=0,q=1;
+  const draw=()=>{openSheet(`<div class="big">${art(m.a)}</div><h2>${esc(m.n)}</h2><p style="margin:0;color:var(--mute)">${esc(m.d)}</p>
+   ${m.o?`<div class="opts">${m.o.map(([t,p],i)=>`<button data-o="${i}" aria-pressed="${i===o}">${t}${p?' · +'+fmt(p):''}</button>`).join('')}</div>`:''}
+   <div class="foot" style="margin-top:14px"><div class="step"><button data-q="-1" aria-label="Меньше">−</button><span>${q}</span><button data-q="1" aria-label="Больше">+</button></div>
+   <span class="price" style="font-size:20px">${fmt((m.p+(m.o?m.o[o][1]:0))*q)}</span></div>
+   <button class="wide" id="addIt">Добавить в корзину</button>`,'item');
+   $('#panel').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.o){o=+b.dataset.o;draw()}else if(b.dataset.q){q=Math.max(1,q+ +b.dataset.q);draw()}
+    else if(b.id==='addIt'){addLine(id,o,q);closeSheet();render();toast(`${m.n} — в корзине`)}}};
+  draw()}
+
+function cartSheet(){
+  if(!S.cart.length){openSheet('<h2>Корзина</h2><p class="empty">Корзина пуста.</p><button class="wide ghost" id="cls">В меню</button>','cart');$('#cls').onclick=closeSheet;return}
+  const t=totals(),me=S.me;
+  openSheet(`<h2>Ваш заказ</h2>
+  <div class="modes" style="margin:0 0 8px" role="group">${MODES.map(([k,x])=>`<button data-mode="${k}" aria-pressed="${S.mode===k}">${x}</button>`).join('')}</div>
+  ${S.cart.map(l=>{const m=byId(l.id);return `<div class="line"><div><b>${esc(m.n)}</b><small>${m.o?m.o[l.o][0]+' · ':''}${fmt(unit(l))}</small></div>
+   <div class="step"><button data-cd="${key(l.id,l.o)}" aria-label="Меньше">−</button><span>${l.q}</span><button data-ci="${key(l.id,l.o)}" aria-label="Больше">+</button></div></div>`}).join('')}
+  <div style="margin-top:10px"><div class="sum"><span>Блюда</span><b>${fmt(t.sub)}</b></div>
+  ${S.mode==='hall'?`<div class="sum"><span>Обслуживание 10%</span><b>${fmt(t.svc)}</b></div>`:''}
+  ${S.mode==='del'?`<div class="sum"><span>Доставка${t.fee?' · бесплатно от '+fmt(200):''}</span><b>${t.fee?fmt(t.fee):'бесплатно'}</b></div>`:''}
+  <div class="sum total"><span>Итого</span><b>${fmt(t.all)}</b></div></div>
+  <form id="f" novalidate>
+   <label for="fn">Имя</label><input class="in" id="fn" autocomplete="name" value="${esc(me.name)}">
+   <label for="fp">Телефон</label><input class="in" id="fp" type="tel" autocomplete="tel" placeholder="+992 ..." value="${esc(me.phone)}">
+   ${S.mode==='hall'?`<label for="ft">Номер стола</label><input class="in" id="ft" inputmode="numeric" value="${esc(me.table)}">`:''}
+   ${S.mode==='del'?`<label for="fa">Адрес доставки</label><input class="in" id="fa" autocomplete="street-address" value="${esc(me.addr)}">`:''}
+   <label for="fc">Комментарий</label><textarea class="in" id="fc" rows="2" placeholder="Например: без лука"></textarea>
+   <label for="fy">Оплата</label><select class="in" id="fy"><option>Наличными</option><option>Картой при получении</option></select>
+   <div class="err" id="err" role="alert"></div>
+   <button class="wide" type="submit">Заказать · ${fmt(t.all)}</button></form>`,'cart');
+  const v=id=>($(id)||{}).value||'';
+  const keep=()=>{S.me={name:v('#fn')||S.me.name,phone:v('#fp')||S.me.phone,table:$('#ft')?v('#ft'):S.me.table,addr:$('#fa')?v('#fa'):S.me.addr};save('me',S.me)};
+  $('#panel').oninput=keep;
+  $('#panel').onclick=e=>{const b=e.target.closest('button');if(!b||b.type==='submit')return;
+   if(b.dataset.mode){keep();S.mode=b.dataset.mode;render();cartSheet()}
+   else if(b.dataset.ci||b.dataset.cd){keep();const [id,o]=(b.dataset.ci||b.dataset.cd).split('|');const prev=JSON.parse(JSON.stringify(S.cart));
+    addLine(id,+o,b.dataset.ci?1:-1);if(!S.cart.some(l=>key(l.id,l.o)===key(id,o)))toast(`${byId(id).n} убрано`,()=>{S.cart=prev});render();cartSheet()}};
+  $('#f').onsubmit=e=>{e.preventDefault();keep();
+   const err=!S.me.name.trim()?'Укажите имя':S.me.phone.replace(/\D/g,'').length<7?'Укажите телефон':S.mode==='del'&&!S.me.addr.trim()?'Укажите адрес':S.mode==='hall'&&!S.me.table.trim()?'Укажите номер стола':'';
+   if(err){$('#err').textContent=err;return}
+   const no=String(100+S.orders.length+Math.floor(Math.random()*9)).padStart(3,'0')+String(new Date().getSeconds()).padStart(2,'0');
+   S.orders.unshift({no,t:Date.now(),mode:S.mode,table:S.me.table,addr:S.me.addr,note:v('#fc'),pay:v('#fy'),total:t.all,items:S.cart.map(l=>({id:l.id,o:l.o,q:l.q,n:byId(l.id).n}))});
+   S.cart=[];closeSheet();S.tab='orders';render();scrollTo(0,0);toast(`Заказ № ${no} принят`)}}
+
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.closest('#panel'))return;const d=b.dataset;
+  if(d.tab){S.tab=d.tab;render();scrollTo(0,0)}
+  else if(d.cat){S.cat=d.cat;render()}
+  else if(d.mode){S.mode=d.mode;render()}
+  else if(d.open)itemSheet(d.open);
+  else if(d.inc){addLine(d.inc,0,1);render()}
+  else if(d.dec){const prev=JSON.parse(JSON.stringify(S.cart));addLine(d.dec,0,-1);if(!qtyOf(d.dec))toast(`${byId(d.dec).n} убрано`,()=>{S.cart=prev});render()}
+  else if(d.fav){const i=S.favs.indexOf(d.fav);i<0?S.favs.push(d.fav):S.favs.splice(i,1);render()}
+  else if(d.repeat){const o=S.orders.find(x=>x.no===d.repeat);o.items.forEach(l=>byId(l.id)&&addLine(l.id,l.o,l.q));S.mode=o.mode;S.tab='menu';render();cartSheet()}
+  else if(b.id==='cartbar')cartSheet()});
+document.addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;const p=e.target.selectionStart;render();const q=$('#q');q.focus();q.setSelectionRange(p,p)}});
+setInterval(()=>{if(S.tab==='orders'&&!sheetKind)render()},30000);
+render();
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!location.hostname.includes('claude')){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+}
+</script>
+</body>
+</html>
