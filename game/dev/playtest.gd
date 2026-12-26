@@ -236,7 +236,7 @@ func t_scenes() -> void:
 	var opt := int(A[1]); Director.dlg().auto = true; Director.auto_choice = func(_s: String, _l: int, li: Array) -> int: return mini(opt, li.size() - 1)
 	var i := -1
 	for sc: String in where:
-		i += 1; if i % int(A[3]) != int(A[2]) or sc in ["c5_final"] or (A.size() > 4 and sc != A[4]): continue
+		i += 1; if i % int(A[3]) != int(A[2]) or sc in ["", "c5_final"] or (A.size() > 4 and sc != A[4]): continue
 		Game.reset(); Game.in_game = true; Game.stage = StoryData.stage_index("end"); Game.flags = {light = true, lantern = true}; Game.level = 8; Game.give("dagger"); Game.give("herb", 3); Game.give("coffee"); Game.quest_start("coffee"); Game.quest_start("herbs"); Game.quest_start("clock")
 		await Director.travel(where[sc][0], "start", true); Director.traveling = false; if where[sc].size() > 2 and where[sc][2]: Director.pl().global_position = Director.loc().ground(Director.loc().marker(where[sc][2]).global_position)
 		Director.run(sc); var t := 0.0
