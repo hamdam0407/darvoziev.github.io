@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/foliage.gdshader" id="1_p26k5"]
+[ext_resource type="Texture2D" path="res://art/textures/leaves.png" id="2_lk7x5"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_p26k5")
+shader_parameter/tex = ExtResource("2_lk7x5")
+shader_parameter/sway = 0.9
+shader_parameter/tint = 1.0

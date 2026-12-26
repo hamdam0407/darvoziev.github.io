@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/meshes/radio.res" id="1_hq6wq"]
+
+[node name="radio" type="StaticBody3D" unique_id=1634733503]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=553252459]
+mesh = ExtResource("1_hq6wq")

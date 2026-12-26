@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/meshes/totem.res" id="1_j11lh"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_du7xh"]
+size = Vector3(0.72, 3.5, 0.72)
+
+[node name="totem" type="StaticBody3D" unique_id=936036628]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1468769249]
+mesh = ExtResource("1_j11lh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2096954049]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+shape = SubResource("BoxShape3D_du7xh")

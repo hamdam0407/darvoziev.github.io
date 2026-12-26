@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/denim.png" id="1_ug1k4"]
+[ext_resource type="Texture2D" path="res://art/textures/denim_n.png" id="2_hht4c"]
+
+[resource]
+cull_mode = 2
+albedo_color = Color(0.18431373, 0.25882354, 0.3764706, 1)
+albedo_texture = ExtResource("1_ug1k4")
+metallic_specular = 0.3
+roughness = 0.85
+normal_enabled = true
+normal_scale = 0.7
+normal_texture = ExtResource("2_hht4c")

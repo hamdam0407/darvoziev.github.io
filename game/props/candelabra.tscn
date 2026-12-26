@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/meshes/candelabra.res" id="1_51d2l"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1ay77"]
+size = Vector3(0.3, 1.6, 0.3)
+
+[node name="candelabra" type="StaticBody3D" unique_id=1874106644]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1289730371]
+mesh = ExtResource("1_51d2l")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=200800184]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("BoxShape3D_1ay77")
+
+[node name="Light" type="OmniLight3D" parent="." unique_id=356900406]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 0)
+light_color = Color(1, 0.627451, 0.3137255, 1)
+light_energy = 2.0
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+omni_range = 6.5
+omni_attenuation = 1.3

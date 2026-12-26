@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/meshes/table_s.res" id="1_ircn8"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_477fj"]
+size = Vector3(0.8, 0.76, 0.8)
+
+[node name="table_s" type="StaticBody3D" unique_id=1559032661]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=340823660]
+mesh = ExtResource("1_ircn8")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=756721302]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38, 0)
+shape = SubResource("BoxShape3D_477fj")

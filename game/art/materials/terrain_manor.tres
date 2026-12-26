@@ -1,0 +1,24 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/terrain.gdshader" id="1_k7p5f"]
+[ext_resource type="Texture2D" path="res://art/textures/grass_n.png" id="2_nweu2"]
+[ext_resource type="Texture2D" path="res://art/textures/grass.png" id="3_bu8np"]
+[ext_resource type="Texture2D" path="res://art/textures/noise.png" id="4_gy380"]
+[ext_resource type="Texture2D" path="res://art/textures/forest.png" id="5_vbbty"]
+[ext_resource type="Texture2D" path="res://art/textures/cobble_n.png" id="6_2kh6k"]
+[ext_resource type="Texture2D" path="res://art/textures/cobble.png" id="7_2gnhb"]
+[ext_resource type="Texture2D" path="res://art/textures/rock.png" id="8_uq4al"]
+[ext_resource type="Texture2D" path="res://art/textures/snow.png" id="9_fsair"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_k7p5f")
+shader_parameter/base_tex = ExtResource("3_bu8np")
+shader_parameter/base_n = ExtResource("2_nweu2")
+shader_parameter/path_tex = ExtResource("5_vbbty")
+shader_parameter/rock_tex = ExtResource("8_uq4al")
+shader_parameter/road_tex = ExtResource("7_2gnhb")
+shader_parameter/road_n = ExtResource("6_2kh6k")
+shader_parameter/snow_tex = ExtResource("9_fsair")
+shader_parameter/noise = ExtResource("4_gy380")
+shader_parameter/road_scale = 0.42

@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/meshes/bed.res" id="1_on3ft"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ke1up"]
+size = Vector3(1.7, 0.7, 2.1)
+
+[node name="bed" type="StaticBody3D" unique_id=476797337]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1300780002]
+mesh = ExtResource("1_on3ft")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=755464042]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+shape = SubResource("BoxShape3D_ke1up")

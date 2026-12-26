@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/skin.gdshader" id="1_mhd10"]
+[ext_resource type="Texture2D" path="res://art/characters/dan_skin_n.png" id="2_ikymb"]
+[ext_resource type="Texture2D" path="res://art/characters/dan_skin.png" id="3_4bxtm"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_mhd10")
+shader_parameter/tex = ExtResource("3_4bxtm")
+shader_parameter/norm = ExtResource("2_ikymb")
+shader_parameter/tint = null
+shader_parameter/cold = 0.0
+shader_parameter/wet = null

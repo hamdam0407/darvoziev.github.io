@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/meshes/book.res" id="1_pdpfq"]
+
+[node name="book" type="StaticBody3D" unique_id=1546442946]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1954736837]
+mesh = ExtResource("1_pdpfq")

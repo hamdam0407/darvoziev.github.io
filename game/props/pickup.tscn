@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/meshes/pickup.res" id="1_xcwnu"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bgxja"]
+size = Vector3(1.9, 1.6, 4.5)
+
+[node name="pickup" type="StaticBody3D" unique_id=300462466]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=317087958]
+mesh = ExtResource("1_xcwnu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1066289957]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("BoxShape3D_bgxja")

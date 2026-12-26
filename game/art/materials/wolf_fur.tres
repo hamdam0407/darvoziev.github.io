@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/characters/wolf_fur.png" id="1_v7geq"]
+[ext_resource type="Texture2D" path="res://art/textures/bark_n.png" id="2_pl6mg"]
+
+[resource]
+albedo_texture = ExtResource("1_v7geq")
+roughness = 0.95
+normal_enabled = true
+normal_scale = 0.3
+normal_texture = ExtResource("2_pl6mg")
+rim_enabled = true
+rim = 0.35

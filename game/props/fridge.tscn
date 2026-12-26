@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/meshes/fridge.res" id="1_vke2d"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_evikt"]
+size = Vector3(0.7, 1.75, 0.65)
+
+[node name="fridge" type="StaticBody3D" unique_id=1393723169]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=887230040]
+mesh = ExtResource("1_vke2d")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=820917874]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
+shape = SubResource("BoxShape3D_evikt")

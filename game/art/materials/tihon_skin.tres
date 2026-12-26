@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/skin.gdshader" id="1_jpmop"]
+[ext_resource type="Texture2D" path="res://art/characters/tihon_skin_n.png" id="2_pwx3m"]
+[ext_resource type="Texture2D" path="res://art/characters/tihon_skin.png" id="3_ghgxm"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_jpmop")
+shader_parameter/tex = ExtResource("3_ghgxm")
+shader_parameter/norm = ExtResource("2_pwx3m")
+shader_parameter/tint = null
+shader_parameter/cold = 0.0
+shader_parameter/wet = null

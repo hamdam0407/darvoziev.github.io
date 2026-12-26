@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/knit.png" id="1_3qmrr"]
+[ext_resource type="Texture2D" path="res://art/textures/knit_n.png" id="2_v2gnc"]
+
+[resource]
+cull_mode = 2
+albedo_color = Color(0.41960785, 0.38431373, 0.34509805, 1)
+albedo_texture = ExtResource("1_3qmrr")
+metallic_specular = 0.3
+roughness = 0.85
+normal_enabled = true
+normal_scale = 0.7
+normal_texture = ExtResource("2_v2gnc")

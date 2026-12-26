@@ -1,0 +1,257 @@
+# Глава 4 «Запретный снег»
+== c4_snow
+@title Глава четвёртая|Запретный снег
+@place gromov gromov_s
+@place dan dan
+@cam wide bar 6 2.6 30 0.15
+note: К полудню Мглинск занесло по окна. Снег шёл тёплый, как пепел, и такой же серый.
+@cam auto
+pavel (fear): Вера! Телефон молчит, перевал закрыт, а люди… Они засыпают. Прямо на ходу. Соседка легла и не просыпается.
+gromov: Одиннадцать человек. Дышат. Но холодные. Я в уставе искал — нет такой статьи.
+dan: Это Мгла. Она уже не берёт по одному.
+pavel: И Рита. Ушла в школу за какими-то картами, ещё утром. Свет там погас час назад.
+vera (fear): Рита…
+* Громов, уведите людей из домов к огню, в кафе. {rel gromov 3; set gromov_helps} -> org
+* Дан, стая сможет держать улицы? {rel dan 2; rel agata 1; set pack_helps} -> pack
+* Я иду в школу. Немедленно. {rel rita 2} -> run
+:org
+gromov (surprise): Мной ещё практикантки не командовали. …Но план хороший. Павел, растапливай!
+@goto end
+:pack
+dan (smile): Стая — на улицах Мглинска. Ба будет ворчать. А потом возьмёт самый людный перекрёсток себе.
+@goto end
+:run
+pavel: Возьми чай. И возвращайся с ней. Я стол держу.
+@give tea 2
+:end
+@xp 20
+
+== c4_school
+@cam wide hall_e 6 2.6 60 0.15
+@music tension
+note: По коридору тянуло снегом. Он лежал на партах, на полу, на ресницах портретов.
+think: Рита! Свет под дверью библиотеки. Голубой. Не её лампа.
+@fight shade stalker shade caller at hall_e
+@place rita rita_hurt
+@anim rita lie
+@place ilmar archive
+@move vera rita_v wait
+@face ilmar vera
+@music ilmar
+@cam auto
+ilmar (fear): Вера, сюда! Я нашёл её минуту назад. Мгла вошла в неё. Сердце бьётся… раз в пять секунд.
+rita (pain): Карта… под подкладкой… Я нашла вход, Вера…
+ilmar: Есть три пути. И ни одного — без платы.
+* Дайте ей каплю вашей крови. {rel ilmar 1; set rita_blood; set rita_alive} -> blood
+* Я отдам ей часть своего света. {set gave_light; set rita_alive; rel rita 3} -> light
+* [item.herb>=2] Лунник. Агата говорила — он выводит Мглу. {take herb 2; set rita_alive; rel agata 2; rel rita 2; xp 40} -> herb
+:blood
+ilmar (sad): Она выживет. Но каждую зиму будет слышать, как падает снег. Как слышу я.
+@anim ilmar kneel
+note: Одна капля. Рита вдохнула — глубоко и удивлённо, словно вынырнула.
+@goto next
+:light
+@anim vera cast
+@burst vera
+note: Свет ушёл из рук, и в груди стало просторно и тихо. Что-то маленькое погасло там навсегда.
+think: Я забыла… мелодию. Мама пела перед сном. Больше не помню какую.
+@goto next
+:herb
+@anim vera kneel
+note: Голубые лепестки таяли на губах Риты, и Мгла выходила паром — обиженным и тонким.
+ilmar (surprise): Полевые цветы. Четыреста лет учёных трудов — и полевые цветы.
+:next
+@anim rita sit
+rita (tender): Вы бы видели свои лица. Я в порядке. Почти. Вера… карта: шахта за старой тропой. Источник прямо под ней.
+ilmar: И Северин это знает. Сегодня он созывает Зимний бал. На нём он объявит, чего хочет.
+@fade out 1.2
+@card На следующий вечер
+@xp 40
+
+== c4_choice
+@place rita guest
+@cam auto
+note: На столе лежали два приглашения. Одно — на плотной бумаге, пахнущее воском. Другое — нацарапано на бересте.
+vera: «Зимний бал. Дом Аргаст. Я не имею права просить, поэтому не прошу. Но я буду ждать у окна. И.»
+vera (smile): «Сегодня большой костёр. Ба пекла хлеб. Я отдавил ногу двоим, пока учился танцевать. Приходи. Д.»
+rita (smirk): Обе записки я прочла. Обе хорошие. Я бы пошла на обе.
+think: Бал — это Северин и ответы. Костёр — это тепло, и силы стаи. Но если честно, дело не в этом.
+* Пойти на Зимний бал, к Ильмару. {rel ilmar 3; set chose_ball} -> ball
+* Пойти к костру, к Дану. {rel dan 3; set chose_fire} -> fire
+:ball
+rita (smile): Надень бабушкино серебро. И помни: вампиры не потеют, а ты — да. Дыши.
+@stage c4_ball
+@goto end
+:fire
+rita (smile): Ешь хлеб первой, у оборотней он кончается за минуту. Проверено.
+@stage c4_fire
+:end
+
+== c4_ball
+@place severin severin
+@place kassia kassia
+@place ilmar dance_b
+@place townm council_w
+@place townf council_d
+@music waltz
+@cam wide dance 11 4.5 30 0.35
+note: Музыка была старше города. Пары скользили, не касаясь пола, и ни одно зеркало их не отражало.
+@move vera dance wait
+@face ilmar vera
+@cam auto
+ilmar (tender): Вы пришли. Я сто двадцать шесть лет готовил остроумную фразу для такого случая. И забыл.
+vera (smile): Тогда просто дайте руку.
+@cam two vera ilmar
+@anim vera embrace
+@anim ilmar embrace
+@wait 2.5
+note: Его ладонь была холодной — но уже не чужой. Они кружились, и часы во всём доме сбились со счёта.
+@anim vera idle
+@anim ilmar idle
+@cam auto
+ilmar (sad): Я чинил время, потому что боялся его. А рядом с вами боюсь только одного — что оно кончится. Для вас. Не для меня.
+* Я люблю тебя, Ильмар. {rel ilmar 5; set love_ilmar} -> love
+* Поцеловать его в щёку. {rel ilmar 4; set love_ilmar} -> love
+* Ты мой самый близкий друг. {rel ilmar 1; set friend_ilmar} -> friend
+:love
+@anim vera embrace
+@anim ilmar embrace
+@cam two vera ilmar
+note: Где-то в мастерской, на другом конце города, пошли часы, стоявшие с 1897 года.
+ilmar (tender): Вера… Слышишь? Это не часы. Это я.
+@wait 1.5
+@anim vera idle
+@anim ilmar idle
+@goto next
+:friend
+ilmar (tender): Друг. Знаете, это слово долговечнее многих. Я принимаю его. Весь. Как подарок.
+:next
+@music tension
+@sfx stone
+@cam close severin
+severin: Довольно. Музыка доиграла, гости. Пора открывать окна.
+@call c4_severin_talk
+@if persuaded -> pend
+@fight severin at center ally ilmar
+:pend
+@call c4_severin_after
+@stage c5_gather
+
+== c4_fire
+@place agata agata
+@place dan fire_b
+@place townm pack1
+@place townf pack2
+@music camp
+@cam wide fire 10 4 20 0.3
+note: Костёр был выше человека. Снег таял, не долетая. Кто-то бил в бубен, кто-то смеялся — громко, как смеются только живые.
+@move vera fire wait
+@face dan vera
+@cam auto
+dan (smile): Пришла! Так. Хлеб — вот. Ноги — береги. Я честно тренировался на брёвнах.
+vera (smile): И как брёвна?
+dan: Не жаловались.
+@cam two vera dan
+@anim vera embrace
+@anim dan embrace
+@wait 2.5
+note: Он был горячим, как печь, и держал её так осторожно, будто нёс через реку огонёк.
+@anim vera idle
+@anim dan idle
+@cam auto
+dan (tender): Я всю жизнь боюсь себя. А когда ты смотришь — не боюсь. Не знаю, как это называется. То есть знаю. Просто страшно сказать.
+* Я люблю тебя, Дан. {rel dan 5; set love_dan} -> love
+* Поцеловать его в щёку. {rel dan 4; set love_dan} -> love
+* Ты мне как брат. {rel dan 1; set friend_dan} -> friend
+:love
+@anim vera embrace
+@anim dan embrace
+@cam two vera dan
+note: Стая завыла — вся сразу, весело и бесстыдно. Агата сделала вид, что поправляет дрова.
+dan (tender): Всё. Теперь весь лес знает. Ты попала, Лесницкая.
+@wait 1.5
+@anim vera idle
+@anim dan idle
+@goto next
+:friend
+dan (tender): Брат. …Хорошо. У меня никогда не было сестры. Буду самым невыносимым братом на свете.
+:next
+@music tension
+@sfx wraith
+agata (angry): Тихо! Слышите? Колокол в особняке. Аргаст начал обряд. Без Хранительницы — значит, он нашёл другую кровь.
+dan: Идём. Все идём.
+@stage c4_severin
+
+== c4_severin_talk
+@place severin severin
+@place kassia kassia
+@if judged_kassia -> nokas
+@goto k
+:nokas
+@hide kassia
+:k
+@move vera center wait
+@cam auto
+severin: Четыреста лет я слушаю, как она зовёт меня из-под горы. Каждую ночь. Знаете, как звучит имя, которое не докричалось?
+vera: Морена. Ваша жена.
+severin (sad): Она спустилась одна, чтобы освободить нас. А я… я опоздал на час. Сегодня я открою Источник и верну её.
+vera: Там больше не она. Там Мгла, которая помнит её голос.
+severin (angry): Не смейте!
+* [item.page>=4] Я читала её дневник. Она просила тебя жить, а не ждать. {rel severin 6; set persuaded; xp 80} -> pers
+* [rel.severin>=2] Вы же сами не верите, что она вернётся прежней. {rel severin 3; set doubt} -> doubt
+* Я не дам вам открыть дверь. {rel severin -1} -> fight
+:pers
+severin (surprise): «Жить, а не…» Это её слова. Она говорила так, когда я часами сидел у окна. Откуда… Где ты нашла…
+@anim severin kneel
+severin (sad): Я четыреста лет ждал. И ни одного дня не жил.
+@goto end
+:doubt
+severin (pain): Верю. Не верю. Какая разница! Я обещал!
+@goto end
+:fight
+severin (angry): Тогда — арифметика.
+:end
+
+== c4_severin_after
+@place severin severin2
+@if persuaded -> soft
+@anim severin kneel
+severin (pain): Довольно… Свет Софьи. Свет Светланы. Я каждый раз забываю, что он не греет. Он показывает.
+:soft
+@cam auto
+@sfx thunder
+@shake 0.5
+note: Пол вздрогнул. Где-то под горой треснуло то, что держалось четыре века.
+severin (fear): Поздно. Я уже повернул ключ. Утром Мгла войдёт в город. Вся.
+@if persuaded -> ally
+@if rel.severin>=3 -> ally
+severin: Я не прошу прощения. Его не хватит. Заприте меня здесь — или прикажите идти впереди.
+* Идите впереди. Вы знаете дорогу. {rel severin 3; set severin_ally} -> end
+* Оставайтесь здесь. С вас довольно. {set severin_locked} -> end
+:ally
+severin (sad): Дом Инея встанет рядом с вами, Хранительница. Впервые — не ради себя.
+@set severin_ally
+:end
+@fade out 1.5
+@card Конец четвёртой главы
+@xp 60
+
+== c4_severin
+@if chose_fire -> fire
+@goto body
+:fire
+@place ilmar ilmar
+@place dan council_d
+@music tension
+@cam wide center 10 4.5 20 0.3
+note: Зал был пуст. Все свечи горели чёрным.
+:body
+@call c4_severin_talk
+@if persuaded -> ok
+@if chose_fire -> fd
+@fight severin at center ally ilmar
+@goto ok
+:fd
+@fight severin at center ally dan
+:ok
+@call c4_severin_after

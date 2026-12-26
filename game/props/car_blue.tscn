@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/meshes/car_blue.res" id="1_myrox"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6qvr0"]
+size = Vector3(1.9, 1.6, 4.5)
+
+[node name="car_blue" type="StaticBody3D" unique_id=351617339]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1153745102]
+mesh = ExtResource("1_myrox")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1046321260]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("BoxShape3D_6qvr0")

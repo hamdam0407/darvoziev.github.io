@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/skin.gdshader" id="1_wr1fy"]
+[ext_resource type="Texture2D" path="res://art/characters/mistress_skin_n.png" id="2_77pwj"]
+[ext_resource type="Texture2D" path="res://art/characters/mistress_skin.png" id="3_wfis4"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_wr1fy")
+shader_parameter/tex = ExtResource("3_wfis4")
+shader_parameter/norm = ExtResource("2_77pwj")
+shader_parameter/tint = null
+shader_parameter/cold = 1.0
+shader_parameter/wet = null

@@ -1,0 +1,2026 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/location.gd" id="1_bdlig"]
+[ext_resource type="NavigationMesh" path="res://art/world/sanctum_nav.res" id="2_p3uhp"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_TunnelFloor_1.res" id="3_yrdth"]
+[ext_resource type="PackedScene" path="res://props/rock_c.tscn" id="4_4ns8e"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Beam_2.res" id="5_518bo"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Beam_3.res" id="6_y5y3h"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Beam_4.res" id="7_qksg8"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Beam_5.res" id="8_npc23"]
+[ext_resource type="PackedScene" path="res://props/crystal.tscn" id="9_eisfm"]
+[ext_resource type="PackedScene" path="res://props/crate.tscn" id="10_srgq4"]
+[ext_resource type="PackedScene" path="res://props/barrel.tscn" id="11_mfe0f"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_6.res" id="12_mdf4h"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_7.res" id="13_u8k6c"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_8.res" id="14_skh5p"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_9.res" id="15_c6lit"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_10.res" id="16_j2d0h"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_11.res" id="17_3ab7e"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_12.res" id="18_34e04"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_13.res" id="19_e6yo8"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_14.res" id="20_badvl"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_15.res" id="21_u0g0p"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_16.res" id="22_cg441"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_17.res" id="23_d2x5r"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_18.res" id="24_5xjin"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_19.res" id="25_4mb5k"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_20.res" id="26_tlq21"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_21.res" id="27_dviux"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_22.res" id="28_ddjsi"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_23.res" id="29_1072q"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_24.res" id="30_tbdjw"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_25.res" id="31_qfddq"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_26.res" id="32_jhi5v"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_27.res" id="33_smyx3"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_28.res" id="34_25uu4"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_29.res" id="35_o0gtp"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_30.res" id="36_tsiyn"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_31.res" id="37_we8dt"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_32.res" id="38_rj0tl"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_33.res" id="39_ufkfq"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_34.res" id="40_7jtps"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_35.res" id="41_7pf67"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_36.res" id="42_lpwyj"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_37.res" id="43_sl4hk"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_38.res" id="44_ks7eg"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_39.res" id="45_w625t"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_40.res" id="46_4tfon"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_41.res" id="47_44w2o"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_42.res" id="48_fi5xi"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_43.res" id="49_vhvd6"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_44.res" id="50_0th1a"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_45.res" id="51_gpbjj"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_46.res" id="52_trgmf"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_47.res" id="53_5ynx2"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_48.res" id="54_ghonv"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_49.res" id="55_3u54m"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_50.res" id="56_spa7m"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_51.res" id="57_th26w"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_52.res" id="58_gs8s3"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_53.res" id="59_ew3oh"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_54.res" id="60_ux61x"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_55.res" id="61_7y324"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_56.res" id="62_mpsrx"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_57.res" id="63_r386j"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_58.res" id="64_emx5r"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_59.res" id="65_xucto"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_60.res" id="66_tgpkm"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_61.res" id="67_7103r"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_62.res" id="68_xcjg6"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_63.res" id="69_oplr2"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_64.res" id="70_1ekfy"]
+[ext_resource type="ArrayMesh" path="res://art/world/sanctum_Hall_65.res" id="71_rw3gt"]
+[ext_resource type="PackedScene" path="res://props/column.tscn" id="72_q6mbv"]
+[ext_resource type="PackedScene" path="res://props/spring.tscn" id="73_h41kv"]
+[ext_resource type="PackedScene" path="res://props/standing.tscn" id="74_b510h"]
+[ext_resource type="Script" path="res://scripts/world/interactable.gd" id="75_0t2cn"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_w5s1e"]
+size = Vector3(6.8, 0.2, 40)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4rurb"]
+size = Vector3(0.3, 3.2, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tphxt"]
+size = Vector3(0.3, 3.2, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0a2sx"]
+size = Vector3(0.3, 3.2, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_j5yd8"]
+size = Vector3(0.3, 3.2, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_c44gy"]
+size = Vector3(0.6, 8, 42)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tx561"]
+size = Vector3(0.6, 8, 42)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_15a1x"]
+size = Vector3(8, 8, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nk6y4"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fhyev"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_r884v"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7fjm5"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_m1j0n"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e0dfe"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1520n"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qb1gx"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7rr7q"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ggdtt"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jye1d"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u51hp"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7eioe"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_38rbd"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_luvs0"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h3h48"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_01woi"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ikol7"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1xgcq"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3ga1w"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_42cmx"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_btbhc"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ev2sc"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_snrfc"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g38po"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a0j0w"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sta14"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qlhv4"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vf0a2"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_t3jat"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ebypy"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_p7d1b"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oa18s"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_acdsp"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mmtds"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f7031"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_khtkr"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6hf2e"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b7bmt"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_30c67"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_14yqu"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kggqq"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v8xnt"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wyn7w"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bo5ne"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_w67ym"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ur5ef"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fduv6"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ekv7k"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hx2ic"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e58q0"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2h337"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1ak4d"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_anfpm"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_p2kx0"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mvblt"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1bciy"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a8uhg"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_afu2v"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4fgpr"]
+size = Vector3(5, 0.2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_i3bup"]
+size = Vector3(4.4, 10, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5mcl4"]
+size = Vector3(4.4, 10, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_khpag"]
+size = Vector3(4.4, 10, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g54p8"]
+size = Vector3(4.4, 10, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jxu45"]
+size = Vector3(4.4, 10, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_olvbd"]
+size = Vector3(4.4, 10, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ngndu"]
+size = Vector3(4.4, 10, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_q4asj"]
+size = Vector3(4.4, 10, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1242h"]
+size = Vector3(4.4, 10, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d2oc7"]
+size = Vector3(4.4, 10, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pxybo"]
+size = Vector3(4.4, 10, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_klnuj"]
+size = Vector3(4.4, 10, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_82y6r"]
+size = Vector3(4.4, 10, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1jyl4"]
+size = Vector3(4.4, 10, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ahvon"]
+size = Vector3(4.4, 10, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0hamo"]
+size = Vector3(4.4, 10, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_upmbp"]
+size = Vector3(4.4, 10, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d82tf"]
+size = Vector3(4.4, 10, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_j1i00"]
+size = Vector3(4.4, 10, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2ittj"]
+size = Vector3(4.4, 10, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lx4o7"]
+size = Vector3(4.4, 10, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_md2sb"]
+size = Vector3(4.4, 10, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lcsmq"]
+size = Vector3(4.4, 10, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_px825"]
+size = Vector3(4.4, 10, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rlo3c"]
+size = Vector3(4.4, 10, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5yh7b"]
+size = Vector3(4.4, 10, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jxwpp"]
+size = Vector3(4.4, 10, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xnejn"]
+size = Vector3(4.4, 10, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_y7hy4"]
+size = Vector3(4.4, 10, 1)
+
+[node name="sanctum" type="Node3D" unique_id=824897926]
+script = ExtResource("1_bdlig")
+id = "sanctum"
+title = "Источник"
+indoor = true
+ambient = Color(0.37254903, 0.5411765, 0.6509804, 1)
+ambient_energy = 0.85
+fog = Color(0.08627451, 0.1882353, 0.24705882, 1)
+fog_density = 0.022
+music = "sanctum"
+env_override = "mist"
+
+[node name="Nav" type="NavigationRegion3D" parent="." unique_id=1540948459]
+navigation_mesh = ExtResource("2_p3uhp")
+
+[node name="Props" type="Node3D" parent="Nav" unique_id=2085492103]
+
+[node name="TunnelFloor" type="StaticBody3D" parent="Nav/Props" unique_id=1406898905]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/TunnelFloor" unique_id=690445054]
+mesh = ExtResource("3_yrdth")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/TunnelFloor" unique_id=1053918577]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 26)
+shape = SubResource("BoxShape3D_w5s1e")
+
+[node name="rock_c" type="StaticBody3D" parent="Nav/Props" unique_id=337528278 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-1.252778, 0, -0.5030379, 0, 1.35, 0, 0.5030379, 0, -1.252778, -4.9, -0.4, 43)
+collision_mask = 0
+
+[node name="rock_c2" type="StaticBody3D" parent="Nav/Props" unique_id=70819299 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(0.11939234, 0, -1.1940459, 0, 1.2, 0, 1.1940459, 0, 0.11939234, -4.6, 1.7, 40.5)
+collision_mask = 0
+
+[node name="rock_c3" type="StaticBody3D" parent="Nav/Props" unique_id=1135287628 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(1.0653497, 0, -0.8291743, 0, 1.35, 0, 0.8291743, 0, 1.0653497, 4.9, -0.4, 43)
+collision_mask = 0
+
+[node name="rock_c4" type="StaticBody3D" parent="Nav/Props" unique_id=2138345390 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(1.1999327, 0, 0.01270906, 0, 1.2, 0, -0.01270906, 0, 1.1999327, 4.6, 1.7, 40.5)
+collision_mask = 0
+
+[node name="rock_c5" type="StaticBody3D" parent="Nav/Props" unique_id=1443959753 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(1.5999647, 0, -0.01061976, 0, 1.6, 0, 0.01061976, 0, 1.5999647, 0, 3.6, 43)
+collision_mask = 0
+
+[node name="rock_c6" type="StaticBody3D" parent="Nav/Props" unique_id=1451551952 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(1.4579657, 0, 0.6590418, 0, 1.6, 0, -0.6590418, 0, 1.4579657, 0, 3.7, 40.5)
+collision_mask = 0
+
+[node name="Beam" type="StaticBody3D" parent="Nav/Props" unique_id=1944570614]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Beam" unique_id=272142945]
+mesh = ExtResource("5_518bo")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Beam" unique_id=1807625389]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 1.6, 43)
+shape = SubResource("BoxShape3D_4rurb")
+
+[node name="rock_c7" type="StaticBody3D" parent="Nav/Props" unique_id=255137269 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(0.20530444, 0, 1.3342975, 0, 1.35, 0, -1.3342975, 0, 0.20530444, -4.9, -0.4, 38)
+collision_mask = 0
+
+[node name="rock_c8" type="StaticBody3D" parent="Nav/Props" unique_id=1763200021 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-0.7823036, 0, 0.9099457, 0, 1.2, 0, -0.9099457, 0, -0.7823036, -4.6, 1.7, 35.5)
+collision_mask = 0
+
+[node name="rock_c9" type="StaticBody3D" parent="Nav/Props" unique_id=1578477057 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-0.95323044, 0, 0.95595604, 0, 1.35, 0, -0.95595604, 0, -0.95323044, 4.9, -0.4, 38)
+collision_mask = 0
+
+[node name="rock_c10" type="StaticBody3D" parent="Nav/Props" unique_id=233456876 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(0.5541904, 0, -1.0643651, 0, 1.2, 0, 1.0643651, 0, 0.5541904, 4.6, 1.7, 35.5)
+collision_mask = 0
+
+[node name="rock_c11" type="StaticBody3D" parent="Nav/Props" unique_id=1697514631 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(0.5051467, 0, -1.5181656, 0, 1.6, 0, 1.5181656, 0, 0.5051467, 0, 3.6, 38)
+collision_mask = 0
+
+[node name="rock_c12" type="StaticBody3D" parent="Nav/Props" unique_id=304922792 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-0.059296068, 0, 1.5989009, 0, 1.6, 0, -1.5989009, 0, -0.059296068, 0, 3.7, 35.5)
+collision_mask = 0
+
+[node name="rock_c13" type="StaticBody3D" parent="Nav/Props" unique_id=1595098600 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(1.2850654, 0, 0.41365066, 0, 1.35, 0, -0.41365066, 0, 1.2850654, -4.9, -0.4, 33)
+collision_mask = 0
+
+[node name="rock_c14" type="StaticBody3D" parent="Nav/Props" unique_id=1269413134 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-0.92059505, 0, -0.7697434, 0, 1.2, 0, 0.7697434, 0, -0.92059505, -4.6, 1.7, 30.5)
+collision_mask = 0
+
+[node name="rock_c15" type="StaticBody3D" parent="Nav/Props" unique_id=593904256 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-0.07199086, 0, -1.3480791, 0, 1.35, 0, 1.3480791, 0, -0.07199086, 4.9, -0.4, 33)
+collision_mask = 0
+
+[node name="rock_c16" type="StaticBody3D" parent="Nav/Props" unique_id=780608132 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-1.1621106, 0, -0.29916406, 0, 1.2, 0, 0.29916406, 0, -1.1621106, 4.6, 1.7, 30.5)
+collision_mask = 0
+
+[node name="rock_c17" type="StaticBody3D" parent="Nav/Props" unique_id=858816126 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(1.2524451, 0, 0.9956814, 0, 1.6, 0, -0.9956814, 0, 1.2524451, 0, 3.6, 33)
+collision_mask = 0
+
+[node name="rock_c18" type="StaticBody3D" parent="Nav/Props" unique_id=233572087 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(1.282276, 0, -0.95695776, 0, 1.6, 0, 0.95695776, 0, 1.282276, 0, 3.7, 30.5)
+collision_mask = 0
+
+[node name="Beam2" type="StaticBody3D" parent="Nav/Props" unique_id=1528318797]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Beam2" unique_id=1372883279]
+mesh = ExtResource("6_y5y3h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Beam2" unique_id=867465681]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 1.6, 33)
+shape = SubResource("BoxShape3D_tphxt")
+
+[node name="rock_c19" type="StaticBody3D" parent="Nav/Props" unique_id=1682941024 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-0.45424366, 0, -1.2712839, 0, 1.35, 0, 1.2712839, 0, -0.45424366, -4.9, -0.4, 28)
+collision_mask = 0
+
+[node name="rock_c20" type="StaticBody3D" parent="Nav/Props" unique_id=1130681150 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(1.1779064, 0, 0.22920886, 0, 1.2, 0, -0.22920886, 0, 1.1779064, -4.6, 1.7, 25.5)
+collision_mask = 0
+
+[node name="rock_c21" type="StaticBody3D" parent="Nav/Props" unique_id=342168408 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-0.6169138, 0, -1.2007986, 0, 1.35, 0, 1.2007986, 0, -0.6169138, 4.9, -0.4, 28)
+collision_mask = 0
+
+[node name="rock_c22" type="StaticBody3D" parent="Nav/Props" unique_id=214961783 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(0.3018668, 0, -1.1614114, 0, 1.2, 0, 1.1614114, 0, 0.3018668, 4.6, 1.7, 25.5)
+collision_mask = 0
+
+[node name="rock_c23" type="StaticBody3D" parent="Nav/Props" unique_id=1885231044 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-0.5683043, 0, 1.4956706, 0, 1.6, 0, -1.4956706, 0, -0.5683043, 0, 3.6, 28)
+collision_mask = 0
+
+[node name="rock_c24" type="StaticBody3D" parent="Nav/Props" unique_id=319096666 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(0.89024574, 0, 1.3294595, 0, 1.6, 0, -1.3294595, 0, 0.89024574, 0, 3.7, 25.5)
+collision_mask = 0
+
+[node name="rock_c25" type="StaticBody3D" parent="Nav/Props" unique_id=2105249912 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(0.34847227, 0, -1.3042496, 0, 1.35, 0, 1.3042496, 0, 0.34847227, -4.9, -0.4, 23)
+collision_mask = 0
+
+[node name="rock_c26" type="StaticBody3D" parent="Nav/Props" unique_id=435037751 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(0.8089023, 0, -0.8863843, 0, 1.2, 0, 0.8863843, 0, 0.8089023, -4.6, 1.7, 20.5)
+collision_mask = 0
+
+[node name="rock_c27" type="StaticBody3D" parent="Nav/Props" unique_id=2133578472 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(1.272544, 0, 0.45070133, 0, 1.35, 0, -0.45070133, 0, 1.272544, 4.9, -0.4, 23)
+collision_mask = 0
+
+[node name="rock_c28" type="StaticBody3D" parent="Nav/Props" unique_id=1729664599 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-0.84569246, 0, -0.8513544, 0, 1.2, 0, 0.8513544, 0, -0.84569246, 4.6, 1.7, 20.5)
+collision_mask = 0
+
+[node name="rock_c29" type="StaticBody3D" parent="Nav/Props" unique_id=2059367036 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-0.63685447, 0, -1.4677931, 0, 1.6, 0, 1.4677931, 0, -0.63685447, 0, 3.6, 23)
+collision_mask = 0
+
+[node name="rock_c30" type="StaticBody3D" parent="Nav/Props" unique_id=936210533 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(0.2825863, 0, 1.5748476, 0, 1.6, 0, -1.5748476, 0, 0.2825863, 0, 3.7, 20.5)
+collision_mask = 0
+
+[node name="Beam3" type="StaticBody3D" parent="Nav/Props" unique_id=951535964]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Beam3" unique_id=1072869597]
+mesh = ExtResource("7_qksg8")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Beam3" unique_id=1939821571]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 1.6, 23)
+shape = SubResource("BoxShape3D_0a2sx")
+
+[node name="rock_c31" type="StaticBody3D" parent="Nav/Props" unique_id=1606205626 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(1.110736, 0, 0.7673105, 0, 1.35, 0, -0.7673105, 0, 1.110736, -4.9, -0.4, 18)
+collision_mask = 0
+
+[node name="rock_c32" type="StaticBody3D" parent="Nav/Props" unique_id=229920468 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-0.122918434, 0, -1.193688, 0, 1.2, 0, 1.193688, 0, -0.122918434, -4.6, 1.7, 15.5)
+collision_mask = 0
+
+[node name="rock_c33" type="StaticBody3D" parent="Nav/Props" unique_id=680647955 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-1.3397683, 0, 0.1658946, 0, 1.35, 0, -0.1658946, 0, -1.3397683, 4.9, -0.4, 18)
+collision_mask = 0
+
+[node name="rock_c34" type="StaticBody3D" parent="Nav/Props" unique_id=1742496321 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-0.31427664, 0, -1.1581149, 0, 1.2, 0, 1.1581149, 0, -0.31427664, 4.6, 1.7, 15.5)
+collision_mask = 0
+
+[node name="rock_c35" type="StaticBody3D" parent="Nav/Props" unique_id=2084231742 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-1.4827392, 0, 0.601236, 0, 1.6, 0, -0.601236, 0, -1.4827392, 0, 3.6, 18)
+collision_mask = 0
+
+[node name="rock_c36" type="StaticBody3D" parent="Nav/Props" unique_id=1723223666 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(0.046223905, 0, -1.5993322, 0, 1.6, 0, 1.5993322, 0, 0.046223905, 0, 3.7, 15.5)
+collision_mask = 0
+
+[node name="rock_c37" type="StaticBody3D" parent="Nav/Props" unique_id=665439274 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(1.0442652, 0, 0.85557604, 0, 1.35, 0, -0.85557604, 0, 1.0442652, -4.9, -0.4, 13)
+collision_mask = 0
+
+[node name="rock_c38" type="StaticBody3D" parent="Nav/Props" unique_id=1263260258 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-0.28758675, 0, 1.1650296, 0, 1.2, 0, -1.1650296, 0, -0.28758675, -4.6, 1.7, 10.5)
+collision_mask = 0
+
+[node name="rock_c39" type="StaticBody3D" parent="Nav/Props" unique_id=259155792 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(0.43754208, 0, -1.2771285, 0, 1.35, 0, 1.2771285, 0, 0.43754208, 4.9, -0.4, 13)
+collision_mask = 0
+
+[node name="rock_c40" type="StaticBody3D" parent="Nav/Props" unique_id=8769593 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(0.89861596, 0, 0.7952921, 0, 1.2, 0, -0.7952921, 0, 0.89861596, 4.6, 1.7, 10.5)
+collision_mask = 0
+
+[node name="rock_c41" type="StaticBody3D" parent="Nav/Props" unique_id=1787284165 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(0.24408253, 0, 1.5812728, 0, 1.6, 0, -1.5812728, 0, 0.24408253, 0, 3.6, 13)
+collision_mask = 0
+
+[node name="rock_c42" type="StaticBody3D" parent="Nav/Props" unique_id=1564227846 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-1.4029969, 0, -0.76915544, 0, 1.6, 0, 0.76915544, 0, -1.4029969, 0, 3.7, 10.5)
+collision_mask = 0
+
+[node name="Beam4" type="StaticBody3D" parent="Nav/Props" unique_id=270722687]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Beam4" unique_id=1177984494]
+mesh = ExtResource("8_npc23")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Beam4" unique_id=1476468161]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 1.6, 13)
+shape = SubResource("BoxShape3D_j5yd8")
+
+[node name="rock_c43" type="StaticBody3D" parent="Nav/Props" unique_id=1487970492 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(1.2584606, 0, -0.48864797, 0, 1.35, 0, 0.48864797, 0, 1.2584606, -4.9, -0.4, 8)
+collision_mask = 0
+
+[node name="rock_c44" type="StaticBody3D" parent="Nav/Props" unique_id=715463861 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(1.103414, 0, -0.4716753, 0, 1.2, 0, 0.4716753, 0, 1.103414, -4.6, 1.7, 5.5)
+collision_mask = 0
+
+[node name="rock_c45" type="StaticBody3D" parent="Nav/Props" unique_id=1377505981 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-0.8084946, 0, -1.0811274, 0, 1.35, 0, 1.0811274, 0, -0.8084946, 4.9, -0.4, 8)
+collision_mask = 0
+
+[node name="rock_c46" type="StaticBody3D" parent="Nav/Props" unique_id=1856630079 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-0.4646318, 0, 1.1063983, 0, 1.2, 0, -1.1063983, 0, -0.4646318, 4.6, 1.7, 5.5)
+collision_mask = 0
+
+[node name="rock_c47" type="StaticBody3D" parent="Nav/Props" unique_id=759829098 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-1.5722086, 0, 0.29691792, 0, 1.6, 0, -0.29691792, 0, -1.5722086, 0, 3.6, 8)
+collision_mask = 0
+
+[node name="rock_c48" type="StaticBody3D" parent="Nav/Props" unique_id=322875037 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(1.4875997, 0, -0.5891071, 0, 1.6, 0, 0.5891071, 0, 1.4875997, 0, 3.7, 5.5)
+collision_mask = 0
+
+[node name="Wall" type="StaticBody3D" parent="Nav/Props" unique_id=560906748]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3, 3, 26)
+collision_mask = 0
+
+[node name="@CollisionShape3D@15" type="CollisionShape3D" parent="Nav/Props/Wall" unique_id=276330584]
+shape = SubResource("BoxShape3D_c44gy")
+
+[node name="Wall2" type="StaticBody3D" parent="Nav/Props" unique_id=1382028511]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 3, 26)
+collision_mask = 0
+
+[node name="@CollisionShape3D@16" type="CollisionShape3D" parent="Nav/Props/Wall2" unique_id=1764408272]
+shape = SubResource("BoxShape3D_tx561")
+
+[node name="Wall3" type="StaticBody3D" parent="Nav/Props" unique_id=2014701161]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 46.2)
+collision_mask = 0
+
+[node name="@CollisionShape3D@17" type="CollisionShape3D" parent="Nav/Props/Wall3" unique_id=1532370668]
+shape = SubResource("BoxShape3D_15a1x")
+
+[node name="crystal" type="StaticBody3D" parent="Nav/Props" unique_id=1049348051 instance=ExtResource("9_eisfm")]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, -2.3, 0, 33)
+collision_mask = 0
+
+[node name="crystal2" type="StaticBody3D" parent="Nav/Props" unique_id=1107856987 instance=ExtResource("9_eisfm")]
+transform = Transform3D(-3.059797e-08, 0, 0.7, 0, 0.7, 0, -0.7, 0, -3.059797e-08, 2.4, 0, 22)
+collision_mask = 0
+
+[node name="crystal3" type="StaticBody3D" parent="Nav/Props" unique_id=483758705 instance=ExtResource("9_eisfm")]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, -2.4, 0, 12)
+collision_mask = 0
+
+[node name="crate" type="StaticBody3D" parent="Nav/Props" unique_id=1472027258 instance=ExtResource("10_srgq4")]
+transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, 2, 0, 41)
+collision_mask = 0
+
+[node name="barrel" type="StaticBody3D" parent="Nav/Props" unique_id=20089019 instance=ExtResource("11_mfe0f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0, 39.6)
+collision_mask = 0
+
+[node name="Hall" type="StaticBody3D" parent="Nav/Props" unique_id=961730916]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall" unique_id=973118715]
+mesh = ExtResource("12_mdf4h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall" unique_id=290736786]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.5, -0.1, -24.5)
+shape = SubResource("BoxShape3D_nk6y4")
+
+[node name="Hall2" type="StaticBody3D" parent="Nav/Props" unique_id=1340882493]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall2" unique_id=1270089204]
+mesh = ExtResource("13_u8k6c")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall2" unique_id=1594121131]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.5, -0.1, -19.5)
+shape = SubResource("BoxShape3D_fhyev")
+
+[node name="Hall3" type="StaticBody3D" parent="Nav/Props" unique_id=1934425176]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall3" unique_id=846491003]
+mesh = ExtResource("14_skh5p")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall3" unique_id=963170931]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.5, -0.1, -14.5)
+shape = SubResource("BoxShape3D_r884v")
+
+[node name="Hall4" type="StaticBody3D" parent="Nav/Props" unique_id=716876534]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall4" unique_id=1603694833]
+mesh = ExtResource("15_c6lit")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall4" unique_id=961976438]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.5, -0.1, -9.5)
+shape = SubResource("BoxShape3D_7fjm5")
+
+[node name="Hall5" type="StaticBody3D" parent="Nav/Props" unique_id=1843067103]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall5" unique_id=789377119]
+mesh = ExtResource("16_j2d0h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall5" unique_id=271099976]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.5, -0.1, -4.5)
+shape = SubResource("BoxShape3D_m1j0n")
+
+[node name="Hall6" type="StaticBody3D" parent="Nav/Props" unique_id=173413189]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall6" unique_id=1512895443]
+mesh = ExtResource("17_3ab7e")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall6" unique_id=1033599314]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.5, -0.1, 0.5)
+shape = SubResource("BoxShape3D_e0dfe")
+
+[node name="Hall7" type="StaticBody3D" parent="Nav/Props" unique_id=974230735]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall7" unique_id=1926017744]
+mesh = ExtResource("18_34e04")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall7" unique_id=1605286544]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, -0.1, -29.5)
+shape = SubResource("BoxShape3D_1520n")
+
+[node name="Hall8" type="StaticBody3D" parent="Nav/Props" unique_id=576718878]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall8" unique_id=618972363]
+mesh = ExtResource("19_e6yo8")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall8" unique_id=1682793983]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, -0.1, -24.5)
+shape = SubResource("BoxShape3D_qb1gx")
+
+[node name="Hall9" type="StaticBody3D" parent="Nav/Props" unique_id=2103838837]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall9" unique_id=2142051922]
+mesh = ExtResource("20_badvl")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall9" unique_id=1855755755]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, -0.1, -19.5)
+shape = SubResource("BoxShape3D_7rr7q")
+
+[node name="Hall10" type="StaticBody3D" parent="Nav/Props" unique_id=1421928347]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall10" unique_id=1080458082]
+mesh = ExtResource("21_u0g0p")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall10" unique_id=1166339066]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, -0.1, -14.5)
+shape = SubResource("BoxShape3D_ggdtt")
+
+[node name="Hall11" type="StaticBody3D" parent="Nav/Props" unique_id=291678663]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall11" unique_id=1828842539]
+mesh = ExtResource("22_cg441")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall11" unique_id=1897000960]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, -0.1, -9.5)
+shape = SubResource("BoxShape3D_jye1d")
+
+[node name="Hall12" type="StaticBody3D" parent="Nav/Props" unique_id=1042866843]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall12" unique_id=1726278148]
+mesh = ExtResource("23_d2x5r")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall12" unique_id=1442107365]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, -0.1, -4.5)
+shape = SubResource("BoxShape3D_u51hp")
+
+[node name="Hall13" type="StaticBody3D" parent="Nav/Props" unique_id=2058200688]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall13" unique_id=177386163]
+mesh = ExtResource("24_5xjin")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall13" unique_id=791596626]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, -0.1, 0.5)
+shape = SubResource("BoxShape3D_7eioe")
+
+[node name="Hall14" type="StaticBody3D" parent="Nav/Props" unique_id=861098357]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall14" unique_id=1427294927]
+mesh = ExtResource("25_4mb5k")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall14" unique_id=484558160]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, -0.1, 5.5)
+shape = SubResource("BoxShape3D_38rbd")
+
+[node name="Hall15" type="StaticBody3D" parent="Nav/Props" unique_id=2038197619]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall15" unique_id=502628188]
+mesh = ExtResource("26_tlq21")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall15" unique_id=1813730442]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, -0.1, -29.5)
+shape = SubResource("BoxShape3D_luvs0")
+
+[node name="Hall16" type="StaticBody3D" parent="Nav/Props" unique_id=1613062541]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall16" unique_id=1477777863]
+mesh = ExtResource("27_dviux")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall16" unique_id=662585392]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, -0.1, -24.5)
+shape = SubResource("BoxShape3D_h3h48")
+
+[node name="Hall17" type="StaticBody3D" parent="Nav/Props" unique_id=451592975]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall17" unique_id=1943370284]
+mesh = ExtResource("28_ddjsi")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall17" unique_id=1226905579]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, -0.1, -19.5)
+shape = SubResource("BoxShape3D_01woi")
+
+[node name="Hall18" type="StaticBody3D" parent="Nav/Props" unique_id=1499783103]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall18" unique_id=510329796]
+mesh = ExtResource("29_1072q")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall18" unique_id=661600342]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, -0.1, -14.5)
+shape = SubResource("BoxShape3D_ikol7")
+
+[node name="Hall19" type="StaticBody3D" parent="Nav/Props" unique_id=1951931336]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall19" unique_id=2113987122]
+mesh = ExtResource("30_tbdjw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall19" unique_id=918357553]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, -0.1, -9.5)
+shape = SubResource("BoxShape3D_1xgcq")
+
+[node name="Hall20" type="StaticBody3D" parent="Nav/Props" unique_id=243411019]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall20" unique_id=727505142]
+mesh = ExtResource("31_qfddq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall20" unique_id=2024285142]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, -0.1, -4.5)
+shape = SubResource("BoxShape3D_3ga1w")
+
+[node name="Hall21" type="StaticBody3D" parent="Nav/Props" unique_id=1074609195]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall21" unique_id=1926504701]
+mesh = ExtResource("32_jhi5v")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall21" unique_id=580894130]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, -0.1, 0.5)
+shape = SubResource("BoxShape3D_42cmx")
+
+[node name="Hall22" type="StaticBody3D" parent="Nav/Props" unique_id=786888666]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall22" unique_id=847642692]
+mesh = ExtResource("33_smyx3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall22" unique_id=1545546471]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, -0.1, 5.5)
+shape = SubResource("BoxShape3D_btbhc")
+
+[node name="Hall23" type="StaticBody3D" parent="Nav/Props" unique_id=1764656380]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall23" unique_id=95046378]
+mesh = ExtResource("34_25uu4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall23" unique_id=1674860997]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, -0.1, -29.5)
+shape = SubResource("BoxShape3D_ev2sc")
+
+[node name="Hall24" type="StaticBody3D" parent="Nav/Props" unique_id=1829400270]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall24" unique_id=855579824]
+mesh = ExtResource("35_o0gtp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall24" unique_id=1154665907]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, -0.1, -24.5)
+shape = SubResource("BoxShape3D_snrfc")
+
+[node name="Hall25" type="StaticBody3D" parent="Nav/Props" unique_id=1462035248]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall25" unique_id=372820291]
+mesh = ExtResource("36_tsiyn")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall25" unique_id=198007431]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, -0.1, -19.5)
+shape = SubResource("BoxShape3D_g38po")
+
+[node name="Hall26" type="StaticBody3D" parent="Nav/Props" unique_id=1858190248]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall26" unique_id=873218724]
+mesh = ExtResource("37_we8dt")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall26" unique_id=1243999135]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, -0.1, -14.5)
+shape = SubResource("BoxShape3D_a0j0w")
+
+[node name="Hall27" type="StaticBody3D" parent="Nav/Props" unique_id=517467991]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall27" unique_id=907351860]
+mesh = ExtResource("38_rj0tl")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall27" unique_id=1416163071]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, -0.1, -9.5)
+shape = SubResource("BoxShape3D_sta14")
+
+[node name="Hall28" type="StaticBody3D" parent="Nav/Props" unique_id=1152064595]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall28" unique_id=1096674439]
+mesh = ExtResource("39_ufkfq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall28" unique_id=159727535]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, -0.1, -4.5)
+shape = SubResource("BoxShape3D_qlhv4")
+
+[node name="Hall29" type="StaticBody3D" parent="Nav/Props" unique_id=1112626152]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall29" unique_id=1685385919]
+mesh = ExtResource("40_7jtps")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall29" unique_id=1121103898]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, -0.1, 0.5)
+shape = SubResource("BoxShape3D_vf0a2")
+
+[node name="Hall30" type="StaticBody3D" parent="Nav/Props" unique_id=556067497]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall30" unique_id=1653308056]
+mesh = ExtResource("41_7pf67")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall30" unique_id=312605337]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, -0.1, 5.5)
+shape = SubResource("BoxShape3D_t3jat")
+
+[node name="Hall31" type="StaticBody3D" parent="Nav/Props" unique_id=19649758]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall31" unique_id=103119517]
+mesh = ExtResource("42_lpwyj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall31" unique_id=306977431]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, -0.1, -29.5)
+shape = SubResource("BoxShape3D_ebypy")
+
+[node name="Hall32" type="StaticBody3D" parent="Nav/Props" unique_id=919090196]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall32" unique_id=1623750193]
+mesh = ExtResource("43_sl4hk")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall32" unique_id=286374715]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, -0.1, -24.5)
+shape = SubResource("BoxShape3D_p7d1b")
+
+[node name="Hall33" type="StaticBody3D" parent="Nav/Props" unique_id=1072688501]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall33" unique_id=545185339]
+mesh = ExtResource("44_ks7eg")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall33" unique_id=56551374]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, -0.1, -19.5)
+shape = SubResource("BoxShape3D_oa18s")
+
+[node name="Hall34" type="StaticBody3D" parent="Nav/Props" unique_id=259721181]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall34" unique_id=671269344]
+mesh = ExtResource("45_w625t")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall34" unique_id=2001365279]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, -0.1, -14.5)
+shape = SubResource("BoxShape3D_acdsp")
+
+[node name="Hall35" type="StaticBody3D" parent="Nav/Props" unique_id=1312147501]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall35" unique_id=158788548]
+mesh = ExtResource("46_4tfon")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall35" unique_id=1132877588]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, -0.1, -9.5)
+shape = SubResource("BoxShape3D_mmtds")
+
+[node name="Hall36" type="StaticBody3D" parent="Nav/Props" unique_id=1923565918]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall36" unique_id=871754124]
+mesh = ExtResource("47_44w2o")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall36" unique_id=146554839]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, -0.1, -4.5)
+shape = SubResource("BoxShape3D_f7031")
+
+[node name="Hall37" type="StaticBody3D" parent="Nav/Props" unique_id=582746402]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall37" unique_id=1662834392]
+mesh = ExtResource("48_fi5xi")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall37" unique_id=567083497]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, -0.1, 0.5)
+shape = SubResource("BoxShape3D_khtkr")
+
+[node name="Hall38" type="StaticBody3D" parent="Nav/Props" unique_id=61562830]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall38" unique_id=1723976718]
+mesh = ExtResource("49_vhvd6")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall38" unique_id=604642064]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, -0.1, 5.5)
+shape = SubResource("BoxShape3D_6hf2e")
+
+[node name="Hall39" type="StaticBody3D" parent="Nav/Props" unique_id=883603741]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall39" unique_id=405727334]
+mesh = ExtResource("50_0th1a")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall39" unique_id=1592119447]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, -0.1, -29.5)
+shape = SubResource("BoxShape3D_b7bmt")
+
+[node name="Hall40" type="StaticBody3D" parent="Nav/Props" unique_id=1285849669]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall40" unique_id=129301616]
+mesh = ExtResource("51_gpbjj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall40" unique_id=348640753]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, -0.1, -24.5)
+shape = SubResource("BoxShape3D_30c67")
+
+[node name="Hall41" type="StaticBody3D" parent="Nav/Props" unique_id=2098813190]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall41" unique_id=394346579]
+mesh = ExtResource("52_trgmf")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall41" unique_id=1134916375]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, -0.1, -19.5)
+shape = SubResource("BoxShape3D_14yqu")
+
+[node name="Hall42" type="StaticBody3D" parent="Nav/Props" unique_id=837903730]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall42" unique_id=532541839]
+mesh = ExtResource("53_5ynx2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall42" unique_id=2013740326]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, -0.1, -14.5)
+shape = SubResource("BoxShape3D_kggqq")
+
+[node name="Hall43" type="StaticBody3D" parent="Nav/Props" unique_id=2019436605]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall43" unique_id=19334584]
+mesh = ExtResource("54_ghonv")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall43" unique_id=1935497251]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, -0.1, -9.5)
+shape = SubResource("BoxShape3D_v8xnt")
+
+[node name="Hall44" type="StaticBody3D" parent="Nav/Props" unique_id=526164916]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall44" unique_id=146269077]
+mesh = ExtResource("55_3u54m")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall44" unique_id=284627371]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, -0.1, -4.5)
+shape = SubResource("BoxShape3D_wyn7w")
+
+[node name="Hall45" type="StaticBody3D" parent="Nav/Props" unique_id=176009317]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall45" unique_id=67603253]
+mesh = ExtResource("56_spa7m")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall45" unique_id=1631519954]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, -0.1, 0.5)
+shape = SubResource("BoxShape3D_bo5ne")
+
+[node name="Hall46" type="StaticBody3D" parent="Nav/Props" unique_id=1080622053]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall46" unique_id=1658471312]
+mesh = ExtResource("57_th26w")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall46" unique_id=574674241]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, -0.1, 5.5)
+shape = SubResource("BoxShape3D_w67ym")
+
+[node name="Hall47" type="StaticBody3D" parent="Nav/Props" unique_id=711543375]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall47" unique_id=1819929086]
+mesh = ExtResource("58_gs8s3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall47" unique_id=281302907]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, -0.1, -29.5)
+shape = SubResource("BoxShape3D_ur5ef")
+
+[node name="Hall48" type="StaticBody3D" parent="Nav/Props" unique_id=436904865]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall48" unique_id=457515347]
+mesh = ExtResource("59_ew3oh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall48" unique_id=1262102635]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, -0.1, -24.5)
+shape = SubResource("BoxShape3D_fduv6")
+
+[node name="Hall49" type="StaticBody3D" parent="Nav/Props" unique_id=348358968]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall49" unique_id=379288656]
+mesh = ExtResource("60_ux61x")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall49" unique_id=2034185473]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, -0.1, -19.5)
+shape = SubResource("BoxShape3D_ekv7k")
+
+[node name="Hall50" type="StaticBody3D" parent="Nav/Props" unique_id=595291271]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall50" unique_id=726499042]
+mesh = ExtResource("61_7y324")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall50" unique_id=903436293]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, -0.1, -14.5)
+shape = SubResource("BoxShape3D_hx2ic")
+
+[node name="Hall51" type="StaticBody3D" parent="Nav/Props" unique_id=752916513]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall51" unique_id=192990754]
+mesh = ExtResource("62_mpsrx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall51" unique_id=1681108355]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, -0.1, -9.5)
+shape = SubResource("BoxShape3D_e58q0")
+
+[node name="Hall52" type="StaticBody3D" parent="Nav/Props" unique_id=238490112]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall52" unique_id=1635177169]
+mesh = ExtResource("63_r386j")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall52" unique_id=269698088]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, -0.1, -4.5)
+shape = SubResource("BoxShape3D_2h337")
+
+[node name="Hall53" type="StaticBody3D" parent="Nav/Props" unique_id=254838330]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall53" unique_id=731994964]
+mesh = ExtResource("64_emx5r")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall53" unique_id=2113317537]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, -0.1, 0.5)
+shape = SubResource("BoxShape3D_1ak4d")
+
+[node name="Hall54" type="StaticBody3D" parent="Nav/Props" unique_id=37988653]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall54" unique_id=116787313]
+mesh = ExtResource("65_xucto")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall54" unique_id=314864547]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, -0.1, 5.5)
+shape = SubResource("BoxShape3D_anfpm")
+
+[node name="Hall55" type="StaticBody3D" parent="Nav/Props" unique_id=588245171]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall55" unique_id=783709749]
+mesh = ExtResource("66_tgpkm")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall55" unique_id=1760857875]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.5, -0.1, -24.5)
+shape = SubResource("BoxShape3D_p2kx0")
+
+[node name="Hall56" type="StaticBody3D" parent="Nav/Props" unique_id=1573244319]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall56" unique_id=1355511986]
+mesh = ExtResource("67_7103r")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall56" unique_id=1312485426]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.5, -0.1, -19.5)
+shape = SubResource("BoxShape3D_mvblt")
+
+[node name="Hall57" type="StaticBody3D" parent="Nav/Props" unique_id=1797775837]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall57" unique_id=80155798]
+mesh = ExtResource("68_xcjg6")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall57" unique_id=257568031]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.5, -0.1, -14.5)
+shape = SubResource("BoxShape3D_1bciy")
+
+[node name="Hall58" type="StaticBody3D" parent="Nav/Props" unique_id=974004144]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall58" unique_id=832190133]
+mesh = ExtResource("69_oplr2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall58" unique_id=568257119]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.5, -0.1, -9.5)
+shape = SubResource("BoxShape3D_a8uhg")
+
+[node name="Hall59" type="StaticBody3D" parent="Nav/Props" unique_id=1713130685]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall59" unique_id=1358610006]
+mesh = ExtResource("70_1ekfy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall59" unique_id=1090220654]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.5, -0.1, -4.5)
+shape = SubResource("BoxShape3D_afu2v")
+
+[node name="Hall60" type="StaticBody3D" parent="Nav/Props" unique_id=1854570720]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Nav/Props/Hall60" unique_id=1989082976]
+mesh = ExtResource("71_rw3gt")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Nav/Props/Hall60" unique_id=1043630463]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.5, -0.1, 0.5)
+shape = SubResource("BoxShape3D_4fgpr")
+
+[node name="rock_c49" type="StaticBody3D" parent="Nav/Props" unique_id=1932006376 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-1.1991333, 0, 0.9011544, 0, 1.5, 0, -0.9011544, 0, -1.1991333, 3.8671575, -0.5, 6.1935453)
+collision_mask = 0
+
+[node name="rock_c50" type="StaticBody3D" parent="Nav/Props" unique_id=977601199 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(1.2268971, 0, 1.0269974, 0, 1.6, 0, -1.0269974, 0, 1.2268971, 4.0605154, 2.6, 6.9760633)
+collision_mask = 0
+
+[node name="rock_c51" type="StaticBody3D" parent="Nav/Props" unique_id=61169961 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(1.4423356, 0, 0.89981574, 0, 1.7, 0, -0.89981574, 0, 1.4423356, 3.7511427, 5.6, 5.802286)
+collision_mask = 0
+
+[node name="Ring" type="StaticBody3D" parent="Nav/Props" unique_id=177762769]
+transform = Transform3D(0.9781476, 0, 0.2079117, 0, 1, 0, -0.2079117, 0, 0.9781476, 3.6176634, 4, 5.019768)
+collision_mask = 0
+
+[node name="@CollisionShape3D@18" type="CollisionShape3D" parent="Nav/Props/Ring" unique_id=2027130884]
+shape = SubResource("BoxShape3D_i3bup")
+
+[node name="rock_c52" type="StaticBody3D" parent="Nav/Props" unique_id=866262978 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(1.2641346, 0, 0.8074428, 0, 1.5, 0, -0.8074428, 0, 1.2641346, 7.5653014, -0.5, 4.9919457)
+collision_mask = 0
+
+[node name="rock_c53" type="StaticBody3D" parent="Nav/Props" unique_id=808270330 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-1.5249739, 0, -0.4842051, 0, 1.6, 0, 0.4842051, 0, -1.5249739, 7.943567, 2.6, 5.7227817)
+collision_mask = 0
+
+[node name="rock_c54" type="StaticBody3D" parent="Nav/Props" unique_id=1204617456 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(0.5332536, 0, 1.6141998, 0, 1.7, 0, -1.6141998, 0, 0.5332536, 7.3383427, 5.6, 4.6265273)
+collision_mask = 0
+
+[node name="Ring2" type="StaticBody3D" parent="Nav/Props" unique_id=301198085]
+transform = Transform3D(0.9135454, 0, 0.40673664, 0, 1, 0, -0.40673664, 0, 0.9135454, 7.0772176, 4, 3.895691)
+collision_mask = 0
+
+[node name="@CollisionShape3D@19" type="CollisionShape3D" parent="Nav/Props/Ring2" unique_id=1392226112]
+shape = SubResource("BoxShape3D_5mcl4")
+
+[node name="rock_c55" type="StaticBody3D" parent="Nav/Props" unique_id=2035629706 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(0.52184653, 0, 1.4062988, 0, 1.5, 0, -1.4062988, 0, 0.52184653, 10.932806, -0.5, 3.0477161)
+collision_mask = 0
+
+[node name="rock_c56" type="StaticBody3D" parent="Nav/Props" unique_id=314780946 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-1.3678011, 0, 0.83013266, 0, 1.6, 0, -0.83013266, 0, -1.3678011, 11.479446, 2.6, 3.6949296)
+collision_mask = 0
+
+[node name="rock_c57" type="StaticBody3D" parent="Nav/Props" unique_id=256703256 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-1.523877, 0, 0.75352424, 0, 1.7, 0, -0.75352424, 0, -1.523877, 10.604821, 5.6, 2.7241094)
+collision_mask = 0
+
+[node name="Ring3" type="StaticBody3D" parent="Nav/Props" unique_id=1800584176]
+transform = Transform3D(0.809017, 0, 0.58778524, 0, 1, 0, -0.58778524, 0, 0.809017, 10.227464, 4, 2.0768957)
+collision_mask = 0
+
+[node name="@CollisionShape3D@20" type="CollisionShape3D" parent="Nav/Props/Ring3" unique_id=667436724]
+shape = SubResource("BoxShape3D_khpag")
+
+[node name="rock_c58" type="StaticBody3D" parent="Nav/Props" unique_id=1205048735 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(0.7168984, 0, 1.317595, 0, 1.5, 0, -1.317595, 0, 0.7168984, 13.822494, -0.5, 0.44582927)
+collision_mask = 0
+
+[node name="rock_c59" type="StaticBody3D" parent="Nav/Props" unique_id=1245096834 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(0.91645557, 0, -1.3115294, 0, 1.6, 0, 1.3115294, 0, 0.91645557, 14.513618, 2.6, 0.98113376)
+collision_mask = 0
+
+[node name="rock_c60" type="StaticBody3D" parent="Nav/Props" unique_id=2137550781 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-1.6824821, 0, 0.2434217, 0, 1.7, 0, -0.2434217, 0, -1.6824821, 13.407819, 5.6, 0.17817703)
+collision_mask = 0
+
+[node name="Ring4" type="StaticBody3D" parent="Nav/Props" unique_id=210922373]
+transform = Transform3D(0.66913056, 0, 0.74314487, 0, 1, 0, -0.74314487, 0, 0.66913056, 12.93072, 4, -0.35712746)
+collision_mask = 0
+
+[node name="@CollisionShape3D@21" type="CollisionShape3D" parent="Nav/Props/Ring4" unique_id=1938754559]
+shape = SubResource("BoxShape3D_g54p8")
+
+[node name="rock_c61" type="StaticBody3D" parent="Nav/Props" unique_id=212247225 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(1.1117928, 0, 1.0069344, 0, 1.5, 0, -1.0069344, 0, 1.1117928, 16.108072, -0.5, -2.7)
+collision_mask = 0
+
+[node name="rock_c62" type="StaticBody3D" parent="Nav/Props" unique_id=1344043876 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-0.636207, 0, -1.4680738, 0, 1.6, 0, 1.4680738, 0, -0.636207, 16.913477, 2.6, -2.3)
+collision_mask = 0
+
+[node name="rock_c63" type="StaticBody3D" parent="Nav/Props" unique_id=291205938 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-1.6182084, 0, 0.52096236, 0, 1.7, 0, -0.52096236, 0, -1.6182084, 15.62483, 5.6, -2.9)
+collision_mask = 0
+
+[node name="Ring5" type="StaticBody3D" parent="Nav/Props" unique_id=272304797]
+transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49999997, 15.068842, 4, -3.3)
+collision_mask = 0
+
+[node name="@CollisionShape3D@22" type="CollisionShape3D" parent="Nav/Props/Ring5" unique_id=523825267]
+shape = SubResource("BoxShape3D_jxu45")
+
+[node name="rock_c64" type="StaticBody3D" parent="Nav/Props" unique_id=835621832 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-0.64754665, 0, 1.3530275, 0, 1.5, 0, -1.3530275, 0, -0.64754665, 17.689651, -0.5, -6.252284)
+collision_mask = 0
+
+[node name="rock_c65" type="StaticBody3D" parent="Nav/Props" unique_id=50610433 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-1.4945375, 0, 0.5712773, 0, 1.6, 0, -0.5712773, 0, -1.4945375, 18.574133, 2.6, -6.00507)
+collision_mask = 0
+
+[node name="rock_c66" type="StaticBody3D" parent="Nav/Props" unique_id=1951552344 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(0.6786369, 0, -1.5586699, 0, 1.7, 0, 1.5586699, 0, 0.6786369, 17.158962, 5.6, -6.3758907)
+collision_mask = 0
+
+[node name="Ring6" type="StaticBody3D" parent="Nav/Props" unique_id=955642079]
+transform = Transform3D(0.30901697, 0, 0.95105654, 0, 1, 0, -0.95105654, 0, 0.30901697, 16.548384, 4, -6.623104)
+collision_mask = 0
+
+[node name="@CollisionShape3D@23" type="CollisionShape3D" parent="Nav/Props/Ring6" unique_id=437477120]
+shape = SubResource("BoxShape3D_olvbd")
+
+[node name="rock_c67" type="StaticBody3D" parent="Nav/Props" unique_id=425920267 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(1.4767019, 0, 0.26334664, 0, 1.5, 0, -0.26334664, 0, 1.4767019, 18.498108, -0.5, -10.055771)
+collision_mask = 0
+
+[node name="rock_c68" type="StaticBody3D" parent="Nav/Props" unique_id=1360988961 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-0.14157407, 0, -1.5937241, 0, 1.6, 0, 1.5937241, 0, -0.14157407, 19.423012, 2.6, -9.972148)
+collision_mask = 0
+
+[node name="rock_c69" type="StaticBody3D" parent="Nav/Props" unique_id=452771452 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(0.76117593, 0, 1.5200696, 0, 1.7, 0, -1.5200696, 0, 0.76117593, 17.943165, 5.6, -10.097582)
+collision_mask = 0
+
+[node name="Ring7" type="StaticBody3D" parent="Nav/Props" unique_id=1599754387]
+transform = Transform3D(0.10452842, 0, 0.9945219, 0, 1, 0, -0.9945219, 0, 0.10452842, 17.304682, 4, -10.181205)
+collision_mask = 0
+
+[node name="@CollisionShape3D@24" type="CollisionShape3D" parent="Nav/Props/Ring7" unique_id=1974223734]
+shape = SubResource("BoxShape3D_ngndu")
+
+[node name="rock_c70" type="StaticBody3D" parent="Nav/Props" unique_id=1369934046 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(0.009604144, 0, 1.4999692, 0, 1.5, 0, -1.4999692, 0, 0.009604144, 18.498108, -0.5, -13.944229)
+collision_mask = 0
+
+[node name="rock_c71" type="StaticBody3D" parent="Nav/Props" unique_id=1058835280 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(0.7053437, 0, 1.4361373, 0, 1.6, 0, -1.4361373, 0, 0.7053437, 19.423012, 2.6, -14.027852)
+collision_mask = 0
+
+[node name="rock_c72" type="StaticBody3D" parent="Nav/Props" unique_id=1434492241 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-1.0172752, 0, -1.3620393, 0, 1.7, 0, 1.3620393, 0, -1.0172752, 17.943165, 5.6, -13.902418)
+collision_mask = 0
+
+[node name="Ring8" type="StaticBody3D" parent="Nav/Props" unique_id=950095146]
+transform = Transform3D(-0.10452851, 0, 0.9945219, 0, 1, 0, -0.9945219, 0, -0.10452851, 17.304682, 4, -13.818795)
+collision_mask = 0
+
+[node name="@CollisionShape3D@25" type="CollisionShape3D" parent="Nav/Props/Ring8" unique_id=1728190906]
+shape = SubResource("BoxShape3D_q4asj")
+
+[node name="rock_c73" type="StaticBody3D" parent="Nav/Props" unique_id=1518586744 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-1.1878376, 0, -0.9159924, 0, 1.5, 0, 0.9159924, 0, -1.1878376, 17.689651, -0.5, -17.747717)
+collision_mask = 0
+
+[node name="rock_c74" type="StaticBody3D" parent="Nav/Props" unique_id=1410876884 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-0.7840459, 0, -1.3947301, 0, 1.6, 0, 1.3947301, 0, -0.7840459, 18.574133, 2.6, -17.99493)
+collision_mask = 0
+
+[node name="rock_c75" type="StaticBody3D" parent="Nav/Props" unique_id=1504951387 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(1.4002407, 0, -0.9640156, 0, 1.7, 0, 0.9640156, 0, 1.4002407, 17.158962, 5.6, -17.62411)
+collision_mask = 0
+
+[node name="Ring9" type="StaticBody3D" parent="Nav/Props" unique_id=1137828981]
+transform = Transform3D(-0.30901703, 0, 0.9510565, 0, 1, 0, -0.9510565, 0, -0.30901703, 16.548384, 4, -17.376896)
+collision_mask = 0
+
+[node name="@CollisionShape3D@26" type="CollisionShape3D" parent="Nav/Props/Ring9" unique_id=1054598800]
+shape = SubResource("BoxShape3D_1242h")
+
+[node name="rock_c76" type="StaticBody3D" parent="Nav/Props" unique_id=2123227282 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-1.4511305, 0, 0.3797633, 0, 1.5, 0, -0.3797633, 0, -1.4511305, 16.108072, -0.5, -21.3)
+collision_mask = 0
+
+[node name="rock_c77" type="StaticBody3D" parent="Nav/Props" unique_id=1297264090 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(1.5686814, 0, 0.31502193, 0, 1.6, 0, -0.31502193, 0, 1.5686814, 16.913477, 2.6, -21.7)
+collision_mask = 0
+
+[node name="rock_c78" type="StaticBody3D" parent="Nav/Props" unique_id=1427579495 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-1.3460188, 0, 1.0383803, 0, 1.7, 0, -1.0383803, 0, -1.3460188, 15.62483, 5.6, -21.1)
+collision_mask = 0
+
+[node name="Ring10" type="StaticBody3D" parent="Nav/Props" unique_id=1933787987]
+transform = Transform3D(-0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.50000006, 15.068842, 4, -20.7)
+collision_mask = 0
+
+[node name="@CollisionShape3D@27" type="CollisionShape3D" parent="Nav/Props/Ring10" unique_id=402922270]
+shape = SubResource("BoxShape3D_d2oc7")
+
+[node name="rock_c79" type="StaticBody3D" parent="Nav/Props" unique_id=1116848120 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-1.1293802, 0, -0.9871679, 0, 1.5, 0, 0.9871679, 0, -1.1293802, 13.822494, -0.5, -24.44583)
+collision_mask = 0
+
+[node name="rock_c80" type="StaticBody3D" parent="Nav/Props" unique_id=1287178120 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-0.21286027, 0, 1.5857776, 0, 1.6, 0, -1.5857776, 0, -0.21286027, 14.513618, 2.6, -24.981134)
+collision_mask = 0
+
+[node name="rock_c81" type="StaticBody3D" parent="Nav/Props" unique_id=1849590518 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-1.6997205, 0, -0.030826459, 0, 1.7, 0, 0.030826459, 0, -1.6997205, 13.407819, 5.6, -24.178177)
+collision_mask = 0
+
+[node name="Ring11" type="StaticBody3D" parent="Nav/Props" unique_id=433418519]
+transform = Transform3D(-0.6691307, 0, 0.7431448, 0, 1, 0, -0.7431448, 0, -0.6691307, 12.93072, 4, -23.642872)
+collision_mask = 0
+
+[node name="@CollisionShape3D@28" type="CollisionShape3D" parent="Nav/Props/Ring11" unique_id=1490721381]
+shape = SubResource("BoxShape3D_pxybo")
+
+[node name="rock_c82" type="StaticBody3D" parent="Nav/Props" unique_id=1909130722 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(1.4581294, 0, 0.35193512, 0, 1.5, 0, -0.35193512, 0, 1.4581294, 10.932806, -0.5, -27.047716)
+collision_mask = 0
+
+[node name="rock_c83" type="StaticBody3D" parent="Nav/Props" unique_id=1253643364 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-1.2465409, 0, -1.0030631, 0, 1.6, 0, 1.0030631, 0, -1.2465409, 11.479446, 2.6, -27.69493)
+collision_mask = 0
+
+[node name="rock_c84" type="StaticBody3D" parent="Nav/Props" unique_id=1979180005 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(1.0096838, 0, 1.3676764, 0, 1.7, 0, -1.3676764, 0, 1.0096838, 10.604821, 5.6, -26.72411)
+collision_mask = 0
+
+[node name="Ring12" type="StaticBody3D" parent="Nav/Props" unique_id=412045307]
+transform = Transform3D(-0.80901706, 0, 0.5877852, 0, 1, 0, -0.5877852, 0, -0.80901706, 10.227464, 4, -26.076895)
+collision_mask = 0
+
+[node name="@CollisionShape3D@29" type="CollisionShape3D" parent="Nav/Props/Ring12" unique_id=151372715]
+shape = SubResource("BoxShape3D_klnuj")
+
+[node name="rock_c85" type="StaticBody3D" parent="Nav/Props" unique_id=383025542 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(1.151075, 0, -0.96178293, 0, 1.5, 0, 0.96178293, 0, 1.151075, 7.5653014, -0.5, -28.991945)
+collision_mask = 0
+
+[node name="rock_c86" type="StaticBody3D" parent="Nav/Props" unique_id=1733428071 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-0.9129602, 0, -1.313965, 0, 1.6, 0, 1.313965, 0, -0.9129602, 7.943567, 2.6, -29.722782)
+collision_mask = 0
+
+[node name="rock_c87" type="StaticBody3D" parent="Nav/Props" unique_id=184226557 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-1.525125, 0, 0.7509952, 0, 1.7, 0, -0.7509952, 0, -1.525125, 7.3383427, 5.6, -28.626528)
+collision_mask = 0
+
+[node name="Ring13" type="StaticBody3D" parent="Nav/Props" unique_id=1401401446]
+transform = Transform3D(-0.9135455, 0, 0.40673658, 0, 1, 0, -0.40673658, 0, -0.9135455, 7.0772176, 4, -27.89569)
+collision_mask = 0
+
+[node name="@CollisionShape3D@30" type="CollisionShape3D" parent="Nav/Props/Ring13" unique_id=679055062]
+shape = SubResource("BoxShape3D_82y6r")
+
+[node name="rock_c88" type="StaticBody3D" parent="Nav/Props" unique_id=1084870656 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-1.388507, 0, 0.5674931, 0, 1.5, 0, -0.5674931, 0, -1.388507, 3.8671575, -0.5, -30.193546)
+collision_mask = 0
+
+[node name="rock_c89" type="StaticBody3D" parent="Nav/Props" unique_id=1467277848 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-1.4215574, 0, 0.73428506, 0, 1.6, 0, -0.73428506, 0, -1.4215574, 4.0605154, 2.6, -30.976063)
+collision_mask = 0
+
+[node name="rock_c90" type="StaticBody3D" parent="Nav/Props" unique_id=51909162 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(1.266834, 0, 1.1336365, 0, 1.7, 0, -1.1336365, 0, 1.266834, 3.7511427, 5.6, -29.802286)
+collision_mask = 0
+
+[node name="Ring14" type="StaticBody3D" parent="Nav/Props" unique_id=1784252566]
+transform = Transform3D(-0.9781476, 0, 0.20791161, 0, 1, 0, -0.20791161, 0, -0.9781476, 3.6176634, 4, -29.019768)
+collision_mask = 0
+
+[node name="@CollisionShape3D@31" type="CollisionShape3D" parent="Nav/Props/Ring14" unique_id=30785814]
+shape = SubResource("BoxShape3D_1jyl4")
+
+[node name="rock_c91" type="StaticBody3D" parent="Nav/Props" unique_id=823178906 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(1.0157512, 0, 1.1037434, 0, 1.5, 0, -1.1037434, 0, 1.0157512, 1.0537902e-14, -0.5, -30.6)
+collision_mask = 0
+
+[node name="rock_c92" type="StaticBody3D" parent="Nav/Props" unique_id=496932246 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-0.61617637, 0, 1.4765929, 0, 1.6, 0, -1.4765929, 0, -0.61617637, 1.1064797e-14, 2.6, -31.4)
+collision_mask = 0
+
+[node name="rock_c93" type="StaticBody3D" parent="Nav/Props" unique_id=1014502090 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-0.93410826, 0, 1.4203669, 0, 1.7, 0, -1.4203669, 0, -0.93410826, 1.0221765e-14, 5.6, -30.2)
+collision_mask = 0
+
+[node name="Ring15" type="StaticBody3D" parent="Nav/Props" unique_id=271440050]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 9.858038e-15, 4, -29.4)
+collision_mask = 0
+
+[node name="@CollisionShape3D@32" type="CollisionShape3D" parent="Nav/Props/Ring15" unique_id=225372667]
+shape = SubResource("BoxShape3D_ahvon")
+
+[node name="rock_c94" type="StaticBody3D" parent="Nav/Props" unique_id=1218530388 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-1.3847699, 0, -0.57655215, 0, 1.5, 0, 0.57655215, 0, -1.3847699, -3.8671575, -0.5, -30.193546)
+collision_mask = 0
+
+[node name="rock_c95" type="StaticBody3D" parent="Nav/Props" unique_id=1429718870 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(1.0280861, 0, 1.2259849, 0, 1.6, 0, -1.2259849, 0, 1.0280861, -4.0605154, 2.6, -30.976063)
+collision_mask = 0
+
+[node name="rock_c96" type="StaticBody3D" parent="Nav/Props" unique_id=1379649525 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-1.5843884, 0, 0.6162092, 0, 1.7, 0, -0.6162092, 0, -1.5843884, -3.7511427, 5.6, -29.802286)
+collision_mask = 0
+
+[node name="Ring16" type="StaticBody3D" parent="Nav/Props" unique_id=542587632]
+transform = Transform3D(-0.97814757, 0, -0.20791179, 0, 1, 0, 0.20791179, 0, -0.97814757, -3.6176634, 4, -29.019768)
+collision_mask = 0
+
+[node name="@CollisionShape3D@33" type="CollisionShape3D" parent="Nav/Props/Ring16" unique_id=1911944404]
+shape = SubResource("BoxShape3D_0hamo")
+
+[node name="rock_c97" type="StaticBody3D" parent="Nav/Props" unique_id=1069972854 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(1.4971243, 0, 0.09283794, 0, 1.5, 0, -0.09283794, 0, 1.4971243, -7.5653014, -0.5, -28.991945)
+collision_mask = 0
+
+[node name="rock_c98" type="StaticBody3D" parent="Nav/Props" unique_id=400536195 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-1.5950105, 0, 0.12625967, 0, 1.6, 0, -0.12625967, 0, -1.5950105, -7.943567, 2.6, -29.722782)
+collision_mask = 0
+
+[node name="rock_c99" type="StaticBody3D" parent="Nav/Props" unique_id=1001200105 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-1.1906216, 0, 1.2134333, 0, 1.7, 0, -1.2134333, 0, -1.1906216, -7.3383427, 5.6, -28.626528)
+collision_mask = 0
+
+[node name="Ring17" type="StaticBody3D" parent="Nav/Props" unique_id=1892615527]
+transform = Transform3D(-0.9135454, 0, -0.40673673, 0, 1, 0, 0.40673673, 0, -0.9135454, -7.0772176, 4, -27.89569)
+collision_mask = 0
+
+[node name="@CollisionShape3D@34" type="CollisionShape3D" parent="Nav/Props/Ring17" unique_id=835862491]
+shape = SubResource("BoxShape3D_upmbp")
+
+[node name="rock_c100" type="StaticBody3D" parent="Nav/Props" unique_id=899699337 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-1.4909275, 0, 0.1647276, 0, 1.5, 0, -0.1647276, 0, -1.4909275, -10.932806, -0.5, -27.047716)
+collision_mask = 0
+
+[node name="rock_c101" type="StaticBody3D" parent="Nav/Props" unique_id=1417483579 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-1.2324207, 0, 1.0203624, 0, 1.6, 0, -1.0203624, 0, -1.2324207, -11.479446, 2.6, -27.69493)
+collision_mask = 0
+
+[node name="rock_c102" type="StaticBody3D" parent="Nav/Props" unique_id=1375003190 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(0.69474465, 0, 1.5515573, 0, 1.7, 0, -1.5515573, 0, 0.69474465, -10.604821, 5.6, -26.72411)
+collision_mask = 0
+
+[node name="Ring18" type="StaticBody3D" parent="Nav/Props" unique_id=2143984967]
+transform = Transform3D(-0.80901694, 0, -0.58778536, 0, 1, 0, 0.58778536, 0, -0.80901694, -10.227464, 4, -26.076895)
+collision_mask = 0
+
+[node name="@CollisionShape3D@35" type="CollisionShape3D" parent="Nav/Props/Ring18" unique_id=1928186115]
+shape = SubResource("BoxShape3D_d82tf")
+
+[node name="rock_c103" type="StaticBody3D" parent="Nav/Props" unique_id=1544720318 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-1.2453297, 0, 0.8361542, 0, 1.5, 0, -0.8361542, 0, -1.2453297, -13.822494, -0.5, -24.44583)
+collision_mask = 0
+
+[node name="rock_c104" type="StaticBody3D" parent="Nav/Props" unique_id=1872983673 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(0.053673517, 0, 1.5990995, 0, 1.6, 0, -1.5990995, 0, 0.053673517, -14.513618, 2.6, -24.981134)
+collision_mask = 0
+
+[node name="rock_c105" type="StaticBody3D" parent="Nav/Props" unique_id=659859451 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-1.6622751, 0, -0.35614863, 0, 1.7, 0, 0.35614863, 0, -1.6622751, -13.407819, 5.6, -24.178177)
+collision_mask = 0
+
+[node name="Ring19" type="StaticBody3D" parent="Nav/Props" unique_id=642324017]
+transform = Transform3D(-0.6691305, 0, -0.74314487, 0, 1, 0, 0.74314487, 0, -0.6691305, -12.93072, 4, -23.642872)
+collision_mask = 0
+
+[node name="@CollisionShape3D@36" type="CollisionShape3D" parent="Nav/Props/Ring19" unique_id=822988376]
+shape = SubResource("BoxShape3D_j1i00")
+
+[node name="rock_c106" type="StaticBody3D" parent="Nav/Props" unique_id=814894637 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(1.3987381, 0, 0.5417856, 0, 1.5, 0, -0.5417856, 0, 1.3987381, -16.108072, -0.5, -21.3)
+collision_mask = 0
+
+[node name="rock_c107" type="StaticBody3D" parent="Nav/Props" unique_id=748878226 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-1.0439925, 0, -1.2124685, 0, 1.6, 0, 1.2124685, 0, -1.0439925, -16.913477, 2.6, -21.7)
+collision_mask = 0
+
+[node name="rock_c108" type="StaticBody3D" parent="Nav/Props" unique_id=160321278 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-1.2067279, 0, -1.1974173, 0, 1.7, 0, 1.1974173, 0, -1.2067279, -15.62483, 5.6, -21.1)
+collision_mask = 0
+
+[node name="Ring20" type="StaticBody3D" parent="Nav/Props" unique_id=875769163]
+transform = Transform3D(-0.4999999, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, -0.4999999, -15.068842, 4, -20.7)
+collision_mask = 0
+
+[node name="@CollisionShape3D@37" type="CollisionShape3D" parent="Nav/Props/Ring20" unique_id=1745914128]
+shape = SubResource("BoxShape3D_2ittj")
+
+[node name="rock_c109" type="StaticBody3D" parent="Nav/Props" unique_id=937550447 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(0.88598883, 0, -1.2103817, 0, 1.5, 0, 1.2103817, 0, 0.88598883, -17.689651, -0.5, -17.747717)
+collision_mask = 0
+
+[node name="rock_c110" type="StaticBody3D" parent="Nav/Props" unique_id=514394643 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(1.4544793, 0, -0.6667008, 0, 1.6, 0, 0.6667008, 0, 1.4544793, -18.574133, 2.6, -17.99493)
+collision_mask = 0
+
+[node name="rock_c111" type="StaticBody3D" parent="Nav/Props" unique_id=259116326 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(0.60062647, 0, 1.5903609, 0, 1.7, 0, -1.5903609, 0, 0.60062647, -17.158962, 5.6, -17.62411)
+collision_mask = 0
+
+[node name="Ring21" type="StaticBody3D" parent="Nav/Props" unique_id=2060819698]
+transform = Transform3D(-0.3090171, 0, -0.9510565, 0, 1, 0, 0.9510565, 0, -0.3090171, -16.548384, 4, -17.376896)
+collision_mask = 0
+
+[node name="@CollisionShape3D@38" type="CollisionShape3D" parent="Nav/Props/Ring21" unique_id=2036772587]
+shape = SubResource("BoxShape3D_lx4o7")
+
+[node name="rock_c112" type="StaticBody3D" parent="Nav/Props" unique_id=1879543008 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(1.4927982, 0, -0.1468116, 0, 1.5, 0, 0.1468116, 0, 1.4927982, -18.498108, -0.5, -13.944229)
+collision_mask = 0
+
+[node name="rock_c113" type="StaticBody3D" parent="Nav/Props" unique_id=48090447 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(1.4606358, 0, 0.65310264, 0, 1.6, 0, -0.65310264, 0, 1.4606358, -19.423012, 2.6, -14.027852)
+collision_mask = 0
+
+[node name="rock_c114" type="StaticBody3D" parent="Nav/Props" unique_id=1131490839 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-1.392906, 0, 0.97458357, 0, 1.7, 0, -0.97458357, 0, -1.392906, -17.943165, 5.6, -13.902418)
+collision_mask = 0
+
+[node name="Ring22" type="StaticBody3D" parent="Nav/Props" unique_id=1567775732]
+transform = Transform3D(-0.10452834, 0, -0.9945219, 0, 1, 0, 0.9945219, 0, -0.10452834, -17.304682, 4, -13.818795)
+collision_mask = 0
+
+[node name="@CollisionShape3D@39" type="CollisionShape3D" parent="Nav/Props/Ring22" unique_id=1221657336]
+shape = SubResource("BoxShape3D_md2sb")
+
+[node name="rock_c115" type="StaticBody3D" parent="Nav/Props" unique_id=874644317 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(0.8691951, 0, -1.2224975, 0, 1.5, 0, 1.2224975, 0, 0.8691951, -18.498108, -0.5, -10.055771)
+collision_mask = 0
+
+[node name="rock_c116" type="StaticBody3D" parent="Nav/Props" unique_id=40569323 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(1.2446269, 0, 1.0054373, 0, 1.6, 0, -1.0054373, 0, 1.2446269, -19.423012, 2.6, -9.972148)
+collision_mask = 0
+
+[node name="rock_c117" type="StaticBody3D" parent="Nav/Props" unique_id=1530825504 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(0.969419, 0, -1.3965052, 0, 1.7, 0, 1.3965052, 0, 0.969419, -17.943165, 5.6, -10.097582)
+collision_mask = 0
+
+[node name="Ring23" type="StaticBody3D" parent="Nav/Props" unique_id=585805724]
+transform = Transform3D(0.10452836, 0, -0.9945219, 0, 1, 0, 0.9945219, 0, 0.10452836, -17.304682, 4, -10.181205)
+collision_mask = 0
+
+[node name="@CollisionShape3D@40" type="CollisionShape3D" parent="Nav/Props/Ring23" unique_id=1007410967]
+shape = SubResource("BoxShape3D_lcsmq")
+
+[node name="rock_c118" type="StaticBody3D" parent="Nav/Props" unique_id=1448687020 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-1.4516282, 0, 0.37785628, 0, 1.5, 0, -0.37785628, 0, -1.4516282, -17.689651, -0.5, -6.252284)
+collision_mask = 0
+
+[node name="rock_c119" type="StaticBody3D" parent="Nav/Props" unique_id=915556458 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(1.4258752, 0, 0.7258649, 0, 1.6, 0, -0.7258649, 0, 1.4258752, -18.574133, 2.6, -6.00507)
+collision_mask = 0
+
+[node name="rock_c120" type="StaticBody3D" parent="Nav/Props" unique_id=325674229 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-0.8861845, 0, -1.4507506, 0, 1.7, 0, 1.4507506, 0, -0.8861845, -17.158962, 5.6, -6.3758907)
+collision_mask = 0
+
+[node name="Ring24" type="StaticBody3D" parent="Nav/Props" unique_id=344771262]
+transform = Transform3D(0.30901712, 0, -0.9510565, 0, 1, 0, 0.9510565, 0, 0.30901712, -16.548384, 4, -6.623104)
+collision_mask = 0
+
+[node name="@CollisionShape3D@41" type="CollisionShape3D" parent="Nav/Props/Ring24" unique_id=1053271114]
+shape = SubResource("BoxShape3D_px825")
+
+[node name="rock_c121" type="StaticBody3D" parent="Nav/Props" unique_id=936399252 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(0.18608694, 0, 1.4884125, 0, 1.5, 0, -1.4884125, 0, 0.18608694, -16.108072, -0.5, -2.7)
+collision_mask = 0
+
+[node name="rock_c122" type="StaticBody3D" parent="Nav/Props" unique_id=1303063807 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(0.6125559, 0, -1.4780985, 0, 1.6, 0, 1.4780985, 0, 0.6125559, -16.913477, 2.6, -2.3)
+collision_mask = 0
+
+[node name="rock_c123" type="StaticBody3D" parent="Nav/Props" unique_id=1200332010 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(0.45236522, 0, -1.6387086, 0, 1.7, 0, 1.6387086, 0, 0.45236522, -15.62483, 5.6, -2.9)
+collision_mask = 0
+
+[node name="Ring25" type="StaticBody3D" parent="Nav/Props" unique_id=415415055]
+transform = Transform3D(0.4999999, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, 0.4999999, -15.068842, 4, -3.3)
+collision_mask = 0
+
+[node name="@CollisionShape3D@42" type="CollisionShape3D" parent="Nav/Props/Ring25" unique_id=1645086505]
+shape = SubResource("BoxShape3D_rlo3c")
+
+[node name="rock_c124" type="StaticBody3D" parent="Nav/Props" unique_id=1196132733 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-0.8587668, 0, 1.2298453, 0, 1.5, 0, -1.2298453, 0, -0.8587668, -13.822494, -0.5, 0.44582927)
+collision_mask = 0
+
+[node name="rock_c125" type="StaticBody3D" parent="Nav/Props" unique_id=1978683754 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-1.573133, 0, -0.29198045, 0, 1.6, 0, 0.29198045, 0, -1.573133, -14.513618, 2.6, 0.98113376)
+collision_mask = 0
+
+[node name="rock_c126" type="StaticBody3D" parent="Nav/Props" unique_id=696419547 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-1.1855055, 0, -1.2184321, 0, 1.7, 0, 1.2184321, 0, -1.1855055, -13.407819, 5.6, 0.17817703)
+collision_mask = 0
+
+[node name="Ring26" type="StaticBody3D" parent="Nav/Props" unique_id=910691119]
+transform = Transform3D(0.66913074, 0, -0.74314475, 0, 1, 0, 0.74314475, 0, 0.66913074, -12.93072, 4, -0.35712746)
+collision_mask = 0
+
+[node name="@CollisionShape3D@43" type="CollisionShape3D" parent="Nav/Props/Ring26" unique_id=1946740283]
+shape = SubResource("BoxShape3D_5yh7b")
+
+[node name="rock_c127" type="StaticBody3D" parent="Nav/Props" unique_id=406248279 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-0.33617473, 0, 1.4618435, 0, 1.5, 0, -1.4618435, 0, -0.33617473, -10.932806, -0.5, 3.0477161)
+collision_mask = 0
+
+[node name="rock_c128" type="StaticBody3D" parent="Nav/Props" unique_id=1399147815 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(0.23327065, 0, 1.582904, 0, 1.6, 0, -1.582904, 0, 0.23327065, -11.479446, 2.6, 3.6949296)
+collision_mask = 0
+
+[node name="rock_c129" type="StaticBody3D" parent="Nav/Props" unique_id=800870373 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(0.17595607, 0, 1.6908695, 0, 1.7, 0, -1.6908695, 0, 0.17595607, -10.604821, 5.6, 2.7241094)
+collision_mask = 0
+
+[node name="Ring27" type="StaticBody3D" parent="Nav/Props" unique_id=1607259424]
+transform = Transform3D(0.80901694, 0, -0.5877853, 0, 1, 0, 0.5877853, 0, 0.80901694, -10.227464, 4, 2.0768957)
+collision_mask = 0
+
+[node name="@CollisionShape3D@44" type="CollisionShape3D" parent="Nav/Props/Ring27" unique_id=1156348147]
+shape = SubResource("BoxShape3D_jxwpp")
+
+[node name="rock_c130" type="StaticBody3D" parent="Nav/Props" unique_id=2098113462 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(1.4901632, 0, -0.1715041, 0, 1.5, 0, 0.1715041, 0, 1.4901632, -7.5653014, -0.5, 4.9919457)
+collision_mask = 0
+
+[node name="rock_c131" type="StaticBody3D" parent="Nav/Props" unique_id=2030293977 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(0.64551705, 0, 1.464004, 0, 1.6, 0, -1.464004, 0, 0.64551705, -7.943567, 2.6, 5.7227817)
+collision_mask = 0
+
+[node name="rock_c132" type="StaticBody3D" parent="Nav/Props" unique_id=567647206 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-1.6996615, 0, 0.033922587, 0, 1.7, 0, -0.033922587, 0, -1.6996615, -7.3383427, 5.6, 4.6265273)
+collision_mask = 0
+
+[node name="Ring28" type="StaticBody3D" parent="Nav/Props" unique_id=697118968]
+transform = Transform3D(0.91354555, 0, -0.4067365, 0, 1, 0, 0.4067365, 0, 0.91354555, -7.0772176, 4, 3.895691)
+collision_mask = 0
+
+[node name="@CollisionShape3D@45" type="CollisionShape3D" parent="Nav/Props/Ring28" unique_id=1175883618]
+shape = SubResource("BoxShape3D_xnejn")
+
+[node name="rock_c133" type="StaticBody3D" parent="Nav/Props" unique_id=216329519 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(0.4383798, 0, 1.4345114, 0, 1.5, 0, -1.4345114, 0, 0.4383798, -3.8671575, -0.5, 6.1935453)
+collision_mask = 0
+
+[node name="rock_c134" type="StaticBody3D" parent="Nav/Props" unique_id=748989493 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(1.4247546, 0, -0.72806203, 0, 1.6, 0, 0.72806203, 0, 1.4247546, -4.0605154, 2.6, 6.9760633)
+collision_mask = 0
+
+[node name="rock_c135" type="StaticBody3D" parent="Nav/Props" unique_id=2020096342 instance=ExtResource("4_4ns8e")]
+transform = Transform3D(-0.5502234, 0, -1.6084945, 0, 1.7, 0, 1.6084945, 0, -0.5502234, -3.7511427, 5.6, 5.802286)
+collision_mask = 0
+
+[node name="Ring29" type="StaticBody3D" parent="Nav/Props" unique_id=783266462]
+transform = Transform3D(0.97814757, 0, -0.20791176, 0, 1, 0, 0.20791176, 0, 0.97814757, -3.6176634, 4, 5.019768)
+collision_mask = 0
+
+[node name="@CollisionShape3D@46" type="CollisionShape3D" parent="Nav/Props/Ring29" unique_id=1439092587]
+shape = SubResource("BoxShape3D_y7hy4")
+
+[node name="column" type="StaticBody3D" parent="Nav/Props" unique_id=1023021078 instance=ExtResource("72_q6mbv")]
+transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, 4.790374, 0, -0.34614584)
+collision_mask = 0
+
+[node name="column2" type="StaticBody3D" parent="Nav/Props" unique_id=1225741104 instance=ExtResource("72_q6mbv")]
+transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, 11.627826, 0, -7.1467867)
+collision_mask = 0
+
+[node name="column3" type="StaticBody3D" parent="Nav/Props" unique_id=1956143063 instance=ExtResource("72_q6mbv")]
+transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, 11.653854, 0, -16.790375)
+collision_mask = 0
+
+[node name="column4" type="StaticBody3D" parent="Nav/Props" unique_id=1421477758 instance=ExtResource("72_q6mbv")]
+transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, 4.8532133, 0, -23.627825)
+collision_mask = 0
+
+[node name="column5" type="StaticBody3D" parent="Nav/Props" unique_id=156142982 instance=ExtResource("72_q6mbv")]
+transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, -4.790374, 0, -23.653854)
+collision_mask = 0
+
+[node name="column6" type="StaticBody3D" parent="Nav/Props" unique_id=1429383306 instance=ExtResource("72_q6mbv")]
+transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, -11.627826, 0, -16.853214)
+collision_mask = 0
+
+[node name="column7" type="StaticBody3D" parent="Nav/Props" unique_id=123902812 instance=ExtResource("72_q6mbv")]
+transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, -11.653854, 0, -7.209626)
+collision_mask = 0
+
+[node name="column8" type="StaticBody3D" parent="Nav/Props" unique_id=467399049 instance=ExtResource("72_q6mbv")]
+transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, -4.8532133, 0, -0.37217474)
+collision_mask = 0
+
+[node name="spring" type="StaticBody3D" parent="Nav/Props" unique_id=669442323 instance=ExtResource("73_h41kv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -20)
+collision_mask = 0
+
+[node name="crystal4" type="StaticBody3D" parent="Nav/Props" unique_id=667175600 instance=ExtResource("9_eisfm")]
+transform = Transform3D(0.9934943, 0, 0, 0, 0.9934943, 0, 0, 0, 0.9934943, 7.4790382, 0, 1.690288)
+collision_mask = 0
+
+[node name="standing" type="StaticBody3D" parent="Nav/Props" unique_id=2059428171 instance=ExtResource("74_b510h")]
+transform = Transform3D(-0.648363, 0, -1.0097651, 0, 1.2, 0, 1.0097651, 0, -0.648363, 12.622065, 0, -3.8954654)
+collision_mask = 0
+
+[node name="crystal5" type="StaticBody3D" parent="Nav/Props" unique_id=1704553664 instance=ExtResource("9_eisfm")]
+transform = Transform3D(0.67459977, 0, 0.8039567, 0, 1.0494909, 0, -0.8039567, 0, 0.67459977, 15.595656, 0, -11.631893)
+collision_mask = 0
+
+[node name="standing2" type="StaticBody3D" parent="Nav/Props" unique_id=1915155498 instance=ExtResource("74_b510h")]
+transform = Transform3D(0.5503011, 0, -1.0663812, 0, 1.2, 0, 1.0663812, 0, 0.5503011, 13.329765, 0, -18.878761)
+collision_mask = 0
+
+[node name="crystal6" type="StaticBody3D" parent="Nav/Props" unique_id=1160301845 instance=ExtResource("9_eisfm")]
+transform = Transform3D(-0.16652763, 0, 0.94442505, 0, 0.9589943, 0, -0.94442505, 0, -0.16652763, 8.116618, 0, -25.322182)
+collision_mask = 0
+
+[node name="standing3" type="StaticBody3D" parent="Nav/Props" unique_id=99223521 instance=ExtResource("74_b510h")]
+transform = Transform3D(1.1986637, 0, -0.05661615, 0, 1.2, 0, 0.05661615, 0, 1.1986637, 0.70770043, 0, -26.983295)
+collision_mask = 0
+
+[node name="crystal7" type="StaticBody3D" parent="Nav/Props" unique_id=1275995901 instance=ExtResource("9_eisfm")]
+transform = Transform3D(-1.3716636, 0, 0.7919305, 0, 1.5838608, 0, -0.7919305, 0, -1.3716636, -7.4790382, 0, -25.690289)
+collision_mask = 0
+
+[node name="standing4" type="StaticBody3D" parent="Nav/Props" unique_id=768397372 instance=ExtResource("74_b510h")]
+transform = Transform3D(0.6483631, 0, 1.009765, 0, 1.2, 0, -1.009765, 0, 0.6483631, -12.622065, 0, -20.104534)
+collision_mask = 0
+
+[node name="crystal8" type="StaticBody3D" parent="Nav/Props" unique_id=1624045055 instance=ExtResource("9_eisfm")]
+transform = Transform3D(-0.77130586, 0, -0.2807324, 0, 0.82080656, 0, 0.2807324, 0, -0.77130586, -15.595656, 0, -12.368107)
+collision_mask = 0
+
+[node name="standing5" type="StaticBody3D" parent="Nav/Props" unique_id=1933695897 instance=ExtResource("74_b510h")]
+transform = Transform3D(-0.5503004, 0, 1.0663816, 0, 1.2, 0, -1.0663816, 0, -0.5503004, -13.329765, 0, -5.1212387)
+collision_mask = 0
+
+[node name="crystal9" type="StaticBody3D" parent="Nav/Props" unique_id=1062820431 instance=ExtResource("9_eisfm")]
+transform = Transform3D(-0.3423849, 0, -0.94069505, 0, 1.0010667, 0, 0.94069505, 0, -0.3423849, -8.116618, 0, 1.3221812)
+collision_mask = 0
+
+[node name="Markers" type="Node3D" parent="." unique_id=1980354418]
+
+[node name="start" type="Marker3D" parent="Markers" unique_id=432213672]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 42)
+
+[node name="forest" type="Marker3D" parent="Markers" unique_id=793481736]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 42)
+
+[node name="hall" type="Marker3D" parent="Markers" unique_id=527226735]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
+
+[node name="center" type="Marker3D" parent="Markers" unique_id=266985209]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -11)
+
+[node name="spring" type="Marker3D" parent="Markers" unique_id=896604515]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -15.4)
+
+[node name="boss" type="Marker3D" parent="Markers" unique_id=1593285848]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -17)
+
+[node name="ilmar" type="Marker3D" parent="Markers" unique_id=887641931]
+transform = Transform3D(-0.9848077, 0, 0.1736483, 0, 1, 0, -0.1736483, 0, -0.9848077, -3.2, 0, -9.4)
+
+[node name="dan" type="Marker3D" parent="Markers" unique_id=978149932]
+transform = Transform3D(-0.9848077, 0, -0.1736483, 0, 1, 0, 0.1736483, 0, -0.9848077, 3.2, 0, -9.4)
+
+[node name="sev" type="Marker3D" parent="Markers" unique_id=1068879572]
+transform = Transform3D(-0.9396926, 0, 0.3420202, 0, 1, 0, -0.3420202, 0, -0.9396926, -5, 0, -6.4)
+
+[node name="aga" type="Marker3D" parent="Markers" unique_id=403625364]
+transform = Transform3D(-0.9396926, 0, -0.3420202, 0, 1, 0, 0.3420202, 0, -0.9396926, 5, 0, -6.4)
+
+[node name="mid" type="Marker3D" parent="Markers" unique_id=1713164046]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 20)
+
+[node name="vera" type="Marker3D" parent="Markers" unique_id=630160422]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -13.4)
+
+[node name="f2" type="Marker3D" parent="Markers" unique_id=839479817]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0, -14)
+
+[node name="m1" type="Marker3D" parent="Markers" unique_id=503915743]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -8)
+
+[node name="Interact" type="Node3D" parent="." unique_id=731757731]
+
+[node name="mirror_m1" type="Node3D" parent="Interact" unique_id=113881248]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -8)
+script = ExtResource("75_0t2cn")
+kind = "mirror"
+label = "Повернуть зеркало"
+target = "m1"
+cond = "mirrors & !mirrors_done"
+reach = 0.5
+prop = "mirror_stand"
+metadata/reach = 0.5
+
+[node name="mirror_m2" type="Node3D" parent="Interact" unique_id=1933586911]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -8)
+script = ExtResource("75_0t2cn")
+kind = "mirror"
+label = "Повернуть зеркало"
+target = "m2"
+cond = "mirrors & !mirrors_done"
+reach = 0.5
+prop = "mirror_stand"
+metadata/reach = 0.5
+
+[node name="mirror_m3" type="Node3D" parent="Interact" unique_id=1634433021]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+script = ExtResource("75_0t2cn")
+kind = "mirror"
+label = "Повернуть зеркало"
+target = "m3"
+cond = "mirrors & !mirrors_done"
+reach = 0.5
+prop = "mirror_stand"
+metadata/reach = 0.5
+
+[node name="portal_forest" type="Node3D" parent="Interact" unique_id=2089476285]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 44.6)
+script = ExtResource("75_0t2cn")
+kind = "portal"
+label = "Подняться наружу"
+target = "forest"
+spawn = "sanctum"
+reach = 0.6
+metadata/reach = 0.6
+
+[node name="item_page" type="Node3D" parent="Interact" unique_id=416256795]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0.12, 37.6)
+script = ExtResource("75_0t2cn")
+kind = "item"
+label = "Взять: Страница дневника Морены"
+target = "page"
+uid = "pg_sanct"
+prop = "letter"
+metadata/reach = 0.4
+
+[node name="item_tea" type="Node3D" parent="Interact" unique_id=385553415]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 0.3, 16)
+script = ExtResource("75_0t2cn")
+kind = "item"
+label = "Взять: Чай с чабрецом"
+target = "tea"
+uid = "t11"
+metadata/reach = 0.4
+
+[node name="item_tea2" type="Node3D" parent="Interact" unique_id=1779664601]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0.3, 8.6)
+script = ExtResource("75_0t2cn")
+kind = "item"
+label = "Взять: Чай с чабрецом"
+target = "tea"
+uid = "t12"
+metadata/reach = 0.4
+
+[node name="item_amber" type="Node3D" parent="Interact" unique_id=1519271613]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.4, 0.2, -16)
+script = ExtResource("75_0t2cn")
+kind = "item"
+label = "Взять: Янтарная бусина"
+target = "amber"
+uid = "am3"
+prop = "pendant_item"
+metadata/reach = 0.4

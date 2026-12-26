@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/meshes/tuft.res" id="1_5peek"]
+
+[node name="tuft" type="StaticBody3D" unique_id=657027289]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1261313423]
+mesh = ExtResource("1_5peek")

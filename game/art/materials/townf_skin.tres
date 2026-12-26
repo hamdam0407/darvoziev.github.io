@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/skin.gdshader" id="1_u308d"]
+[ext_resource type="Texture2D" path="res://art/characters/townf_skin_n.png" id="2_jjmya"]
+[ext_resource type="Texture2D" path="res://art/characters/townf_skin.png" id="3_djs2i"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_u308d")
+shader_parameter/tex = ExtResource("3_djs2i")
+shader_parameter/norm = ExtResource("2_jjmya")
+shader_parameter/tint = null
+shader_parameter/cold = 0.0
+shader_parameter/wet = null

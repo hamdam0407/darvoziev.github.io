@@ -1,0 +1,200 @@
+# Глава 5 «Источник»
+== c5_gather
+@title Глава пятая|Источник
+@music tension
+@place rita plaza_e
+@place ilmar g1
+@place dan g2
+@place agata g3
+@place tihon g5
+@cam wide plaza 11 4.5 20 0.3
+note: Утра не было. Мгла стояла на улицах по грудь, и фонари плавали в ней, как лодки.
+@cam auto
+tihon: Сорок лет сторожил. Дождался. Ну что, Лесницкая, теперь знаешь, от чего.
+@if gromov_helps -> gr
+@goto n1
+:gr
+@place gromov g4
+gromov: Люди в «Маяке», у огня. Двери держим столами. Полчаса у вас есть. Может, час.
+:n1
+@if severin_ally -> sev
+@goto n2
+:sev
+@place severin g6
+severin: Иней пришёл. Командуйте, Хранительница. Я четыреста лет никого не слушал. Пора учиться.
+:n2
+@if spared_kassia -> kas
+@goto n3
+:kas
+@place kassia g7
+kassia (smirk): Я возвращаю долг. Только не улыбайся. Терпеть не могу, когда улыбаются.
+:n3
+agata: Впервые с шестьсот двенадцатого года Иней и Пепел стоят на одной площади. И никто никого не ест. Софья бы напилась.
+rita: Карта готова. Внизу — зал зеркал. Светлана провела луч света к самому Источнику. Если его восстановить, Хозяйка станет видимой. И уязвимой.
+* Мы не победим её силой. Мы напомним ей, кто она. {set plan_name; rel ilmar 1; rel agata 1} -> name
+* Мы закончим то, что начали сёстры. {set plan_end; rel dan 1; rel severin 1} -> fin
+:name
+rita (tender): Имя… Если в дневнике Морены есть её настоящий голос, — чем больше страниц, тем громче он прозвучит.
+@goto who
+:fin
+dan (smile): Вот это речь. Я бы и на стадион за тобой пошёл.
+:who
+ilmar: В шахту войдёт лишь один спутник. Проход не пропустит больше.
+* Ильмар, идёмте со мной. {rel ilmar 2; set final_ilmar} -> fi
+* Дан, ты со мной. {rel dan 2; set final_dan} -> fd
+:fi
+ilmar (tender): Я надеялся, что вы это скажете. И боялся.
+@goto end
+:fd
+dan (tender): Как будто я отпустил бы тебя без меня.
+:end
+rita (sad): Вернись, слышишь? Я не умею преподавать без тебя. Уже не умею.
+@give tea 2
+@heal
+
+== c5_mine
+@if final_dan -> d
+@place ilmar mine_a
+@goto s
+:d
+@place dan mine_a
+:s
+@cam wide mine 8 3.4 200 0.2
+note: Вход дышал. Вдох — и туман втягивало под землю. Выдох — и он выходил с чужими голосами.
+@if final_dan -> df
+ilmar: Они чувствуют ключ. Держитесь за моей спиной.
+@fight shade caller shade stalker stalker at mine ally ilmar
+@goto after
+:df
+dan: Чуют ключ. Ну, пусть подавятся.
+@fight shade caller shade stalker stalker at mine ally dan
+:after
+@cam close vera
+@sfx stone
+@set mine_open
+note: Ледяной ключ вошёл в туман, как в замок. Паутина Мглы разошлась.
+vera: Назад дороги не будет.
+@if final_dan -> d2
+ilmar (tender): У меня её не было сто двадцать шесть лет. Привыкаешь. Особенно — в хорошей компании.
+@goto end
+:d2
+dan: Назад — это туда, где нас ждут. А ждут нас хорошо. Пошли.
+:end
+@xp 40
+
+== c5_hall
+@set mirrors
+@cam wide center 14 6 20 0.3
+@music sanctum
+note: Под горой стоял зал — круглый, как глаз. В центре его лежала вода, в которой не отражалось ничего.
+think: Луч пробивается из трещины над входом. Три зеркала. Если каждое поймает его и передаст дальше — свет дойдёт до Источника.
+note: Поворачивайте зеркала, чтобы луч прошёл от первого к последнему и коснулся воды.
+
+== c5_mirrors_done
+@set mirrors_done
+@sfx light
+@shake 0.4
+@cam wide spring 10 4 20 0.3
+note: Луч коснулся воды — и вода открыла глаза.
+mistress: Кто… зажёг… свет…
+think: Она у самого Источника. Пора подойти.
+@heal
+
+== c5_boss
+@place mistress boss
+@if final_dan -> d
+@place ilmar ilmar
+@goto s
+:d
+@place dan dan
+:s
+@music boss
+@cam wide center 9 3.4 20 0.2
+note: Она поднялась из воды без единого всплеска. Венец из инея. Платье из тумана. И лицо женщины с портрета.
+@cam auto
+mistress: Светлана… ты вернулась? Нет. Ты пахнешь ею. Девочка. Ещё одна девочка, которую прислали заплатить.
+vera: Меня никто не присылал. Морена.
+mistress (angry): Не… называй… меня…
+@shake 0.4
+@if final_dan -> fd
+ilmar: Она слышит! Держитесь, Вера! Я рядом!
+@fight mistress at center ally ilmar
+@goto after
+:fd
+dan: Она дрогнула! Давай, Вера, я прикрою!
+@fight mistress at center ally dan
+:after
+@heal
+@xp 100
+
+== c5_final
+@place mistress boss
+@anim mistress kneel
+@if final_dan -> d
+@place ilmar ilmar
+@goto s
+:d
+@place dan dan
+:s
+@move vera vera
+@music sanctum
+@cam auto
+mistress (sad): Как тихо… Я забыла, что бывает тихо. Девочка. Источник пуст без меня. Кто-то должен держать дверь. Всегда кто-то должен.
+note: Вода светилась. Она ждала решения — четвёртого за четыреста лет.
+* [item.page>=5] Прочесть вслух дневник Морены. {set end_dawn} -> dawn
+* [love_ilmar] Разделить вечность с Ильмаром и держать дверь вдвоём. {set end_frost} -> frost
+* [love_dan] Разделить Пепел с Даном и держать дверь вдвоём. {set end_ash} -> ash
+* Стать новой печатью. {set end_keeper} -> keeper
+* Взять Хозяйку за руку. {set end_night} -> night
+:dawn
+vera: «Если кто-нибудь найдёт эти листы — скажите Северину, что я не жалею. Скажите сёстрам, что я не злюсь».
+vera (tender): «Я спустилась не умирать. Я спустилась сказать: хватит платить. Уговор держится, пока мы верим, что должны».
+mistress (surprise): Это… мой голос.
+vera: Ты никому ничего не должна, Морена. И мы — тоже. Дверь можно просто отпустить.
+@burst mistress
+@emote mistress tender
+mistress (tender): Морена. Меня звали… Морена. Какое тёплое имя.
+@sfx light
+@fade out 2.5
+@ending dawn
+:frost
+@place ilmar f2
+@anim ilmar embrace
+@anim vera embrace
+@cam two vera ilmar
+vera (tender): Дверь держат двое. Тогда никто не остаётся за ней один.
+ilmar (tender): Это навсегда, Вера. Я знаю, сколько весит это слово.
+vera: Тогда понесём вместе.
+@burst vera
+@fade out 2.5
+@ending frost
+:ash
+@place dan f2
+@anim dan embrace
+@anim vera embrace
+@cam two vera dan
+vera (tender): Дверь держат двое. Тогда никто не остаётся за ней один.
+dan (tender): Зверь, лес, хлеб по субботам. И я. Уверена?
+vera (smile): Кто-то же должен следить, чтобы ты не спорил сам с собой.
+@burst vera
+@fade out 2.5
+@ending ash
+:keeper
+vera: Уходите. Все. Скажите Рите… скажите, что я выбрала сама.
+@if final_dan -> k2
+ilmar (sad): Я буду приносить вам часы. Каждую осень. Они не будут сломаны.
+@goto k3
+:k2
+dan (sad): Я буду приходить. Каждое полнолуние. Просто лежать у входа. Не прогоняй.
+:k3
+@anim vera cast
+@burst vera
+@fade out 2.5
+@ending keeper
+:night
+mistress (tender): Ты… не отдёрнула руку. Никто никогда…
+vera: Ты просто слишком долго была одна.
+@anim vera embrace
+note: Голоса за спиной кричали её имя. Потом — просто звук. Потом стало тихо и совсем не холодно.
+@fade out 3
+@ending night

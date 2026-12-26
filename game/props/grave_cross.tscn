@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/meshes/grave_cross.res" id="1_hjkkh"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wmw2p"]
+size = Vector3(0.16, 1.4, 0.14)
+
+[node name="grave_cross" type="StaticBody3D" unique_id=2027317469]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=382716531]
+mesh = ExtResource("1_hjkkh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=996336889]
+transform = Transform3D(0.9975641, 0.06975647, 0, -0.06966087, 0.9961969, -0.052335955, -0.0036507717, 0.05220847, 0.9986295, 0, 0.7, 0)
+shape = SubResource("BoxShape3D_wmw2p")

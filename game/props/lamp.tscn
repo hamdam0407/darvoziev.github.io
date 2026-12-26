@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/meshes/lamp.res" id="1_c8l6h"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ks20r"]
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="lamp" type="StaticBody3D" unique_id=1246246158]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1861954727]
+mesh = ExtResource("1_c8l6h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1381489172]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+shape = SubResource("BoxShape3D_ks20r")
+
+[node name="Light" type="OmniLight3D" parent="." unique_id=1238985774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.7, 0)
+light_color = Color(1, 0.7607843, 0.47843137, 1)
+light_energy = 3.2
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+omni_range = 11.0
+omni_attenuation = 1.3

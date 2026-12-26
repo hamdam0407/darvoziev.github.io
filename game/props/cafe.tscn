@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/meshes/cafe.res" id="1_uip8x"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_o7ror"]
+size = Vector3(10, 7.4, 8)
+
+[node name="cafe" type="StaticBody3D" unique_id=899690934]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=195632761]
+mesh = ExtResource("1_uip8x")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2068073923]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.7, 0)
+shape = SubResource("BoxShape3D_o7ror")
+
+[node name="Light" type="OmniLight3D" parent="." unique_id=763280840]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 1.9, 5.4)
+light_color = Color(1, 0.7607843, 0.49411765, 1)
+light_energy = 1.8
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+omni_range = 8.0
+omni_attenuation = 1.3

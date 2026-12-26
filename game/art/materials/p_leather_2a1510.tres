@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/leather.png" id="1_r7lfb"]
+[ext_resource type="Texture2D" path="res://art/textures/leather_n.png" id="2_goxyd"]
+
+[resource]
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.16470589, 0.08235294, 0.0627451, 1)
+albedo_texture = ExtResource("1_r7lfb")
+metallic_specular = 0.25
+roughness = 0.45
+normal_enabled = true
+normal_texture = ExtResource("2_goxyd")

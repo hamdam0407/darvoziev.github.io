@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/meshes/wall_stone.res" id="1_6n370"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kuh6j"]
+size = Vector3(4, 1.1, 0.5)
+
+[node name="wall_stone" type="StaticBody3D" unique_id=166697599]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=280555080]
+mesh = ExtResource("1_6n370")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1164030990]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+shape = SubResource("BoxShape3D_kuh6j")

@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/meshes/rug_long.res" id="1_yb8x5"]
+
+[node name="rug_long" type="StaticBody3D" unique_id=1046720024]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=28306069]
+mesh = ExtResource("1_yb8x5")

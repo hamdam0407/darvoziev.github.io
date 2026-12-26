@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/meshes/house_brick.res" id="1_w0tap"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fqhxh"]
+size = Vector3(8, 6.8, 7.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mafd2"]
+size = Vector3(1.8, 0.25, 0.6)
+
+[node name="house_brick" type="StaticBody3D" unique_id=387330991]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1466659686]
+mesh = ExtResource("1_w0tap")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1317744987]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4, 0)
+shape = SubResource("BoxShape3D_fqhxh")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=706404356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 4.05)
+shape = SubResource("BoxShape3D_mafd2")

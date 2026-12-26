@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/skin.gdshader" id="1_cym1h"]
+[ext_resource type="Texture2D" path="res://art/characters/pavel_skin_n.png" id="2_pck27"]
+[ext_resource type="Texture2D" path="res://art/characters/pavel_skin.png" id="3_cjyvi"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_cym1h")
+shader_parameter/tex = ExtResource("3_cjyvi")
+shader_parameter/norm = ExtResource("2_pck27")
+shader_parameter/tint = null
+shader_parameter/cold = 0.0
+shader_parameter/wet = null

@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/plaid.png" id="1_wjtd5"]
+[ext_resource type="Texture2D" path="res://art/textures/plaid_n.png" id="2_da4lj"]
+
+[resource]
+cull_mode = 2
+albedo_texture = ExtResource("1_wjtd5")
+metallic_specular = 0.3
+roughness = 0.85
+normal_enabled = true
+normal_scale = 0.7
+normal_texture = ExtResource("2_da4lj")

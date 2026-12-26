@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/skin.gdshader" id="1_be7rm"]
+[ext_resource type="Texture2D" path="res://art/characters/gromov_skin_n.png" id="2_nqth8"]
+[ext_resource type="Texture2D" path="res://art/characters/gromov_skin.png" id="3_5scq8"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_be7rm")
+shader_parameter/tex = ExtResource("3_5scq8")
+shader_parameter/norm = ExtResource("2_nqth8")
+shader_parameter/tint = null
+shader_parameter/cold = 0.0
+shader_parameter/wet = null

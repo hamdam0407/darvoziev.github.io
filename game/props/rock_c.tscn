@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/meshes/rock_c.res" id="1_aqd4s"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kptmu"]
+size = Vector3(4.18, 2.53, 3.033404)
+
+[node name="rock_c" type="StaticBody3D" unique_id=337528278]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=652885096]
+mesh = ExtResource("1_aqd4s")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=432644033]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.715, 0)
+shape = SubResource("BoxShape3D_kptmu")

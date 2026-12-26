@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/meshes/dagger.res" id="1_ttgls"]
+
+[node name="dagger" type="StaticBody3D" unique_id=1092268752]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=354451404]
+mesh = ExtResource("1_ttgls")

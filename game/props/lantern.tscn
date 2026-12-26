@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/meshes/lantern.res" id="1_x5k6d"]
+
+[node name="lantern" type="StaticBody3D" unique_id=451222920]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1997604209]
+mesh = ExtResource("1_x5k6d")

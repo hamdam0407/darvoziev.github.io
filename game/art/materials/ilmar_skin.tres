@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/skin.gdshader" id="1_ptjv6"]
+[ext_resource type="Texture2D" path="res://art/characters/ilmar_skin_n.png" id="2_3k1el"]
+[ext_resource type="Texture2D" path="res://art/characters/ilmar_skin.png" id="3_3xb4l"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_ptjv6")
+shader_parameter/tex = ExtResource("3_3xb4l")
+shader_parameter/norm = ExtResource("2_3k1el")
+shader_parameter/tint = null
+shader_parameter/cold = 0.75
+shader_parameter/wet = null

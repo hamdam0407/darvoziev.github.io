@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/meshes/gothic_win.res" id="1_ai08g"]
+
+[node name="gothic_win" type="StaticBody3D" unique_id=487436880]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=2043401720]
+mesh = ExtResource("1_ai08g")

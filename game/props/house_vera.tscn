@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/meshes/house_vera.res" id="1_fca4a"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jdwnl"]
+size = Vector3(8.4, 6.8, 7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cdkct"]
+size = Vector3(1.8, 0.25, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tpi0k"]
+size = Vector3(6.048, 0.5, 1.6)
+
+[node name="house_vera" type="StaticBody3D" unique_id=79697404]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1610963066]
+mesh = ExtResource("1_fca4a")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=465349086]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4, 0)
+shape = SubResource("BoxShape3D_jdwnl")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=1615724485]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 5.25)
+shape = SubResource("BoxShape3D_cdkct")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="." unique_id=1010955407]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 4.3)
+shape = SubResource("BoxShape3D_tpi0k")
+
+[node name="Light" type="OmniLight3D" parent="." unique_id=405440946]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 2.4, 4.2)
+light_color = Color(1, 0.7058824, 0.4117647, 1)
+light_energy = 1.6
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+omni_range = 7.0
+omni_attenuation = 1.3

@@ -1,1 +1,8 @@
-# darvoziev.github.io
+# Иней и пепел
+
+Оригинальная 3D-игра для Android: мрачная романтика, вампиры клана Инея, оборотни Волчьего Лога и дождливый городок Мглинск. Пять глав, пять концовок, 381 озвученная реплика.
+
+- **Готовая игра:** [`release/iney-i-pepel.apk`](release/iney-i-pepel.apk) — Android 7.0+, 64-битный процессор, 97 МБ, интернет не нужен
+- [Установка](docs/INSTALL.md) · [Как менять игру](docs/EDITING.md) · [Устройство проекта](docs/ARCHITECTURE.md) · [Проверки](docs/TESTING.md) · [Лицензии ресурсов](docs/CREDITS.md)
+
+Движок — Godot 4.6.2 (GDScript). Проект открывается файлом `game/project.godot`.

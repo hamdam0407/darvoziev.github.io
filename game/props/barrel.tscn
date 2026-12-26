@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/meshes/barrel.res" id="1_27cr2"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1nefx"]
+size = Vector3(0.68, 0.8, 0.68)
+
+[node name="barrel" type="StaticBody3D" unique_id=20089019]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=329649305]
+mesh = ExtResource("1_27cr2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1458736341]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("BoxShape3D_1nefx")

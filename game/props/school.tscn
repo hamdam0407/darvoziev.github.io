@@ -1,0 +1,74 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/meshes/school.res" id="1_x5gb3"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cdtr4"]
+size = Vector3(26, 12, 12)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hvwsm"]
+size = Vector3(7, 12, 13.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jho6i"]
+size = Vector3(0.84, 4, 0.84)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_l1v5u"]
+size = Vector3(0.84, 4, 0.84)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g44xc"]
+size = Vector3(7, 0.8, 2.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1n7k3"]
+size = Vector3(6, 0.81, 0.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_eby33"]
+size = Vector3(6, 0.54, 0.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_onv8m"]
+size = Vector3(6, 0.27, 0.4)
+
+[node name="school" type="StaticBody3D" unique_id=334154290]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=490396503]
+mesh = ExtResource("1_x5gb3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1560731997]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 0)
+shape = SubResource("BoxShape3D_cdtr4")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=1416845943]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 0.4)
+shape = SubResource("BoxShape3D_hvwsm")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="." unique_id=1476726225]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 2.8, 9)
+shape = SubResource("BoxShape3D_jho6i")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="." unique_id=1938408821]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 2.8, 9)
+shape = SubResource("BoxShape3D_l1v5u")
+
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="." unique_id=304430801]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 8.4)
+shape = SubResource("BoxShape3D_g44xc")
+
+[node name="CollisionShape3D6" type="CollisionShape3D" parent="." unique_id=2022356791]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.405, 10)
+shape = SubResource("BoxShape3D_1n7k3")
+
+[node name="CollisionShape3D7" type="CollisionShape3D" parent="." unique_id=2018846953]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27, 10.4)
+shape = SubResource("BoxShape3D_eby33")
+
+[node name="CollisionShape3D8" type="CollisionShape3D" parent="." unique_id=1422854680]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.135, 10.8)
+shape = SubResource("BoxShape3D_onv8m")
+
+[node name="Light" type="OmniLight3D" parent="." unique_id=906280057]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6, 8.8)
+light_color = Color(1, 0.8156863, 0.6039216, 1)
+light_energy = 2.0
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+omni_range = 10.0
+omni_attenuation = 1.3

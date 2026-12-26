@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/meshes/busstop.res" id="1_njp8y"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f0gn5"]
+size = Vector3(3.4, 2.4, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qrf62"]
+size = Vector3(2.6, 0.5, 0.4)
+
+[node name="busstop" type="StaticBody3D" unique_id=138115053]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1965329718]
+mesh = ExtResource("1_njp8y")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=799185520]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -0.6)
+shape = SubResource("BoxShape3D_f0gn5")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=688684293]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, -0.3)
+shape = SubResource("BoxShape3D_qrf62")
+
+[node name="Light" type="OmniLight3D" parent="." unique_id=1359913589]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+light_color = Color(0.8117647, 0.8784314, 1, 1)
+light_energy = 1.6
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+omni_range = 6.0
+omni_attenuation = 1.3

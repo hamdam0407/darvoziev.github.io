@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/meshes/fireplace.res" id="1_y2fa4"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yd3vi"]
+size = Vector3(2.3, 3, 0.75)
+
+[node name="fireplace" type="StaticBody3D" unique_id=1778198657]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=610802507]
+mesh = ExtResource("1_y2fa4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1247659329]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_yd3vi")
+
+[node name="Light" type="OmniLight3D" parent="." unique_id=1403879846]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0.7)
+light_color = Color(1, 0.54901963, 0.2509804, 1)
+light_energy = 3.2
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+omni_range = 9.0
+omni_attenuation = 1.3

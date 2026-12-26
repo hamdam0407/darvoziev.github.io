@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/meshes/car_police.res" id="1_yef4k"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uwtkr"]
+size = Vector3(1.9, 1.6, 4.5)
+
+[node name="car_police" type="StaticBody3D" unique_id=643779709]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1047205334]
+mesh = ExtResource("1_yef4k")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=853658637]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("BoxShape3D_uwtkr")

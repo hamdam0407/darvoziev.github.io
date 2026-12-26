@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/meshes/curtain_win.res" id="1_8oxnp"]
+
+[node name="curtain_win" type="StaticBody3D" unique_id=1416246998]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1463362389]
+mesh = ExtResource("1_8oxnp")

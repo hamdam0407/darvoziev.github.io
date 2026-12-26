@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/meshes/house_plaster.res" id="1_bkgyg"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ymmd5"]
+size = Vector3(7.4, 6.8, 6.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sosv3"]
+size = Vector3(1.8, 0.25, 0.6)
+
+[node name="house_plaster" type="StaticBody3D" unique_id=1838076130]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=609310335]
+mesh = ExtResource("1_bkgyg")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=785149141]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4, 0)
+shape = SubResource("BoxShape3D_ymmd5")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=1859069375]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 3.6)
+shape = SubResource("BoxShape3D_sosv3")

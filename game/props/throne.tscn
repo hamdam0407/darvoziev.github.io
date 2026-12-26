@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/meshes/throne.res" id="1_55bfa"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7hb44"]
+size = Vector3(2.6, 0.3, 2.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wwh8c"]
+size = Vector3(1.1, 2, 0.9)
+
+[node name="throne" type="StaticBody3D" unique_id=1289042905]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1611357611]
+mesh = ExtResource("1_55bfa")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=266533746]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+shape = SubResource("BoxShape3D_7hb44")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=587428688]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_wwh8c")

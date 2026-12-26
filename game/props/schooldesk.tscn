@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/meshes/schooldesk.res" id="1_dwlkw"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mwa45"]
+size = Vector3(1.2, 0.75, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7ipam"]
+size = Vector3(1.2, 0.8, 0.3)
+
+[node name="schooldesk" type="StaticBody3D" unique_id=127705195]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1434075453]
+mesh = ExtResource("1_dwlkw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=29757438]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.375, 0.1)
+shape = SubResource("BoxShape3D_mwa45")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=1077125992]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, -0.6)
+shape = SubResource("BoxShape3D_7ipam")
