@@ -7,7 +7,7 @@
 
 Все 518 реплик озвучены. Рекламы, платных покупок и подключения к интернету нет.
 
-- **Готовая игра:** [`release/iney-i-pepel.apk`](release/iney-i-pepel.apk) — версия 2.0.0, Android 7.0+, процессор arm64, 99 МБ
+- **Готовая игра:** [`release/iney-i-pepel.apk`](release/iney-i-pepel.apk) — версия 2.1.0, Android 7.0+, процессор arm64, 99 МБ
 - [Установка и управление](docs/INSTALL.md) · [Что внутри](docs/FEATURES.md) · [Как менять игру](docs/EDITING.md) · [Устройство проекта](docs/ARCHITECTURE.md) · [Проверки](docs/TESTING.md) · [Лицензии ресурсов](docs/CREDITS.md)
 
 Движок — Godot 4.6.2 (GDScript). Проект открывается файлом `game/project.godot`.

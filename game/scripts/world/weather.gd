@@ -54,10 +54,13 @@ func setup(n: String, indoor: bool) -> void:
 	var e := Environment.new(); var sk := Sky.new(); var m := ShaderMaterial.new(); m.shader = load("res://shaders/sky.gdshader"); m.set_shader_parameter("noise", load("res://art/textures/noise.png")); m.set_shader_parameter("top", Color(cur.top)); m.set_shader_parameter("horizon", Color(cur.hor)); m.set_shader_parameter("cloud", Color(cur.cloud)); m.set_shader_parameter("cover", cur.cover); m.set_shader_parameter("stars", cur.get("stars", 0.0)); m.set_shader_parameter("moon", cur.get("moon", 0.0))
 	sk.sky_material = m; sk.radiance_size = Sky.RADIANCE_SIZE_64; sk.process_mode = Sky.PROCESS_MODE_INCREMENTAL; e.background_mode = Environment.BG_SKY; e.sky = sk; e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR; e.ambient_light_color = Color(cur.amb); e.ambient_light_energy = cur.ae; e.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 	e.tonemap_mode = Environment.TONE_MAPPER_FILMIC; e.tonemap_exposure = cur.exp; e.tonemap_white = 3.0; e.fog_enabled = true; e.fog_light_color = Color(cur.fog); e.fog_density = cur.fd; e.fog_sky_affect = 0.35; e.fog_height = -2.0; e.fog_height_density = 0.04
-	if Settings.quality > 1: e.glow_enabled = true; e.glow_intensity = 0.5; e.glow_bloom = 0.03; e.glow_hdr_threshold = 1.0
-	env.environment = e; sun = DirectionalLight3D.new(); sun.light_color = Color(cur.sun); sun.light_energy = cur.se; sun.rotation_degrees = Vector3(cur.pitch, 38, 0); sun.shadow_enabled = true; sun.shadow_opacity = 0.85; sun.shadow_blur = 1.2; sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL if Settings.quality < 2 else DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS; sun.directional_shadow_max_distance = [22.0, 34.0, 55.0][Settings.quality]; sun.directional_shadow_fade_start = 0.75; add_child(sun)
+	e.glow_enabled = Settings.glow(); e.glow_intensity = 0.5; e.glow_bloom = 0.03; e.glow_hdr_threshold = 1.0
+	env.environment = e; sun = DirectionalLight3D.new(); sun.light_color = Color(cur.sun); sun.light_energy = cur.se; sun.rotation_degrees = Vector3(cur.pitch, 38, 0); sun.shadow_enabled = true; sun.shadow_opacity = 0.85; sun.shadow_blur = 1.2; sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL if Settings.quality < 2 else DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS; sun.directional_shadow_max_distance = Settings.shadow_dist(); sun.directional_shadow_fade_start = 0.75; add_child(sun)
 	_precip()
 
+## Качество изменилось на ходу
+func requality() -> void:
+	if sun: sun.directional_shadow_max_distance = Settings.shadow_dist(); sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL if Settings.quality - Settings.step < 2 else DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS; env.environment.glow_enabled = Settings.glow()
 ## Плавный переход к другой погоде или времени суток за t секунд
 func shift(n: String, t := 8.0) -> void:
 	if not P.has(n) or sun == null or P[n] == cur: return

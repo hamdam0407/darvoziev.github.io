@@ -78,10 +78,11 @@ func _slider(v: float, lo: float, hi: float, cb: Callable) -> HSlider:
 	s.value_changed.connect(func(x: float) -> void: cb.call(x); Settings.apply()); s.drag_ended.connect(func(_c: bool) -> void: Settings.save()); return s
 func _settings(cb := Callable()) -> Control:
 	_set_cb = cb; var v := UI.vbox(8); v.add_child(UI.label("Настройки", 40, "title", UI.GOLD))
-	v.add_child(_row("Графика", _opts(Settings.QUALITY_NAMES, Settings.quality, func(i: int) -> void: Settings.quality = i))); v.add_child(_row("Частота кадров", _opts(["30", "60"], 0 if Settings.fps == 30 else 1, func(i: int) -> void: Settings.fps = [30, 60][i])))
+	v.add_child(_row("Графика", _opts(Settings.QUALITY_NAMES, Settings.quality, func(i: int) -> void: Settings.quality = i; Settings.step = 0))); v.add_child(_row("Частота кадров", _opts(["30", "60"], 0 if Settings.fps == 30 else 1, func(i: int) -> void: Settings.fps = [30, 60][i]; Settings.step = 0)))
+	v.add_child(_row("Автокачество", _opts(["Выкл.", "Вкл."], int(Settings.auto), func(i: int) -> void: Settings.auto = i == 1))); v.add_child(_row("Счётчик кадров", _opts(["Выкл.", "Вкл."], int(Settings.show_fps), func(i: int) -> void: Settings.show_fps = i == 1)))
 	v.add_child(_row("Музыка", _slider(Settings.music, 0, 1, func(x: float) -> void: Settings.music = x))); v.add_child(_row("Звуки", _slider(Settings.sfx, 0, 1, func(x: float) -> void: Settings.sfx = x))); v.add_child(_row("Голоса", _slider(Settings.voice, 0, 1, func(x: float) -> void: Settings.voice = x))); v.add_child(_row("Скорость камеры", _slider(Settings.sens, 0.3, 2.5, func(x: float) -> void: Settings.sens = x)))
 	v.add_child(_row("Вертикаль камеры", _opts(["Обычная", "Обратная"], int(Settings.invert_y), func(i: int) -> void: Settings.invert_y = i == 1))); v.add_child(_row("Субтитры", _opts(["Обычные", "Крупные"], int(Settings.subtitles_big), func(i: int) -> void: Settings.subtitles_big = i == 1))); v.add_child(_row("Вибрация", _opts(["Выкл.", "Вкл."], int(Settings.vibration), func(i: int) -> void: Settings.vibration = i == 1)))
-	v.add_child(UI.label("Растительность, тени и дождь полностью перестраиваются при следующем входе в локацию.", 20, "ital", UI.DIM, true)); return UI.scroll(v)
+	v.add_child(UI.label("Автокачество снижает чёткость и дальность, если игра идёт медленнее 45 кадров, и возвращает их, когда есть запас. Густота дождя меняется при следующем входе в локацию.", 20, "ital", UI.DIM, true)); return UI.scroll(v)
 
 # ------------------------------- пауза
 func pause(t := "quests") -> void:

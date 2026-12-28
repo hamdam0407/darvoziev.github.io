@@ -110,7 +110,7 @@ func room(x: float, z: float, w: float, d: float, ht: float, wall: String, floor
 			var l: float = s[1] - s[0]; if l < 0.02: continue
 			var c: float = (s[0] + s[1]) / 2; var b: float = s[2]; var hh := ht - b; if hh <= 0.0: continue
 			var off := (d if sd in ["n", "s"] else w) / 2 + 0.1; var ns := sd in ["n", "s"]; var sg := -1.0 if sd in ["n", "w"] else 1.0
-			var cc := Vector3(x + c, b + hh / 2, z + sg * off) if ns else Vector3(x + sg * off, b + hh / 2, z + c); var sz := Vector3(l, hh, 0.2) if ns else Vector3(0.2, hh, l); g.box(wall, cc, sz, 1.6); cols.append([cc, sz])
+			var cc := Vector3(x + c, b + hh / 2, z + sg * off) if ns else Vector3(x + sg * off, b + hh / 2, z + c); var sz := Vector3(l, hh, 0.2) if ns else Vector3(0.2, hh, l); var ni := Vector3(0, 0, -sg) if ns else Vector3(-sg, 0, 0); var fu := Vector3.UP.cross(ni) * l / 2.0; var fv := Vector3.UP * hh / 2.0; var fc := cc + ni * 0.1; g.q(wall, fc - fu - fv, fc + fu - fv, fc + fu + fv, fc - fu + fv, 1.6); cols.append([cc, sz])   # рисуется только внутренняя сторона: наружная принадлежит соседней комнате, иначе стены «дерутся»
 			var inn := (Vector3(0, 0, -sg) if ns else Vector3(-sg, 0, 0)) * 0.12
 			if b == 0.0:
 				var ts := Vector3(l, 0.16, 0.05) if ns else Vector3(0.05, 0.16, l); g.box("color", Vector3(cc.x, 0.08, cc.z) + inn, ts, 1.0)

@@ -4,7 +4,7 @@ config_version=5
 [application]
 
 config/name="Иней и пепел"
-config/version="2.0.0"
+config/version="2.1.0"
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 boot_splash/bg_color=Color(0.03, 0.04, 0.06, 1)
@@ -20,6 +20,7 @@ Game="*res://scripts/core/game.gd"
 Profile="*res://scripts/rift/profile.gd"
 Sound="*res://scripts/core/sound.gd"
 Director="*res://scripts/core/director.gd"
+Perf="*res://scripts/core/perf.gd"
 
 [display]
 
@@ -125,6 +126,7 @@ lights_and_shadows/directional_shadow/soft_shadow_filter_quality=1
 lights_and_shadows/positional_shadow/atlas_size=2048
 lights_and_shadows/positional_shadow/atlas_size.mobile=1024
 anti_aliasing/quality/msaa_3d=1
+occlusion_culling/use_occlusion_culling=true
 limits/opengl/max_lights_per_object=8
 limits/opengl/max_renderable_lights=32
 environment/defaults/default_clear_color=Color(0.02, 0.025, 0.035, 1)

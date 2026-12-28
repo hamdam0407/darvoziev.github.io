@@ -12,7 +12,7 @@ var _lid: MeshInstance3D
 func _ready() -> void:
 	add_to_group("rift_use"); var c := Color("#ffd27a")
 	match kind:
-		"chest": _mesh("chest", 1.0, false); _lid = MeshInstance3D.new(); _lid.mesh = load("res://art/meshes/chestlid.res"); add_child(_lid); _lid.position = Vector3(0, 0.62, -0.32) if _lid.mesh.get_aabb().position.y > -0.2 else Vector3.ZERO; label = "Открыть сундук"
+		"chest": _mesh("chest", 1.0, false); _lid = MeshInstance3D.new(); _lid.mesh = load("res://art/meshes/chestlid.res"); add_child(_lid); Batcher.one_shadow(_lid); _lid.position = Vector3(0, 0.62, -0.32) if _lid.mesh.get_aabb().position.y > -0.2 else Vector3.ZERO; label = "Открыть сундук"
 		"lore": _mesh("runestone" if prop == "" else prop, 0.55 if prop == "" else 1.0, false); label = "Прочесть"; c = Color("#8ad0ff")
 		"secret": _mesh("portalring", 0.5, false); label = "Воспоминание"; c = Color("#ff5ac0")
 		"item": _mesh(prop, 1.0 if prop == "crate_s" else 2.0, true); c = Color("#8affd0")
@@ -21,7 +21,7 @@ func _ready() -> void:
 	if kind in ["secret", "exit"]: var b := RFX.quad("rune", Color(c, 0.7), Vector2.ONE * 1.9, false); b.position.y = 1.2; add_child(b)
 	if kind == "item": var lb := RFX.quad("glow", Color(c, 0.22), Vector2(0.5, 9.0), false); lb.position.y = 4.0; add_child(lb)
 func _mesh(p: String, s: float, spin: bool) -> void:
-	var m := MeshInstance3D.new(); m.mesh = load("res://art/meshes/%s.res" % p); m.scale = Vector3.ONE * s; add_child(m); if spin: m.position.y = 0.5; m.create_tween().set_loops().tween_property(m, "rotation:y", TAU, 2.4).from(0.0)
+	var m := MeshInstance3D.new(); m.mesh = load("res://art/meshes/%s.res" % p); m.scale = Vector3.ONE * s; add_child(m); Batcher.one_shadow(m); if spin: m.position.y = 0.5; m.create_tween().set_loops().tween_property(m, "rotation:y", TAU, 2.4).from(0.0)
 func can_use() -> bool: return on and not auto
 func _physics_process(_d: float) -> void:
 	if not auto or not on or Location.current == null or Location.current.player == null: return

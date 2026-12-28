@@ -13,7 +13,7 @@ var sc := 1.0
 var _m: MeshInstance3D
 var _y := 0.0
 func _ready() -> void:
-	add_to_group("breakable"); collision_layer = 16; collision_mask = 0; mhp = hp; _m = MeshInstance3D.new(); _m.mesh = load("res://art/meshes/%s.res" % prop); _m.scale = Vector3.ONE * sc; add_child(_m); var bb := _m.mesh.get_aabb(); var c := CollisionShape3D.new(); var b := BoxShape3D.new(); b.size = bb.size * sc * 0.85; c.shape = b; c.position = bb.get_center() * sc; add_child(c)
+	add_to_group("breakable"); collision_layer = 16; collision_mask = 0; mhp = hp; _m = MeshInstance3D.new(); _m.mesh = load("res://art/meshes/%s.res" % prop); _m.scale = Vector3.ONE * sc; add_child(_m); Batcher.one_shadow(_m); var bb := _m.mesh.get_aabb(); var c := CollisionShape3D.new(); var b := BoxShape3D.new(); b.size = bb.size * sc * 0.85; c.shape = b; c.position = bb.get_center() * sc; add_child(c)
 	if boomy: var g := RFX.quad("glow", Color(1, 0.3, 0.1, 0.55), Vector2.ONE * 1.5, false); g.position.y = bb.size.y * 0.6 * sc; add_child(g)
 	if fixed: var r := RFX.quad("ring", Color(1, 0.75, 0.3, 0.9), Vector2.ONE * 3.2); r.position.y = 0.08; add_child(r); r.create_tween().set_loops().tween_property(r, "rotation:y", TAU, 6.0).from(0.0)
 func lift() -> void: _y = 1.0; collision_layer = 0

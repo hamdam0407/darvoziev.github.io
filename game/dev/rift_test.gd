@@ -214,6 +214,58 @@ func t_scenes() -> void:
 			while D._root.visible and D._text.text == l and k < 60: k += 1; await T.frames(1)
 		ok(n > 0, "сцена %s: реплик %d" % [id, n]); D.close(); await T.frames(4)
 ## Нагрузка в мирах: бой с шестью врагами, взгляд по кругу
+## Из чего складываются отрисовки: parts <мир>
+func t_parts() -> void:
+	rich(20); done_all(); RenderingServer.render_loop_enabled = true; Settings.quality = 1; Settings.apply(); var w := A[2]; R.fast = true; R.stop(); R._reset_run(); R.mission = "city_1"; R.world = RiftData.world(w); await R.load_world(w, R.world.env[0], "boss"); R._decor(); RiftMenu.instance.close(); RiftHud.instance.set_play(true); T.get_parent().hud.fade(0, 0)
+	var ids: Array = R.world.foes; R.group([ids[0], ids[1], ids[2], ids[0], ids[1], ids[2]], R.h().global_position + Vector3(0, 0, 4)); await T.frames(5); get_tree().paused = true; var l := Location.current
+	var cnt := func() -> int: return RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)
+	var best := 0; var by := 0.0
+	for i in 8: R.main.rig.global_rotation.y = i * TAU / 8; await T.frames(3); if cnt.call() > best: best = cnt.call(); by = i * TAU / 8
+	R.main.rig.global_rotation.y = by; await T.frames(3); var last: int = cnt.call(); printerr("[OK] всего ", last)
+	var G := {"тени солнца": [l.weather.sun], "бьющееся": get_tree().get_nodes_in_group("breakable"), "сундуки и порталы": l.get_children().filter(func(n: Node) -> bool: return n is RiftUse), "враги": l.enemies(), "герой": [R.h()], "показатели боя": [RiftHud.instance, T.get_parent().hud], "склеенное": [l.get_node("Batched")], "растительность": l.find_children("*", "MultiMeshInstance3D", true, false), "лампы": l.find_children("*", "OmniLight3D", true, false)}
+	for k: String in G:
+		for n in G[k]:
+			if k == "тени солнца": n.shadow_enabled = false
+			else: n.visible = false
+		await T.frames(3); var c: int = cnt.call(); printerr("[OK]   %s: %d (штук %d)" % [k, last - c, G[k].size()]); last = c
+	printerr("[OK]   остальное: ", last)
+## Автокачество: модель телефона, где каждая ступень даёт свой прирост кадров
+func t_auto() -> void:
+	var P := get_node("/root/Perf"); Settings.quality = 1; Settings.fps = 60; Settings.auto = true
+	for q: Array in [["быстрый", [60, 60, 60, 60, 60], 0], ["средний", [38, 47, 54, 60, 60], 1], ["слабый", [22, 27, 33, 40, 48], 4], ["на грани", [40, 60, 60, 60, 60], 1]]:
+		P.reset(); Settings.set_step(0); var ch := 0; var low := 0.0; var was := 0
+		for i in 400: # десять минут
+			var f: float = q[1][Settings.step]; P.feed(f, 1.5); if f < 40.0: low += 1.5
+			if Settings.step != was: ch += 1; was = Settings.step
+		ok(Settings.step == q[2] or (q[0] == "на грани" and Settings.step < 2), "%s телефон: ступень %d, переключений за 10 мин %d, ниже 40 кадров %.0f с" % [q[0], Settings.step, ch, low]); ok(ch <= 14 and low < 25.0, "  без метаний")
+	P.reset(); Settings.set_step(0); for i in 10: P.feed(30.0, 1.5)
+	ok(Settings.step == 4, "нагрев: дошли до ступени 4"); for i in 200: P.feed(60.0, 1.5)
+	ok(Settings.step == 0, "остыл: качество вернулось"); Settings.fps = 30; for i in 20: P.feed(30.0, 1.5)
+	ok(Settings.step == 0, "предел 30 кадров не считается просадкой")
+	Settings.fps = 60; R.fast = true; R.start("city_1"); await frames(30); var l := Location.current; var a := l.weather.sun.directional_shadow_max_distance; Settings.set_step(3); ok(l.weather.sun.directional_shadow_max_distance < a and get_viewport().scaling_3d_scale < 0.6, "ступень действует сразу, без перезагрузки"); Settings.auto = false; Settings.apply(); ok(Settings.step == 0 and is_equal_approx(l.weather.sun.directional_shadow_max_distance, a), "выключено — полное качество")
+## Сравнение «до и после» облегчения: opt <папка> <миры> — те же ракурсы, счёт отрисовок и разница картинок
+func t_opt() -> void:
+	RenderingServer.render_loop_enabled = true; Settings.quality = 1; Settings.auto = false; Settings.apply(); var cam: Camera3D = R.main.rig.cam; var vp := get_viewport()
+	for w: String in A[3].split(","):
+		var P: Array = []; var res: Array = [[], [], []]; var ims: Array = [[], [], []]; var ms := 0
+		for pass_ in 3: # 0 как было, 1 склейка с заслонками, 2 она же без заслонок
+			Batcher.on = pass_ > 0; vp.use_occlusion_culling = pass_ == 1; R.fast = true; R.stop(); R._reset_run(); R.mission = "city_1"; var old := FileAccess.file_exists("res://scenes/locations/%s.tscn" % w) or ResourceLoader.exists("res://scenes/locations/%s.tscn" % w); R.world = RiftData.world("city" if old else w); await R.load_world("city" if old else w, "dusk" if old else R.world.env[0], "start")
+			if old: Location.current.free(); var nl: Location = load("res://scenes/locations/%s.tscn" % w).instantiate(); R.main.world.add_child(nl); nl.begin("dusk"); await frames(5)
+			RiftMenu.instance.close(); RiftHud.instance.visible = false; T.get_parent().hud.fade(0, 0); if pass_ == 1: ms = Batcher.stats.ms
+			var l := Location.current
+			if not old: R.h().visible = false
+			get_tree().paused = true; for q in l.find_children("*", "CPUParticles3D", true, false): q.visible = false
+			if P.is_empty(): for m: Marker3D in l.get_node("Markers").get_children(): P.append(m.global_position + Vector3.UP * 1.7)
+			P = P.slice(0, int(A[4]) if A.size() > 4 else 4); R.main.rig.set_process(false); R.main.rig.set_physics_process(false)
+			for p: Vector3 in P: for y in 4:
+				cam.global_transform = Transform3D(Basis(Vector3.UP, y * TAU / 4 + 0.4), p); await frames(3); res[pass_].append(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)); ims[pass_].append(vp.get_texture().get_image())
+			get_tree().paused = false; R.main.rig.set_process(true); R.main.rig.set_physics_process(true)
+		var D: Array = [0.0, 0.0]; var at: Array = [0, 0]
+		for i in ims[0].size(): for k in 2:
+			var a: Image = ims[k * 2][i].duplicate(); var b: Image = ims[1][i].duplicate(); var e: Dictionary = a.compute_image_metrics(b, false); if e.mean > D[k]: D[k] = e.mean; at[k] = i
+		var av := func(q: Array) -> int: return q.reduce(func(x: int, y: int) -> int: return x + y, 0) / q.size()
+		printerr("[OK] %s: отрисовок в среднем %d → %d (без заслонок %d), худший кадр %d → %d; кусков %d → %d за %d мс; отличие от прежнего %.2f, от вида без заслонок %.2f" % [w, av.call(res[0]), av.call(res[1]), av.call(res[2]), res[0].max(), res[1].max(), Batcher.stats["было"], Batcher.stats["стало"], ms, D[0], D[1]])
+		for k in 2: var im: Image = ims[k * 2][at[k]]; var j := Image.create(im.get_width() * 2, im.get_height(), false, im.get_format()); j.blit_rect(im, Rect2i(Vector2i.ZERO, im.get_size()), Vector2i.ZERO); j.blit_rect(ims[1][at[k]], Rect2i(Vector2i.ZERO, im.get_size()), Vector2i(im.get_width(), 0)); j.save_png("%s/%s_%s.png" % [A[2], w, ["was", "occ"][k]])
 func t_perf() -> void:
 	rich(20); done_all(); RenderingServer.render_loop_enabled = true; Settings.quality = int(A[3]) if A.size() > 3 else 1; Settings.apply()
 	for w: String in A[2].split(","):
