@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/skin.gdshader" id="1_4n2cg"]
+[ext_resource type="Texture2D" path="res://art/characters/bran_skin_n.png" id="2_3euef"]
+[ext_resource type="Texture2D" path="res://art/characters/bran_skin.png" id="3_3yiic"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_4n2cg")
+shader_parameter/tex = ExtResource("3_3yiic")
+shader_parameter/norm = ExtResource("2_3euef")
+shader_parameter/tint = null
+shader_parameter/cold = 0.0
+shader_parameter/wet = null

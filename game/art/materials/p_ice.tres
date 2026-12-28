@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/ice.png" id="1_i88ky"]
+[ext_resource type="Texture2D" path="res://art/textures/ice_n.png" id="2_mpxij"]
+
+[resource]
+albedo_texture = ExtResource("1_i88ky")
+metallic_specular = 0.8
+roughness = 0.12
+emission_enabled = true
+emission = Color(0.10980392, 0.2901961, 0.4, 1)
+emission_energy_multiplier = 0.5
+normal_enabled = true
+normal_texture = ExtResource("2_mpxij")
+rim_enabled = true
+rim = 0.5

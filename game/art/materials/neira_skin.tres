@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/skin.gdshader" id="1_cr3qs"]
+[ext_resource type="Texture2D" path="res://art/characters/neira_skin_n.png" id="2_tuixu"]
+[ext_resource type="Texture2D" path="res://art/characters/neira_skin.png" id="3_448xh"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_cr3qs")
+shader_parameter/tex = ExtResource("3_448xh")
+shader_parameter/norm = ExtResource("2_tuixu")
+shader_parameter/tint = null
+shader_parameter/cold = 0.0
+shader_parameter/wet = null

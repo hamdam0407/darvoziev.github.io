@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/meshes/keep.res" id="1_yvaoe"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_thh10"]
+size = Vector3(24, 12, 9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6agbk"]
+size = Vector3(6.4, 14, 6.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gqj07"]
+size = Vector3(6.4, 14, 6.4)
+
+[node name="keep" type="StaticBody3D" unique_id=71005822]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=187758099]
+mesh = ExtResource("1_yvaoe")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2069644505]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -4.5)
+shape = SubResource("BoxShape3D_thh10")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=1388854523]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 7, -1)
+shape = SubResource("BoxShape3D_6agbk")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="." unique_id=171798156]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 7, -1)
+shape = SubResource("BoxShape3D_gqj07")

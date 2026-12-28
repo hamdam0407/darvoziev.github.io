@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/silk.png" id="1_51sxb"]
+[ext_resource type="Texture2D" path="res://art/textures/silk_n.png" id="2_4tfrm"]
+
+[resource]
+cull_mode = 2
+albedo_color = Color(0.2901961, 0.30588236, 0.65882355, 1)
+albedo_texture = ExtResource("1_51sxb")
+roughness = 0.38
+normal_enabled = true
+normal_scale = 0.7
+normal_texture = ExtResource("2_4tfrm")

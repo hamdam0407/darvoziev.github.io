@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/meshes/barrier.res" id="1_5k30m"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_aahbd"]
+size = Vector3(2.4, 1, 0.5)
+
+[node name="barrier" type="StaticBody3D" unique_id=587009498]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=859242862]
+mesh = ExtResource("1_5k30m")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1916205647]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_aahbd")

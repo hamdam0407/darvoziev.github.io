@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/meshes/crate_s.res" id="1_bguqv"]
+
+[node name="crate_s" type="StaticBody3D" unique_id=1137978039]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1771600893]
+mesh = ExtResource("1_bguqv")

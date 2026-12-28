@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/sandstone.png" id="1_hraft"]
+[ext_resource type="Texture2D" path="res://art/textures/sandstone_n.png" id="2_4ka5e"]
+
+[resource]
+albedo_color = Color(0.62235296, 0.5952941, 0.54117644, 1)
+albedo_texture = ExtResource("1_hraft")
+metallic_specular = 0.3
+roughness = 0.85
+normal_enabled = true
+normal_texture = ExtResource("2_4ka5e")

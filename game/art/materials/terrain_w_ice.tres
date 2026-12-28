@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/terrain.gdshader" id="1_dhasy"]
+[ext_resource type="Texture2D" path="res://art/textures/icesnow_n.png" id="2_wuihv"]
+[ext_resource type="Texture2D" path="res://art/textures/icesnow.png" id="3_2xeqi"]
+[ext_resource type="Texture2D" path="res://art/textures/noise.png" id="4_1mvh5"]
+[ext_resource type="Texture2D" path="res://art/textures/ice_n.png" id="5_304im"]
+[ext_resource type="Texture2D" path="res://art/textures/ice.png" id="6_k3nx6"]
+[ext_resource type="Texture2D" path="res://art/textures/snow.png" id="7_mcmf3"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_dhasy")
+shader_parameter/base_tex = ExtResource("3_2xeqi")
+shader_parameter/base_n = ExtResource("2_wuihv")
+shader_parameter/path_tex = ExtResource("3_2xeqi")
+shader_parameter/rock_tex = ExtResource("6_k3nx6")
+shader_parameter/road_tex = ExtResource("6_k3nx6")
+shader_parameter/road_n = ExtResource("5_304im")
+shader_parameter/snow_tex = ExtResource("7_mcmf3")
+shader_parameter/noise = ExtResource("4_1mvh5")
+shader_parameter/road_scale = 0.25

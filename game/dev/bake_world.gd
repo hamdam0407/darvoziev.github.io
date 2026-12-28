@@ -8,6 +8,9 @@ var rng := RandomNumberGenerator.new()
 var N := FastNoiseLite.new()
 var trunks := {}
 var paths: Array = []
+var frame := "parquet"                       # материал дверных рам
+var rock_tex := "rock"                       # скальный слой рельефа
+var mtn := [Color(0.32, 0.36, 0.42), Color(0.8, 0.86, 0.94)]  # цвета гор: подножие и вершины
 
 func _ready() -> void: _go()
 func _go() -> void:
@@ -113,14 +116,15 @@ func room(x: float, z: float, w: float, d: float, ht: float, wall: String, floor
 				var ts := Vector3(l, 0.16, 0.05) if ns else Vector3(0.05, 0.16, l); g.box("color", Vector3(cc.x, 0.08, cc.z) + inn, ts, 1.0)
 				if low != "": g.box(low, Vector3(cc.x, 0.6, cc.z) + inn * 0.95, Vector3(l, 1.05, 0.04) if ns else Vector3(0.04, 1.05, l), 1.4); g.box(low, Vector3(cc.x, 1.15, cc.z) + inn * 1.15, Vector3(l, 0.07, 0.07) if ns else Vector3(0.07, 0.07, l), 1.0)
 			else:
-				for e: float in [s[0], s[1]]: var ec := Vector3(x + e, b / 2, z + sg * off) if ns else Vector3(x + sg * off, b / 2, z + e); g.box("parquet", ec, Vector3(0.12, b, 0.32) if ns else Vector3(0.32, b, 0.12), 1.0)
-				g.box("parquet", Vector3(cc.x, b + 0.06, cc.z), Vector3(l + 0.2, 0.14, 0.32) if ns else Vector3(0.32, 0.14, l + 0.2), 1.0)
+				for e: float in [s[0], s[1]]: var ec := Vector3(x + e, b / 2, z + sg * off) if ns else Vector3(x + sg * off, b / 2, z + e); g.box(frame, ec, Vector3(0.12, b, 0.32) if ns else Vector3(0.32, b, 0.12), 1.0)
+				var sc := Vector3(cc.x, -0.05, cc.z); var ss := Vector3(l, 0.1, 0.7) if ns else Vector3(0.7, 0.1, l); g.box(floor_, sc + Vector3.UP * 0.002, ss, 1.8); cols.append([sc, ss]) # порог: без него между комнатами щель
+				g.box(frame, Vector3(cc.x, b + 0.06, cc.z), Vector3(l + 0.2, 0.14, 0.32) if ns else Vector3(0.32, 0.14, l + 0.2), 1.0)
 		put(g, "Wall", cols)
 
 ## Рельеф size×size, шаг step; splat(x,z)->Color(тропа, скала, дорога)
 func terrain(size: float, step: float, splat: Callable, base := "grass", path := "dirt", road := "asphalt", rs := 0.25) -> void:
 	var mt := ShaderMaterial.new(); mt.shader = load("res://shaders/terrain.gdshader")
-	for k: Array in [["base_tex", base], ["base_n", base + "_n"], ["path_tex", path], ["rock_tex", "rock"], ["road_tex", road], ["road_n", road + "_n"], ["snow_tex", "snow"], ["noise", "noise"]]: mt.set_shader_parameter(k[0], load("res://art/textures/%s.png" % k[1]))
+	for k: Array in [["base_tex", base], ["base_n", base + "_n"], ["path_tex", path], ["rock_tex", rock_tex], ["road_tex", road], ["road_n", road + "_n"], ["snow_tex", "snow"], ["noise", "noise"]]: mt.set_shader_parameter(k[0], load("res://art/textures/%s.png" % k[1]))
 	mt.set_shader_parameter("road_scale", rs); ResourceSaver.save(mt, "res://art/materials/terrain_%s.tres" % root_.id); mt = load("res://art/materials/terrain_%s.tres" % root_.id)
 	var ch := 4; var cs := size / ch; var n := roundi(cs / step); step = cs / n; var body := StaticBody3D.new(); body.name = "Terrain"; body.collision_mask = 0; nav.get_node("Props").add_child(body); var faces := PackedVector3Array()
 	for ci in ch: for cj in ch:
@@ -136,7 +140,7 @@ func terrain(size: float, step: float, splat: Callable, base := "grass", path :=
 func mountains(r: float, hh: float) -> void:
 	var st := SurfaceTool.new(); st.begin(Mesh.PRIMITIVE_TRIANGLES); var n := 220; var rows := 12
 	for i in n + 1: for j in rows:
-		var a := TAU * (i % n) / n; var t := j / float(rows - 1); var rr := r + j * r * 0.055; var rg := absf(N.get_noise_2d(cos(a) * 160.0, sin(a) * 160.0)) * 0.85 + 0.42 * absf(N.get_noise_2d(cos(a) * 420.0, sin(a) * 420.0)); var y := hh * pow(t, 0.85) * (0.34 + rg + 0.30 * t * absf(N.get_noise_2d(cos(a) * 900.0 + j * 17, sin(a) * 900.0 + j * 5)) + 0.22 * t * N.get_noise_2d(cos(a) * 1900.0, sin(a) * 1900.0 + j * 21)) - 6.0; rr += N.get_noise_2d(i * 31, j * 47) * r * 0.05; st.set_color(Color(0.32, 0.36, 0.42).lerp(Color(0.8, 0.86, 0.94), smoothstep(hh * 0.36, hh * 0.52, y + N.get_noise_2d(i * 40, j * 40) * 8.0))); st.add_vertex(Vector3(cos(a) * rr, y, sin(a) * rr))
+		var a := TAU * (i % n) / n; var t := j / float(rows - 1); var rr := r + j * r * 0.055; var rg := absf(N.get_noise_2d(cos(a) * 160.0, sin(a) * 160.0)) * 0.85 + 0.42 * absf(N.get_noise_2d(cos(a) * 420.0, sin(a) * 420.0)); var y := hh * pow(t, 0.85) * (0.34 + rg + 0.30 * t * absf(N.get_noise_2d(cos(a) * 900.0 + j * 17, sin(a) * 900.0 + j * 5)) + 0.22 * t * N.get_noise_2d(cos(a) * 1900.0, sin(a) * 1900.0 + j * 21)) - 6.0; rr += N.get_noise_2d(i * 31, j * 47) * r * 0.05; st.set_color((mtn[0] as Color).lerp(mtn[1], smoothstep(hh * 0.36, hh * 0.52, y + N.get_noise_2d(i * 40, j * 40) * 8.0))); st.add_vertex(Vector3(cos(a) * rr, y, sin(a) * rr))
 	for i in n: for j in rows - 1: var a := i * rows + j; for k: int in [a, a + 1, a + rows, a + 1, a + rows + 1, a + rows]: st.add_index(k)
 	st.generate_normals(); var m := StandardMaterial3D.new(); m.vertex_color_use_as_albedo = true; m.vertex_color_is_srgb = true; m.roughness = 1.0; m.cull_mode = BaseMaterial3D.CULL_DISABLED; st.set_material(m); var me := st.commit(); ResourceSaver.save(me, "res://art/world/%s_mount.res" % root_.id, ResourceSaver.FLAG_COMPRESS); var mi := MeshInstance3D.new(); mi.name = "Mountains"; mi.mesh = load("res://art/world/%s_mount.res" % root_.id); mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; root_.add_child(mi)
 

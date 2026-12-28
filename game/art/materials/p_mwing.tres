@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/glow.png" id="1_wdowq"]
+
+[resource]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+albedo_color = Color(0.6039216, 1, 0.84705883, 1)
+albedo_texture = ExtResource("1_wdowq")

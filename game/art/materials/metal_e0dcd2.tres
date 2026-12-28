@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/metal.png" id="1_3o4bx"]
+[ext_resource type="Texture2D" path="res://art/textures/metal_n.png" id="2_abm0p"]
+
+[resource]
+albedo_color = Color(0.8784314, 0.8627451, 0.8235294, 1)
+albedo_texture = ExtResource("1_3o4bx")
+metallic = 0.55
+metallic_specular = 0.55
+roughness = 0.38
+normal_enabled = true
+normal_scale = 0.7
+normal_texture = ExtResource("2_abm0p")

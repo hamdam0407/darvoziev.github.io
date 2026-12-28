@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/meshes/brazier.res" id="1_2melm"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g7ljb"]
+size = Vector3(0.7, 1.3, 0.7)
+
+[node name="brazier" type="StaticBody3D" unique_id=57747290]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1847645415]
+mesh = ExtResource("1_2melm")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1466163473]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+shape = SubResource("BoxShape3D_g7ljb")
+
+[node name="Light" type="OmniLight3D" parent="." unique_id=2086680122]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 0)
+light_color = Color(1, 0.6901961, 0.3764706, 1)
+light_energy = 2.4
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+omni_range = 9.0
+omni_attenuation = 1.3

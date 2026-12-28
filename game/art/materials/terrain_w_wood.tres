@@ -1,0 +1,21 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/terrain.gdshader" id="1_d5hnj"]
+[ext_resource type="Texture2D" path="res://art/textures/moss_n.png" id="2_efjon"]
+[ext_resource type="Texture2D" path="res://art/textures/moss.png" id="3_epw1u"]
+[ext_resource type="Texture2D" path="res://art/textures/noise.png" id="4_53wjr"]
+[ext_resource type="Texture2D" path="res://art/textures/forest.png" id="5_oty65"]
+[ext_resource type="Texture2D" path="res://art/textures/snow.png" id="6_chljr"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_d5hnj")
+shader_parameter/base_tex = ExtResource("3_epw1u")
+shader_parameter/base_n = ExtResource("2_efjon")
+shader_parameter/path_tex = ExtResource("5_oty65")
+shader_parameter/rock_tex = ExtResource("3_epw1u")
+shader_parameter/road_tex = ExtResource("3_epw1u")
+shader_parameter/road_n = ExtResource("2_efjon")
+shader_parameter/snow_tex = ExtResource("6_chljr")
+shader_parameter/noise = ExtResource("4_53wjr")
+shader_parameter/road_scale = 0.3

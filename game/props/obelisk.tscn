@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/meshes/obelisk.res" id="1_lokcg"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f2rj5"]
+size = Vector3(1.8, 7, 1.8)
+
+[node name="obelisk" type="StaticBody3D" unique_id=994036206]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1792604321]
+mesh = ExtResource("1_lokcg")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1158371220]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
+shape = SubResource("BoxShape3D_f2rj5")

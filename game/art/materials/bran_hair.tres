@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/hair.gdshader" id="1_ppa61"]
+[ext_resource type="Texture2D" path="res://art/textures/hair.png" id="2_5nnnf"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_ppa61")
+shader_parameter/tex = ExtResource("2_5nnnf")
+shader_parameter/color = Color(0.41568628, 0.20392157, 0.09411765, 1)
+shader_parameter/cut = null
+shader_parameter/snow = null

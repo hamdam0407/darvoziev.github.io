@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/bark.png" id="1_rpo8m"]
+[ext_resource type="Texture2D" path="res://art/textures/bark_n.png" id="2_baucy"]
+
+[resource]
+albedo_color = Color(0.7545098, 0.6933333, 0.57098037, 1)
+albedo_texture = ExtResource("1_rpo8m")
+metallic_specular = 0.3
+roughness = 0.85
+normal_enabled = true
+normal_texture = ExtResource("2_baucy")

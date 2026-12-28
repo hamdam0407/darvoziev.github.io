@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/skin.gdshader" id="1_kawf5"]
+[ext_resource type="Texture2D" path="res://art/characters/astra_skin_n.png" id="2_k4fh3"]
+[ext_resource type="Texture2D" path="res://art/characters/astra_skin.png" id="3_7nss2"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_kawf5")
+shader_parameter/tex = ExtResource("3_7nss2")
+shader_parameter/norm = ExtResource("2_k4fh3")
+shader_parameter/tint = null
+shader_parameter/cold = 0.0
+shader_parameter/wet = null

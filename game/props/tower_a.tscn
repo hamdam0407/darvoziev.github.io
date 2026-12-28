@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/meshes/tower_a.res" id="1_retn6"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fhjco"]
+size = Vector3(11.3, 14, 11.3)
+
+[node name="tower_a" type="StaticBody3D" unique_id=615393771]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=870860447]
+mesh = ExtResource("1_retn6")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1116479263]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, 0)
+shape = SubResource("BoxShape3D_fhjco")

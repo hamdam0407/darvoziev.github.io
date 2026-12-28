@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/meshes/ruinarch.res" id="1_e1qoq"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mhiwq"]
+size = Vector3(1.1, 4.4, 1.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7w8ng"]
+size = Vector3(1.1, 4.4, 1.2)
+
+[node name="ruinarch" type="StaticBody3D" unique_id=781728013]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=982405103]
+mesh = ExtResource("1_e1qoq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=776599126]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 2.2, 0)
+shape = SubResource("BoxShape3D_mhiwq")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=1843970421]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 2.2, 0)
+shape = SubResource("BoxShape3D_7w8ng")

@@ -1,8 +1,8 @@
 extends SceneTree
 ## Собирает готовые сцены персонажей: godot --headless --path game -s dev/bake_characters.gd
-const HAIR := {vera="#5a2f1a", ilmar="#1c1613", severin="#b9b6b2", kassia="#b89a68", dan="#2a1a11", agata="#9a958f", rita="#9a5220", tihon="#cfcbc4", gromov="#40301f", pavel="#5e3e24", townm="#4a4038", townf="#33241b", mistress="#e6edf2"}
-const EYES := {vera="green", ilmar="gold", severin="gold", kassia="red", dan="amber", agata="amber", rita="brown", tihon="blue", gromov="grey", pavel="hazel", townm="blue", townf="brown", mistress="blue", shade="red"}
-const COLD := {ilmar=0.75, severin=0.95, kassia=0.9, mistress=1.0}
+const HAIR := {vera="#5a2f1a", ilmar="#1c1613", severin="#b9b6b2", kassia="#b89a68", dan="#2a1a11", agata="#9a958f", rita="#9a5220", tihon="#cfcbc4", gromov="#40301f", pavel="#5e3e24", townm="#4a4038", townf="#33241b", mistress="#e6edf2", bran="#6a3418", yara="#1c1613", kai="#20202c", orvin="#d6d0c6", astra="#e6e2da", eon="#eef0ff", neira="#2c3648", nulla="#f2eefa"}
+const EYES := {vera="green", ilmar="gold", severin="gold", kassia="red", dan="amber", agata="amber", rita="brown", tihon="blue", gromov="grey", pavel="hazel", townm="blue", townf="brown", mistress="blue", shade="red", bran="hazel", yara="grey", kai="amber", orvin="blue", astra="blue", eon="blue", neira="green", nulla="red"}
+const COLD := {ilmar=0.75, severin=0.95, kassia=0.9, mistress=1.0, eon=0.55, nulla=0.8}
 var mats := {}
 func _init(): _go()
 func shader(path: String, p: Dictionary) -> ShaderMaterial:
@@ -27,6 +27,7 @@ func mat(n: String, c: String) -> Material:
 	if n == 'x' or n == '': print('пустой материал у ', c); return null
 	var s := StandardMaterial3D.new(); s.roughness = 0.85; s.metallic_specular = 0.3
 	match n:
+		"leaves": return keep("leaves_rig", shader("res://shaders/foliage.gdshader", {tex = load(T + "ivy.png"), sway = 0.0, tint = 1.6}))
 		"lashes": s.albedo_texture = load(T + "lashes.png"); s.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; s.cull_mode = BaseMaterial3D.CULL_DISABLED
 		"eye":
 			s.albedo_texture = load(T + "eye_%s.png" % EYES[c]); s.roughness = 0.06; s.metallic_specular = 0.6; s.albedo_color = Color(.85, .85, .85)
@@ -39,9 +40,12 @@ func mat(n: String, c: String) -> Material:
 			var p := n.split("_")
 			if p.size() < 2: print("нет цвета: ", n, " у ", c); return null
 			s.albedo_color = Color("#" + p[1])
-			if p[0] == "gem": s.roughness = .05; s.emission_enabled = true; s.emission = s.albedo_color; s.emission_energy_multiplier = .8
+			if p[0] == "glow": s.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; s.albedo_color = Color("#" + p[1]) * 1.08; s.albedo_color.a = 1.0
+			elif p[0] == "gem": s.roughness = .05; s.emission_enabled = true; s.emission = s.albedo_color; s.emission_energy_multiplier = .8
 			else:
 				s.albedo_texture = load(T + p[0] + ".png"); s.normal_enabled = true; s.normal_texture = load(T + p[0] + "_n.png"); s.normal_scale = .7; s.cull_mode = BaseMaterial3D.CULL_DISABLED
+				if p[0] == "metal": s.metallic = .55; s.roughness = .38; s.metallic_specular = .55; s.cull_mode = BaseMaterial3D.CULL_BACK
+				if p[0] in ["rock", "sandstone", "bark"]: s.cull_mode = BaseMaterial3D.CULL_BACK; s.albedo_color = s.albedo_color * {"rock": 2.1, "bark": 2.6, "sandstone": 1.15}[p[0]]; s.albedo_color.a = 1.0; s.normal_scale = 1.0
 				if p[0] == "leather": s.roughness = .5; s.metallic_specular = .45
 				if p[0] == "silk": s.roughness = .38; s.metallic_specular = .5
 	return keep(key, s)
@@ -54,12 +58,14 @@ func _go():
 	await process_frame
 	var lib := AnimationLibrary.new(); var an: Node = load("res://art/characters/anims.glb").instantiate(); var ap: AnimationPlayer = an.find_children("*", "AnimationPlayer")[0]
 	for a in ap.get_animation_list():
-		var x: Animation = ap.get_animation(a).duplicate(true); var nm := str(a).trim_suffix("-loop"); x.loop_mode = Animation.LOOP_LINEAR if nm in ["idle", "walk", "walk_m", "run", "sad_walk", "sneak", "talk1", "talk2", "angry", "guard", "kneel", "lie", "sit", "embrace", "crossed", "hover"] else Animation.LOOP_NONE
+		var x: Animation = ap.get_animation(a).duplicate(true); var nm := str(a).trim_suffix("-loop"); x.loop_mode = Animation.LOOP_LINEAR if nm in ["idle", "walk", "walk_m", "run", "sad_walk", "sneak", "talk1", "talk2", "angry", "guard", "kneel", "lie", "sit", "embrace", "crossed", "hover", "block", "fall", "stun", "hero"] else Animation.LOOP_NONE
 		for i in range(x.get_track_count() - 1, -1, -1):
 			var tp := x.track_get_path(i); x.track_set_path(i, NodePath("Skeleton3D:" + str(tp).get_slice(":", 1)))
 		lib.add_animation(nm, x)
 	ResourceSaver.save(lib, "res://art/characters/anims.res", ResourceSaver.FLAG_COMPRESS); lib = load("res://art/characters/anims.res")
+	var only := OS.get_cmdline_user_args() # можно пересобрать только нужных: ... -- bran kai
 	for f in DirAccess.get_files_at("res://art/characters"):
+		if only.size() > 0 and not f.trim_suffix(".glb") in only: continue
 		if not f.ends_with(".glb") or f in ["anims.glb", "wolf.glb"]: continue
 		var c := f.trim_suffix(".glb"); var root3 := Node3D.new(); root3.name = c; var m: Node3D = load("res://art/characters/" + f).instantiate(); m.name = "Model"; root3.add_child(m); m.owner = root3; root3.set_editable_instance(m, true)
 		for mi in m.find_children("*", "MeshInstance3D", true, false):
@@ -67,6 +73,7 @@ func _go():
 		var sk: Skeleton3D = m.find_children("*", "Skeleton3D", true, false)[0]
 		var p := AnimationPlayer.new(); p.name = "Anim"; root3.add_child(p); p.owner = root3; p.root_node = p.get_path_to(sk.get_parent()) if false else NodePath("../" + str(root3.get_path_to(sk.get_parent()))); p.add_animation_library("", lib)
 		store(root3, c)
+	if only.size() > 0 and not "wolf" in only: print("собрано: ", only); quit(); return
 	var wr := Node3D.new(); wr.name = "wolf"; var wm: Node3D = load("res://art/characters/wolf.glb").instantiate(); wm.name = "Model"; wm.scale = Vector3.ONE * 0.0155; wr.add_child(wm); wm.owner = wr; wr.set_editable_instance(wm, true)
 	var fur := StandardMaterial3D.new(); fur.albedo_texture = load("res://art/characters/wolf_fur.png"); fur.roughness = .95; fur.normal_enabled = true; fur.normal_texture = load("res://art/textures/bark_n.png"); fur.normal_scale = .3; fur.uv1_scale = Vector3.ONE; fur.rim_enabled = true; fur.rim = .35
 	var wmi: MeshInstance3D = wm.find_children("*", "MeshInstance3D", true, false)[0]; wmi.set_surface_override_material(0, keep("wolf_fur", fur)); wmi.set_surface_override_material(1, keep("wolf_hair", shader("res://shaders/hair.gdshader", {tex = load("res://art/textures/hair.png"), color = Color("#7d8184"), cut = 0.3}))); var wap: AnimationPlayer = wm.find_children("*", "AnimationPlayer")[0]

@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://art/meshes/console.res" id="1_effhf"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fe1og"]
+size = Vector3(1.8, 1.8, 0.8)
+
+[node name="console" type="StaticBody3D" unique_id=1134373689]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1613286815]
+mesh = ExtResource("1_effhf")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1484344878]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("BoxShape3D_fe1og")
+
+[node name="Light" type="OmniLight3D" parent="." unique_id=999317929]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0.7)
+light_color = Color(0.41568628, 0.8156863, 1, 1)
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+omni_range = 4.5
+omni_attenuation = 1.3

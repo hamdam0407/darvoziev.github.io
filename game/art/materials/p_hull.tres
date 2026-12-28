@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/hull.png" id="1_ntja5"]
+[ext_resource type="Texture2D" path="res://art/textures/hull_n.png" id="2_r2o7f"]
+
+[resource]
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_ntja5")
+metallic = 0.35
+roughness = 0.42
+normal_enabled = true
+normal_texture = ExtResource("2_r2o7f")

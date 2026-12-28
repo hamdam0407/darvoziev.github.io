@@ -5,9 +5,18 @@ func _init(): _go()
 func mat(n: String) -> Material:
 	if mats.has(n): return mats[n]
 	var T := "res://art/textures/"; var p := n.split("_"); var s := StandardMaterial3D.new(); s.roughness = .9; s.metallic_specular = .25
-	if n in ["fir", "leaves", "ivy", "fern", "tuft"]:
-		var f := ShaderMaterial.new(); f.shader = load("res://shaders/foliage.gdshader"); f.set_shader_parameter("tex", load(T + n + ".png")); f.set_shader_parameter("sway", {"fir": .5, "tuft": 1.6, "fern": 1.0}.get(n, .9)); f.set_shader_parameter("tint", {"tuft": .55, "fern": .6}.get(n, 1.)); ResourceSaver.save(f, "res://art/materials/%s.tres" % n); mats[n] = load("res://art/materials/%s.tres" % n); return mats[n]
+	if n in ["fir", "leaves", "ivy", "fern", "tuft", "mleaf"]:
+		var f := ShaderMaterial.new(); f.shader = load("res://shaders/foliage.gdshader"); f.set_shader_parameter("tex", load(T + (n if n != "mleaf" else "ivy") + ".png")); f.set_shader_parameter("sway", {"fir": .5, "tuft": 1.6, "fern": 1.0}.get(n, .9)); f.set_shader_parameter("tint", {"tuft": .55, "fern": .6, "mleaf": 2.2}.get(n, 1.)); ResourceSaver.save(f, "res://art/materials/%s.tres" % n); mats[n] = load("res://art/materials/%s.tres" % n); return mats[n]
 	match p[0]:
+		"tower": s.albedo_texture = load(T + "tower.png"); s.emission_enabled = true; s.emission_texture = load(T + "tower_e.png"); s.emission_energy_multiplier = 1.5; s.roughness = .35; s.metallic = .2
+		"neon": s.albedo_texture = load(T + n + ".png"); s.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; s.albedo_color = Color(1.5, 1.5, 1.5)
+		"glowwin": s.albedo_color = Color("#7affc8") * .8; s.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		"runeglow": s.albedo_texture = load(T + "rune.png"); s.albedo_color = Color("#7affd8"); s.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; s.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; s.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+		"mwing": s.albedo_texture = load(T + "glow.png"); s.albedo_color = Color("#9affd8"); s.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; s.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; s.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+		"tankglass": s.albedo_color = Color(.45, .9, .85, .22); s.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; s.roughness = .05; s.metallic_specular = .9; s.rim_enabled = true
+		"screen": s.albedo_texture = load(T + "neon_4.png"); s.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		"lavaglow": s.albedo_texture = load(T + "lava.png"); s.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; s.albedo_color = Color(1.4, 1.4, 1.4)
+		"ice": s.albedo_texture = load(T + "ice.png"); s.normal_enabled = true; s.normal_texture = load(T + "ice_n.png"); s.roughness = .12; s.metallic_specular = .8; s.emission_enabled = true; s.emission = Color("#1c4a66"); s.emission_energy_multiplier = .5; s.rim_enabled = true; s.rim = .5
 		"color": s.vertex_color_use_as_albedo = true; s.roughness = .75
 		"emis": s.vertex_color_use_as_albedo = true; s.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; s.albedo_color = Color(1.6, 1.6, 1.6)
 		"glass": s.albedo_color = Color("#1c2630") if p.size() == 1 else Color("#22344a"); s.roughness = .08; s.metallic = .35; s.metallic_specular = .8; if p.size() > 1: s.emission_enabled = true; s.emission = Color("#182a44"); s.emission_energy_multiplier = .8
@@ -22,14 +31,17 @@ func mat(n: String) -> Material:
 			if FileAccess.file_exists(T + p[0] + "_n.png"): s.normal_enabled = true; s.normal_texture = load(T + p[0] + "_n.png")
 			if p.size() > 1: s.albedo_color = Color("#" + p[1])
 			if p[0] == "metal": s.albedo_color = Color("#8a8f94"); s.metallic = .7; s.roughness = .4
-			if p[0] in ["parquet", "marble"]: s.roughness = .35; s.metallic_specular = .45
+			if p[0] in ["hull", "panel", "labtile"]: s.roughness = .42; s.metallic = .35; s.metallic_specular = .5
+			if p[0] in ["parquet", "marble", "slab"]: s.roughness = .35; s.metallic_specular = .45
 			if p[0] in ["leather", "silk"]: s.roughness = .45
 			if p[0] == "books": s.roughness = .7
 	var path := "res://art/materials/p_%s.tres" % n; ResourceSaver.save(s, path); mats[n] = load(path); return mats[n]
 func _go():
 	await process_frame
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://props")); DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://art/meshes"))
-	var J: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://art/props/props.json"))
+	var J: Dictionary = {}
+	if not OS.get_cmdline_user_args().has("rift"): J.merge(JSON.parse_string(FileAccess.get_file_as_string("res://art/props/props.json")))
+	J.merge(JSON.parse_string(FileAccess.get_file_as_string("res://art/props/rift.json")))
 	for n in J:
 		var g: Node = load("res://art/props/%s.glb" % n).instantiate(); var src: MeshInstance3D = g.find_children("*", "MeshInstance3D", true, false)[0]; var mesh: ArrayMesh = src.mesh.duplicate(true)
 		for k in mesh.get_surface_count(): mesh.surface_set_material(k, mat(mesh.surface_get_material(k).resource_name))

@@ -36,7 +36,7 @@ func begin(env: String) -> void:
 		l.set_meta("fl", true)
 		if Settings.quality == 2 and indoor and budget < 2 and l.light_energy > 2.5: l.shadow_enabled = true; budget += 1
 	Sound.ambience(_amb())
-func is_dark() -> bool: return id in ["sanctum", "forest", "camp", "town", "manor"] and Weather.P.get(env_name, {}).get("dark", false) or id == "sanctum"
+func is_dark() -> bool: return id in ["sanctum", "forest", "camp", "town", "manor"] and Weather.P.get(env_name, {}).get("dark", false) or id == "sanctum" or (id.begins_with("w_") and Weather.P.get(env_name, {}).get("dark", false))
 func _amb() -> Dictionary:
 	var e: Dictionary = Weather.P.get(env_name, {}); var r: float = e.get("rain", 0.0); var a := {}
 	if indoor:

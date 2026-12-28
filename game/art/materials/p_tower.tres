@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/tower.png" id="1_o8b1e"]
+[ext_resource type="Texture2D" path="res://art/textures/tower_e.png" id="2_gafre"]
+
+[resource]
+albedo_texture = ExtResource("1_o8b1e")
+metallic = 0.2
+metallic_specular = 0.25
+roughness = 0.35
+emission_enabled = true
+emission_energy_multiplier = 1.5
+emission_texture = ExtResource("2_gafre")

@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/wool.png" id="1_bykpe"]
+[ext_resource type="Texture2D" path="res://art/textures/wool_n.png" id="2_vhju8"]
+
+[resource]
+cull_mode = 2
+albedo_color = Color(0.2901961, 0.16470589, 0.13333334, 1)
+albedo_texture = ExtResource("1_bykpe")
+metallic_specular = 0.3
+roughness = 0.85
+normal_enabled = true
+normal_scale = 0.7
+normal_texture = ExtResource("2_vhju8")

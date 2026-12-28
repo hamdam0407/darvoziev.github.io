@@ -432,6 +432,30 @@ def c_glasses(V, N, H, W, mat='metal'):
 def c_cap(V, N, H, W, mat):
     sf = np.array(sorted(SCALP)); P = V[np.unique(Q[sf])]; E = eyes(V); y = E[0][0][1] + .62; t = P[:, 1].max(); an = np.linspace(0, 2 * np.pi, 28, endpoint=False); cz = P[P[:, 1] > y][:, 2]; c = (cz.min() + cz.max()) / 2; rz = np.ptp(cz) / 2 + .2; rx = np.abs(P[P[:, 1] > y][:, 0]).max() + .2; w = np.eye(len(NAMES))[B['head']]; prof = [(y, 1), (y + .35, 1.03), (y + .7, 1.14), (t + .28, .95), (t + .36, .5), (t + .38, .01)]
     R = [[[rx * k * np.sin(a), yy_ + .12 * np.cos(a), c + rz * k * np.cos(a)] for a in an] for yy_, k in prof]; v = np.linspace(-1.05, 1.05, 14); Vz = [[[rx * k * np.sin(a), y + .12 * np.cos(a) - d, c + rz * k * np.cos(a) + e] for a in v] for k, d, e in ((1, 0, 0), (1.05, .06, .35), (1.05, .10, .34), (1., .04, 0))]; em = ball([0, y + .42, c + rz * 1.06], .14, 'metal', w, (1, 1, .4)); return [loft(R, mat, np.tile(w, (28 * 6, 1))), loft(Vz, 'leather_0f0c0a', np.tile(w, (14 * 4, 1)), closed=False), em]
-CLOTH = dict(top=c_top, pants=c_pants, skirt=c_skirt, boots=c_boots, collar=c_collar, placket=c_placket, belt=c_belt, pendant=c_pendant, glasses=c_glasses, cap=c_cap)
+# --- доспехи и плащи героев «Хранителей Разлома»
+def c_armor(V, N, H, W, kind, *a, **k):
+    import rigid
+    E = eyes(V); hd = np.vstack([H, E[0][0], E[1][0]]) * .1; R = rigid.Rig({n: hd[i] for i, n in enumerate(NAMES)}, NAMES); rigid.ARMOR[kind](R, *a, **k); return R.prims()
+def c_plate(V, N, H, W, mat, part='torso', off=.3, smooth=9, lo=.35, hi=-.55):
+    """облегающая пластина: кираса, наручи, поножи"""
+    y0, y1 = J(H, 'pelvis')[1] + lo, J(H, 'neck_01')[1] + hi; sh = abs(J(H, 'upperarm_l')[0])
+    def sel(c, d):
+        arm = np.char.startswith(d, 'upperarm') | np.char.startswith(d, 'lowerarm') | np.char.startswith(d, 'hand')
+        if part == 'torso': return ~arm & (c[:, 1] > y0) & (c[:, 1] < y1) & (np.abs(c[:, 0]) < sh * .93)
+        if part == 'fore': return np.char.startswith(d, 'lowerarm')
+        if part == 'thigh': return np.char.startswith(d, 'thigh') & (c[:, 1] < y0 - 1.4)
+        return np.char.startswith(d, 'calf')
+    return [tights(V, N, H, sel, lambda P, w: np.full(len(P), off), smooth, mat, noise=0.)[0]]
+def c_cape(V, N, H, W, mat, length=9.5, w0=1.5, w1=3.0):
+    y = J(H, 'neck_01')[1] - .35; b = np.unique(Q[[is_b(d, 'spine', 'pelvis', 'clavicle', 'thigh') for d in DOM]]); R = []; w = []; n = 9; m = 15; zp = 0
+    for i in range(n):
+        t = i / (n - 1); yy_ = y - length * t; P = V[b]; q = P[np.abs(P[:, 1] - max(yy_, J(H, 'pelvis')[1] - .6)) < .5]; zb = (q[:, 2].min() if len(q) else zp) - .28 - .55 * t; zp = min(zb, zp) if i else zb; wd = w0 + (w1 - w0) * t ** .7; row = []
+        for x in np.linspace(-1, 1, m): row.append([x * wd, yy_ + (.35 * (1 - x * x) if i == 0 else 0), zp + .55 * x * x * (1 - .5 * t) + .16 * t * np.sin(x * 8)]); k = np.zeros(len(NAMES)); a, c_ = sm(t, 0., .4), sm(t, .35, 1.); k[B['spine_03']] = (1 - a); k[B['spine_01']] = a * (1 - c_); k[B['pelvis']] = a * c_ * .6; k[B['thigh_l' if x > 0 else 'thigh_r']] = a * c_ * .4 * abs(x); k[B['pelvis']] += a * c_ * .4 * (1 - abs(x)); w.append(k / k.sum())
+        R.append(row)
+    return [loft(R, mat, np.array(w), closed=False, uvs=(3, 5))]
+def c_hood(V, N, H, W, mat, off=.42):
+    p = scalp_cap(V, off); P = p['P'] * 10; c = P.mean(0); d = P - c; back = np.clip(-d[:, 2], 0, 2); P = P + np.c_[np.zeros(len(P)), .15 * (d[:, 1] > .6), -.18 * back]; p['P'] = P * .1; p['mat'] = mat; p['UV'] = p['UV'] * 5; y = J(H, 'neck_01')[1]
+    R = np.array([neckring(V, y + h, -.42, k, o) for h, k, o in ((1.15, 1.25, .5), (.75, 1.2, .44), (.35, 1.12, .42), (-.05, 1.15, .4), (-.35, 1.3, .3))]); w = nearW(R.reshape(-1, 3), V[:13380], W[:13380]); return [p, loft(R, mat, w, uvs=(5, 2))]
+CLOTH = dict(armor=c_armor, plate=c_plate, cape=c_cape, hood=c_hood, top=c_top, pants=c_pants, skirt=c_skirt, boots=c_boots, collar=c_collar, placket=c_placket, belt=c_belt, pendant=c_pendant, glasses=c_glasses, cap=c_cap)
 if __name__ == '__main__':
     for n in (sys.argv[1:] or CAST): build(n)

@@ -64,4 +64,45 @@ CAST = dict(
   detail={'cheek/*-cheek-bones-incr': 1., 'cheek/*-cheek-volume-decr': 1., 'eyes/*-eye-scale-incr': .6},
   look=[('top', 'silk_8fa3b5', .1, 5, -.3, .1), ('skirt', 'silk_8fa3b5', 7.6, .12, .9, .7, .5), ('belt', 'metal', .5, .12, .12, 'gem_9fe0ff')],
   hairstyle=dict(LONG, part=0., len=ll(7.5), seg=16, w=.36, curl=.2, over=.35), seed=21),
+ # ================= «Хранители Разлома» =================
+ # Бран Железный Дол — воин, кузнец разрушенного королевства
+ bran=dict(g='male', age=.4, muscle=.92, weight=.6, height=.72, skin='#c99a80', lips='#96635a', hair='#5a2c16', browc='#4a2412', blush=.7, brow=1.4, sockets=.5,
+  detail={'head/head-square': .6, 'chin/chin-width-incr': .5, 'nose/nose-hump-incr': .4, 'cheek/*-cheek-bones-incr': .4},
+  look=[('top', 'wool_4a2a22', .16, 6, -.7, .12, 0., .1), ('skirt', 'wool_6a201c', 3.6, .2, .6, .22), ('plate', 'metal_7a828a', 'torso', .34, 10), ('belt', 'leather_2a1a10', .5, .5, .24, 'gold'), ('pants', 'leather_3a2c22', .08, .06), ('boots', 'leather_241811', 2.2), ('collar', 'wool_5a4636', 'scarf'), ('armor', 'pauldron', 'metal_7a828a', 'gold', 1.3), ('armor', 'cuffs', 'metal_7a828a', 'gold', 1.2), ('armor', 'greaves', 'metal_7a828a', 'gold', 1.12), ('cape', 'wool_5a1a18')],
+  hairstyle=dict(mode='back', len=top_long(1.5, 1.6), n=260, seg=7, w=.34, vol=.2, grav=.5, over=.12), beard=dict(len=1.7, n=360), seed=31),
+ # Яра Северная — охотница ледяных гор
+ yara=dict(g='female', muscle=.6, weight=.4, height=.6, skin='#c9987c', lips='#a85f58', hair='#14100e', browc='#1a1210', blush=.6, liner=.8, brow=1., ethnic={'caucasian': .45, 'asian': .55},
+  detail={'cheek/*-cheek-bones-incr': .5, 'head/head-oval': .4, 'eyes/*-eye-scale-incr': .25},
+  look=[('top', 'leather_3a4a44', .13, 6, -.6, .08), ('plate', 'leather_6a4a30', 'torso', .24, 8, .3, -1.0), ('skirt', 'leather_4a3626', 2.6, .16, .55, .2), ('belt', 'leather_241a12', .5, .34, .18, 'metal'), ('pants', 'wool_2c3432', .08), ('boots', 'leather_5a4028', 4.2), ('hood', 'wool_2e4640'), ('cape', 'wool_2e4640', 6.5, 1.4, 2.4), ('armor', 'pauldron', 'leather_6a4a30', 'metal_9aa4aa', .95), ('armor', 'cuffs', 'leather_6a4a30', 'metal_9aa4aa')],
+  hairstyle=dict(LONG, part=.1, len=ll(3.2), curl=.05), seed=32),
+ # Кай Полутень — ассасин из нижнего города
+ kai=dict(g='male', muscle=.6, weight=.3, height=.62, skin='#d8b49c', lips='#a06c64', hair='#1a1820', browc='#141218', blush=.3, liner=.7, brow=1., sockets=.5, ethnic={'caucasian': .5, 'asian': .5},
+  detail={'cheek/*-cheek-volume-decr': .4, 'head/head-diamond': .4, 'chin/chin-width-decr': .2},
+  look=[('top', 'leather_1c1c26', .13, 6, -.6, .06), ('plate', 'leather_2c2438', 'torso', .24, 8, .2, -.6), ('belt', 'leather_0f0d14', .55, .34, .2, 'metal'), ('skirt', 'wool_1c1826', 3.0, .16, .5, .24), ('pants', 'leather_16161e', .07, .04), ('boots', 'leather_100e14', 3.2), ('collar', 'wool_4a2a6a', 'scarf'), ('cape', 'wool_1a1624', 6.0, 1.2, 1.9), ('armor', 'pauldron', 'metal_2a2a36', 'glow_9a5aff', .9), ('armor', 'cuffs', 'metal_2a2a36', 'glow_9a5aff')],
+  hairstyle=dict(mode='messy', len=1.7, n=300, seg=7, w=.32, vol=.4, grav=.45, over=.1), seed=33),
+ # Орвин Пепельный — архимаг огня
+ orvin=dict(g='male', age=.72, muscle=.45, weight=.42, height=.7, skin='#d3aa92', lips='#94605a', hair='#d6d0c6', browc='#a89c8e', blush=.5, brow=1.5, sockets=.6,
+  detail={'nose/nose-hump-incr': .5, 'cheek/*-cheek-bones-incr': .6, 'head/head-rectangular': .4},
+  look=[('top', 'silk_5a1a1e', .2, 8, -.6, .12, 0., .2), ('skirt', 'silk_5a1a1e', 7.4, .2, .95, .42), ('placket', 'silk_c08a3a', 'gold', .34, -.6, 6, .2), ('belt', 'leather_2a160e', .7, .4, .2, 'gem_ff8a3a'), ('collar', 'silk_c08a3a', 'lapel', .5, .16), ('boots', 'leather_1a100c', 2.), ('pants', 'wool_2a1416'), ('cape', 'wool_2e1014', 10.2, 1.6, 3.2), ('armor', 'pauldron', 'gold', 'glow_ff8a3a', 1.1), ('armor', 'cuffs', 'gold', 'glow_ff8a3a'), ('pendant', 'gold', 1.6, .5, 'gem_ff7a2a')],
+  hairstyle=dict(mode='back', len=top_long(2.0, 2.6), n=280, seg=8, w=.34, vol=.22, grav=.5, over=.15), beard=dict(len=2.1, n=300), seed=34),
+ # Астра-7 — пилот орбитальной станции, повелительница молний
+ astra=dict(g='female', muscle=.55, weight=.36, height=.66, skin='#8a5a44', lips='#8a4a48', hair='#e6e2da', browc='#3a2a22', blush=.3, liner=.9, brow=.9, ethnic={'african': .7, 'caucasian': .3},
+  detail={'cheek/*-cheek-bones-incr': .6, 'eyes/*-eye-scale-incr': .35, 'head/head-oval': .3},
+  look=[('top', 'leather_20262e', .12, 6, -.6, .02), ('plate', 'metal_dfe4e8', 'torso', .26, 10, .55, -.7), ('collar', 'metal_dfe4e8', 'stand', .5, .16), ('belt', 'metal_39424c', .35, .24, .22, 'gem_59d8ff'), ('pants', 'leather_20262e', .07, .0), ('plate', 'metal_dfe4e8', 'thigh', .2, 8), ('boots', 'leather_c8ced4', 3.6), ('armor', 'pauldron', 'metal_dfe4e8', 'glow_59d8ff', 1.1), ('armor', 'cuffs', 'metal_dfe4e8', 'glow_59d8ff', 1.1), ('armor', 'greaves', 'metal_dfe4e8', 'glow_59d8ff', 1.02), ('armor', 'strips', 'glow_59d8ff')],
+  hairstyle=dict(mode='crop', len=1.0, n=280, seg=5, w=.3, vol=.2, grav=.2, over=.08), seed=35),
+ # Эон — тот, кто помнит время
+ eon=dict(g='male', age=.2, muscle=.5, weight=.3, height=.86, skin='#8f94b8', lips='#6a6a98', hair='#f0f2ff', browc='#c8ccee', blush=.0, liner=.6, brow=.8, sockets=.4,
+  detail={'cheek/*-cheek-bones-incr': .8, 'cheek/*-cheek-volume-decr': .5, 'head/head-oval': .6, 'eyes/*-eye-scale-incr': .4, 'nose/nose-greek-incr': .4},
+  look=[('top', 'silk_1c1e4a', .16, 7, -.6, .06, 0., .1), ('skirt', 'silk_1c1e4a', 7.6, .18, .95, .4), ('plate', 'gold', 'torso', .3, 10, 1.2, -.8), ('placket', 'silk_4a4ea8', 'gem_a0a8ff', .34, -3.2, 0, .3), ('belt', 'gold', .7, .4, .16, 'gem_a0a8ff'), ('collar', 'gold', 'stand', .8, .14), ('pants', 'silk_14163a'), ('boots', 'leather_14142a', 2.4), ('cape', 'silk_2a2c6a', 10.4, 1.7, 3.6), ('armor', 'pauldron', 'gold', 'glow_a0a8ff', 1.2, 'glow_a0a8ff'), ('armor', 'cuffs', 'gold', 'glow_a0a8ff'), ('armor', 'halo', 'glow_c8ccff', .27, 12)],
+  hairstyle=dict(mode='back', len=top_long(3.6, 4.6), n=300, seg=12, w=.36, vol=.2, grav=.6, over=.4), seed=36),
+ # Нейра — архивариус Перекрёстка
+ neira=dict(g='female', age=.25, muscle=.4, weight=.36, height=.64, skin='#d8b8a8', lips='#a0605e', hair='#2a3040', browc='#1c2230', blush=.4, liner=.8, brow=.9,
+  detail={'cheek/*-cheek-bones-incr': .5, 'eyes/*-eye-scale-incr': .35, 'head/head-oval': .5, 'nose/nose-point-up': .2},
+  look=[('top', 'silk_c8d0d8', .13, 6, -.5, .06), ('skirt', 'silk_28506a', 7.4, .16, .95, .4), ('plate', 'silk_28506a', 'torso', .22, 8, .4, -1.3), ('belt', 'metal_b8c4cc', .75, .4, .14, 'gem_6ae0d0'), ('collar', 'silk_28506a', 'stand', .9, .14), ('boots', 'leather_1a2430', 2.), ('cape', 'silk_1c3a50', 10., 1.3, 3.), ('armor', 'pauldron', 'metal_b8c4cc', 'glow_6ae0d0', .85), ('armor', 'cuffs', 'metal_b8c4cc', 'glow_6ae0d0', .9), ('pendant', 'metal', 1.5, .4, 'gem_6ae0d0')],
+  hairstyle=dict(LONG, part=.25, len=ll(4.6), curl=.1), seed=37),
+ # Нулевая — то, чем Нейра стала в ином исходе
+ nulla=dict(g='female', age=.3, muscle=.45, weight=.3, height=.95, skin='#6a6078', lips='#2a2038', hair='#f2eefa', browc='#b0a8c0', blush=0, liner=1., brow=.8, sockets=1.,
+  detail={'cheek/*-cheek-bones-incr': .9, 'cheek/*-cheek-volume-decr': .6, 'eyes/*-eye-scale-incr': .5, 'head/head-oval': .5},
+  look=[('top', 'silk_1a1028', .13, 6, -.5, .06), ('skirt', 'silk_1a1028', 8., .16, .95, .6, .4), ('plate', 'metal_2a1e3c', 'torso', .26, 9, .3, -.9), ('belt', 'gold', .75, .42, .14, 'gem_ff3a8a'), ('collar', 'metal_2a1e3c', 'stand', 1.3, .2), ('boots', 'leather_0e0a16', 2.), ('cape', 'silk_3a0e3a', 11., 1.6, 4.4), ('armor', 'pauldron', 'metal_2a1e3c', 'glow_ff3a8a', 1.15, 'glow_ff3a8a'), ('armor', 'cuffs', 'metal_2a1e3c', 'glow_ff3a8a'), ('armor', 'halo', 'glow_ff3a8a', .3, 16), ('armor', 'crown', 'metal_2a1e3c', 'glow_ff3a8a', .1, 9, .17)],
+  hairstyle=dict(LONG, part=0., len=ll(7.5), seg=16, w=.36, curl=.2, over=.35), seed=38),
 )
