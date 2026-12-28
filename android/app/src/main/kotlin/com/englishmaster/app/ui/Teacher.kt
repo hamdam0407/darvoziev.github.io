@@ -40,13 +40,18 @@ class TeacherVm(private val c: Container) : ViewModel() {
                 dao.add(ChatEntity(mode = md.name, role = "user", text = text.trim(), time = now))
                 val p = withContext(Dispatchers.Default) { c.repo.profile() }
                 val online = (c.ai.status.value as? AiStatus.Online)?.info?.model?.isNotEmpty() == true
-                if (online) {
+                // экзаменатор берёт вопросы из курса: у них есть проверенные ответы
+                val bank = md == TutorMode.EXAMINER && Regex("вопрос|проверь|экзамен|тест|question|test", RegexOption.IGNORE_CASE).containsMatchIn(text)
+                if (online && !bank) {
+                    val history = dao.chatTail(md.name, 14)
+                    val lesson = if (md == TutorMode.TEACHER || md == TutorMode.EXAMINER) history.filter { it.role == "user" }.reversed().firstNotNullOfOrNull { c.tutor.findTopic(it.text) } else null
                     val sb = StringBuilder(); var saved = false
                     try {
-                        c.ai.chat(c.settings.flow.first(), Prompts.system(md, p), dao.chatTail(md.name, 14).filter { it.role != "offline" }.map { ChatMessage(it.role, it.text) }).collect { sb.append(it); partial = sb.toString() }
+                        c.ai.chat(c.settings.flow.first(), Prompts.system(md, p, lesson), history.filter { it.role != "offline" }.map { ChatMessage(it.role, it.text) }).collect { sb.append(it); partial = sb.toString() }
                         if (sb.isBlank()) throw AiException("Модель вернула пустой ответ")
                     } catch (e: AiException) { error = e.message; if (sb.isBlank()) return@launch offline(md, text, p) }
                     finally { if (sb.isNotBlank()) { saved = true; withContext(NonCancellable) { dao.add(ChatEntity(mode = md.name, role = "assistant", text = sb.toString().trim(), time = System.currentTimeMillis())) } } }
+                    topicId = lesson?.id // проверенный урок курса рядом с ответом модели
                     if (saved && speak) c.speaker.say(sb.lines().filter { l -> !l.startsWith("✏️") && l.none { it in 'а'..'я' } }.joinToString(" "))
                 } else offline(md, text, p)
                 c.repo.addXp(1)
@@ -78,7 +83,9 @@ fun TeacherScreen(go: (String) -> Unit) {
         LazyColumn(Modifier.weight(1f).fillMaxWidth(), list, verticalArrangement = Arrangement.spacedBy(10.dp)) {
             item { AiBanner(st, { scope.launch { c.ai.refresh(c.settings.flow.first()) } }) { go("settings") } }
             if (chat.isEmpty()) item { Panel { Text("${m.mode.icon} ${m.mode.titleRu}", style = MaterialTheme.typography.titleMedium); Muted(m.mode.about); starters(m.mode, online).forEach { s -> OutlinedButton({ m.send(s) }) { Text(s) } } } }
-            items(chat, { it.id }) { e -> Column { if (e.role == "offline") Muted("Офлайн-помощник"); Bubble(e.role == "user", e.text) } }
+            items(chat, { it.id }) { e -> Column { if (e.role == "offline") Muted(if (online) "По материалам курса" else "Офлайн-помощник"); Bubble(e.role == "user", e.text)
+                // небольшие модели часто забывают показать исправление, поэтому ошибки находят ещё и правила
+                if (e.role == "user" && online && (m.mode == TutorMode.PARTNER || m.mode == TutorMode.COACH)) load(e.text) { withContext(Dispatchers.Default) { c.checker.check(e.text) } }?.takeIf { it.isNotEmpty() }?.let { i -> Panel(Modifier.padding(top = 6.dp)) { Issues("", i) } } } }
             m.partial?.let { p -> item { if (p.isEmpty()) LinearProgressIndicator(Modifier.fillMaxWidth()) else Bubble(false, p) } }
             m.error?.let { item { Notice(it, error = true) } }
             m.exercise?.let { q -> item { Panel { if (!q.finished) Quiz(q) { i, g, ok -> m.answered(i, g, ok) } else { Text(if (q.right > 0) "Верно, продолжаем!" else "Ничего страшного, повторим эту тему."); if (m.mode == TutorMode.EXAMINER) Button({ m.send("Следующий вопрос") }) { Text("Следующий вопрос") } } } } }

@@ -31,7 +31,7 @@ fun AppRoot(settings: Settings) {
     val hasReport by remember { c.repo.reports.map<List<DiagnosticReport>, Boolean?> { it.isNotEmpty() } }.collectAsStateWithLifecycle(null)
     if (!settings.loaded || hasReport == null) { Surface(Modifier.fillMaxSize()) {}; return }
     // первый запуск всегда начинается с диагностики
-    val start = remember { if (hasReport == true) "home" else "welcome" }
+    val start = remember { if (hasReport == true) "home" else if (settings.welcomeSeen) "diagnostic" else "welcome" }
     LaunchedEffect(settings.serverUrl, settings.token, settings.model) { c.ai.refresh(settings) }
 
     val nav = rememberNavController(); val entry by nav.currentBackStackEntryAsState(); val route = entry?.destination?.route

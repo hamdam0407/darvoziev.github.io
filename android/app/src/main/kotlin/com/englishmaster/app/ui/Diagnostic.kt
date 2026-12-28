@@ -230,7 +230,8 @@ fun DiagnosticScreen(only: Skill?, onExit: (() -> Unit)?, onDone: () -> Unit) {
                 Text(introText(s.skill), style = MaterialTheme.typography.bodyLarge)
                 if (s.skill == Skill.WRITING && ai !is AiStatus.Online) Notice("ИИ-модель не подключена, поэтому текст проверят правила: они находят типичные ошибки и дают предварительную оценку до B2.")
                 Button({ m.begin(s.skill) }, Modifier.fillMaxWidth().height(54.dp)) { Text("Начать") }
-                OutlinedButton({ m.skip(s.skill) }, Modifier.fillMaxWidth()) { Text(if (s.skill == Skill.SPEAKING || s.skill == Skill.LISTENING) "Сейчас не могу, пропустить" else "Пропустить раздел") }
+                // диагностика обязательна; отложить можно только то, для чего нужны звук или тихое место
+                if (s.skill == Skill.SPEAKING || s.skill == Skill.LISTENING) OutlinedButton({ m.skip(s.skill) }, Modifier.fillMaxWidth()) { Text("Сейчас не могу, пропустить") }
             }
             is DiagStep.Ask -> key(s.q.id) {
                 var given by remember { mutableStateOf("") }
@@ -281,7 +282,8 @@ private fun introText(s: Skill) = when (s) {
 @Composable
 private fun Speech(m: DiagnosticVm) {
     MicButton { m.clearRetry(); m.spoke(it) }
-    if (m.speechRetry) Notice("Не удалось разобрать речь. Попробуйте ещё раз: ближе к микрофону и чуть громче.")
+    val mic by LocalContainer.current.mic.state.collectAsStateWithLifecycle()
+    if (m.speechRetry && mic == com.englishmaster.app.speech.MicState.Idle) Notice("Не удалось разобрать речь. Попробуйте ещё раз: ближе к микрофону и чуть громче.")
     TextButton(m::stopSpeaking, Modifier.fillMaxWidth()) { Text("Закончить раздел") }
 }
 

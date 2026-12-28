@@ -10,7 +10,7 @@ from pathlib import Path
 
 ASSETS = Path(__file__).resolve().parent.parent / "android/app/src/main/assets"
 # F1 — диктор приложения; остальные — участники диалогов (номера дикторов LibriTTS-R)
-SPEAKERS = {"F1": ("ljspeech", None), "F2": ("libritts", 0), "M1": ("libritts", 1), "M2": ("libritts", 6)}
+SPEAKERS = {"F1": ("ljspeech", None), "F2": ("libritts", 0), "M1": ("libritts", 51), "M2": ("libritts", 31)}
 _v = {}
 
 def name(voice, text): return hashlib.sha1(f"{voice}|{text}".encode()).hexdigest()[:16] + ".ogg"

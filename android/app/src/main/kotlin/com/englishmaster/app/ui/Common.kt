@@ -63,7 +63,7 @@ fun Screen(title: String, onBack: (() -> Unit)? = null, actions: @Composable Row
     ) { p ->
         Box(Modifier.fillMaxSize().padding(p).consumeWindowInsets(p).imePadding(), Alignment.TopCenter) {
             // на планшетах колонка не растягивается на весь экран
-            Column(Modifier.widthIn(max = 720.dp).fillMaxWidth().then(if (scroll) Modifier.verticalScroll(rememberScrollState()) else Modifier.fillMaxHeight()).padding(horizontal = 16.dp).padding(bottom = if (scroll) 32.dp else 0.dp), Arrangement.spacedBy(12.dp), content = content)
+            Column(Modifier.widthIn(max = 720.dp).fillMaxWidth().then(if (scroll) Modifier.verticalScroll(rememberScrollState()) else Modifier.fillMaxHeight()).navigationBarsPadding().padding(horizontal = 16.dp).padding(bottom = if (scroll) 32.dp else 0.dp), Arrangement.spacedBy(12.dp), content = content)
         }
     }
 }
@@ -270,7 +270,7 @@ fun WordSheet(raw: String, onClose: () -> Unit) {
     val e by produceState<Result<DictEntry?>?>(null, raw) { value = withContext(Dispatchers.IO) { runCatching { c.dictionary.find(raw) } } }
     var added by remember(raw) { mutableStateOf(false) }
     ModalBottomSheet(onClose) {
-        Column(Modifier.padding(horizontal = 24.dp).padding(bottom = 32.dp), Arrangement.spacedBy(8.dp)) {
+        Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 24.dp).padding(bottom = 32.dp), Arrangement.spacedBy(8.dp)) {
             val d = e?.getOrNull()
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) { Text(d?.word ?: raw, style = MaterialTheme.typography.headlineSmall); if (!d?.ipa.isNullOrBlank()) Muted("[${d!!.ipa}]") }

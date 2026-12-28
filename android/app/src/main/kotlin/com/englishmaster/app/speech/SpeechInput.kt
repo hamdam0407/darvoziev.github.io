@@ -10,6 +10,7 @@ import com.englishmaster.app.ai.*
 import com.englishmaster.app.data.SettingsStore
 import com.englishmaster.core.*
 import kotlinx.coroutines.*
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.*
 import kotlinx.serialization.json.*
 import org.vosk.Model
@@ -61,23 +62,38 @@ class SpeechInput(private val ctx: Context, private val ai: AiClient, private va
         _state.value = MicState.Preparing
         var rec: AudioRecord? = null; var vosk: Recognizer? = null
         try {
-            vosk = Recognizer(loadModel(), RATE.toFloat()).apply { setWords(true) }
             val size = maxOf(AudioRecord.getMinBufferSize(RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT), 8000)
             rec = AudioRecord(MediaRecorder.AudioSource.VOICE_RECOGNITION, RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, size)
             if (rec.state != AudioRecord.STATE_INITIALIZED) throw AiException("Микрофон занят другим приложением")
             rec.startRecording()
-            val buf = ByteArray(3200); val pcm = ByteArrayOutputStream(); val parts = ArrayList<String>()
-            while (isActive && !stopRequested && pcm.size() < maxSeconds * RATE * 2) {
-                val n = rec.read(buf, 0, buf.size)
-                if (n <= 0) throw AiException("Не удалось прочитать звук с микрофона")
-                pcm.write(buf, 0, n)
-                if (vosk.acceptWaveForm(buf, n)) parts += vosk.result
-                val partial = Json.parseToJsonElement(vosk.partialResult).jsonObject["partial"]?.jsonPrimitive?.content.orEmpty()
-                _state.value = MicState.Listening((parts.map { textOf(it) } + partial).filter { it.isNotBlank() }.joinToString(" "), loudness(buf, n))
+            val pcm = ByteArrayOutputStream(); val parts = ArrayList<String>(); val live = MutableStateFlow("")
+            coroutineScope {
+                // Запись идёт отдельно от распознавания: иначе на медленном телефоне терялись бы куски речи.
+                val chunks = Channel<ByteArray>(Channel.UNLIMITED)
+                val mic = rec
+                launch {
+                    try {
+                        val buf = ByteArray(3200)
+                        while (isActive && !stopRequested && pcm.size() < maxSeconds * RATE * 2) {
+                            val n = mic.read(buf, 0, buf.size)
+                            if (n <= 0) throw AiException("Не удалось прочитать звук с микрофона")
+                            pcm.write(buf, 0, n); chunks.trySend(buf.copyOf(n))
+                            _state.value = MicState.Listening(live.value, loudness(buf, n))
+                        }
+                        mic.stop()
+                        _state.value = MicState.Processing
+                    } finally { chunks.close() }
+                }
+                val r = Recognizer(loadModel(), RATE.toFloat()).also { it.setWords(true); vosk = it }
+                var n = 0
+                for (b in chunks) {
+                    if (r.acceptWaveForm(b, b.size)) parts += r.result
+                    if (n++ % 5 != 0) continue // субтитры раз в полсекунды: на слабом телефоне каждый кадр дорог
+                    val partial = Json.parseToJsonElement(r.partialResult).jsonObject["partial"]?.jsonPrimitive?.content.orEmpty()
+                    live.value = (parts.map { textOf(it) } + partial).filter { it.isNotBlank() }.joinToString(" ")
+                }
+                parts += r.finalResult
             }
-            rec.stop()
-            _state.value = MicState.Processing
-            parts += vosk.finalResult
             val wav = wav(pcm.toByteArray())
             lastWav = File(ctx.cacheDir, "last.wav").also { it.writeBytes(wav) }
             val local = merge(parts, pcm.size() / 2.0 / RATE)

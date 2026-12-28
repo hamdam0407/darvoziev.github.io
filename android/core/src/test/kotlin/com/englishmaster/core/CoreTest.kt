@@ -188,5 +188,7 @@ class TutorTest {
         val local = writing.evaluate("He go to school every day with his friends.", Level.A1, 5)
         val r = Prompts.parseWriting("Sure! {\"grammar\":70,\"vocabulary\":60,\"structure\":60,\"task\":90,\"corrected\":\"He goes\",\"issues\":[{\"wrong\":\"go\",\"right\":\"goes\",\"why\":\"he\"}],\"comments\":[\"ок\"]} done", "He go to school every day with his friends.", local)!!
         assertTrue(r.byAi); assertEquals("goes", r.issues[0].suggestion); assertNull(Prompts.parseWriting("no json", "x", local))
+        val bad = Prompts.parseWriting("{\"grammar\":20,\"vocabulary\":20,\"structure\":20,\"task\":20,\"corrected\":\"Он ходит\",\"issues\":[{\"wrong\":\"go\",\"right\":\"ходит\"}]}", "He go to school every day with his friends.", local)!!
+        assertEquals(local.grammar, bad.grammar); assertEquals(local.corrected, bad.corrected); assertEquals("goes", bad.issues[0].suggestion)
     }
 }
