@@ -1,0 +1,16 @@
+A1|What is your name and where are you from?|Как вас зовут и откуда вы?|5
+A1|What do you do every morning?|Что вы делаете каждое утро?|8
+A1|Tell me about your family.|Расскажите о своей семье.|8
+A2|What did you do last weekend?|Что вы делали в прошлые выходные?|14
+A2|What are your plans for the next holiday?|Какие у вас планы на следующий отпуск?|14
+A2|Describe your best friend.|Опишите своего лучшего друга.|14
+B1|Tell me about an interesting trip you have had.|Расскажите об интересной поездке.|28
+B1|Do you think it is better to live in a city or in a village? Why?|Где лучше жить: в городе или в деревне? Почему?|28
+B1|How has your life changed in the last five years?|Как изменилась ваша жизнь за последние пять лет?|28
+B2|If you could change one thing about education, what would it be and why?|Если бы вы могли изменить что-то одно в образовании, что бы это было?|45
+B2|Some people say that social media does more harm than good. What is your view?|Говорят, что от соцсетей больше вреда, чем пользы. Ваше мнение?|45
+B2|Describe a difficult decision you had to make and what you would have done differently.|Опишите трудное решение и что бы вы сделали иначе.|45
+C1|To what extent should governments control new technologies such as artificial intelligence?|В какой мере государство должно контролировать новые технологии?|70
+C1|Is economic growth compatible with protecting the environment? Justify your position.|Совместим ли экономический рост с защитой природы? Обоснуйте.|70
+C2|Discuss the claim that we learn more from failure than from success.|Обсудите тезис: неудачи учат большему, чем успех.|90
+C2|Is it ever justifiable to conceal the truth from the public?|Можно ли когда-либо оправдать сокрытие правды от общества?|90

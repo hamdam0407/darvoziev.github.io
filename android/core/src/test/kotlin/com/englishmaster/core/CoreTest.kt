@@ -1,0 +1,192 @@
+package com.englishmaster.core
+
+import java.io.File
+import kotlin.random.Random
+import kotlin.test.*
+
+private val content by lazy { Content { File("../app/src/main/assets/content/$it").readText() } }
+private val checker by lazy { GrammarChecker(content.lexicon) }
+private val writing by lazy { WritingEvaluator(content.lexicon, checker) }
+private val speaking by lazy { SpeakingEvaluator(content.lexicon, writing) }
+
+class ContentTest {
+    @Test fun loads() {
+        assertTrue(content.grammar.size >= 45); assertTrue(content.words.size > 2000)
+        for (l in Level.entries) {
+            assertTrue(content.grammar.any { it.level == l }, "грамматика $l"); assertTrue(content.reading.count { it.level == l } >= 3, "чтение $l")
+            assertTrue(content.listening.any { it.level == l }, "аудио $l"); assertTrue(content.writing.any { it.level == l }, "письмо $l")
+        }
+    }
+    @Test fun everyQuestionAcceptsItsOwnAnswerAndRejectsOthers() {
+        val qs = content.grammar.flatMap { it.exercises + it.test } + content.reading.flatMap { it.questions } + content.listening.flatMap { it.questions }
+        for (q in qs) {
+            for (a in q.answers) assertTrue(Answers.isCorrect(q, a), q.id)
+            q.options.filter { it !in q.answers }.forEach { assertFalse(Answers.isCorrect(q, it), q.id) }
+            assertFalse(Answers.isCorrect(q, "")); assertTrue(q.explanation.isNotBlank())
+        }
+        assertEquals(qs.size, qs.map { it.id }.toSet().size)
+    }
+    @Test fun answersIgnoreCaseAndContractions() {
+        val q = Question("x", "", "input", answers = listOf("do not know"), explanation = "")
+        assertTrue(Answers.isCorrect(q, " Don’t  know. ")); assertFalse(Answers.isCorrect(q, "know"))
+        assertTrue(Answers.isCorrect(q.copy(answers = listOf("can't")), "can not"))
+    }
+}
+
+class DiagnosticTest {
+    private fun run(trueLevel: Level, noise: Double, seed: Int): Level {
+        val r = Random(seed); val s = DiagnosticEngine(content, r).grammarStaircase()
+        while (!s.finished) s.answer(if (s.level <= trueLevel) r.nextDouble() > noise else r.nextDouble() < 0.25)
+        return s.confirmed
+    }
+    @Test fun findsLevelWithoutNoise() = Level.entries.forEach { l -> val s = DiagnosticEngine(content, Random(1)).grammarStaircase(); while (!s.finished) s.answer(s.level <= l); assertEquals(l, s.confirmed) }
+    @Test fun rarelyOverestimates() {
+        for (l in Level.entries.dropLast(1)) assertTrue((1..400).count { run(l, 0.05, it) > l } < 24, "завышение для $l")
+    }
+    @Test fun guessingGivesA0() = assertTrue((1..500).count { run(Level.A0, 0.0, it) != Level.A0 } < 25)
+    @Test fun neverRepeatsQuestions() {
+        val s = DiagnosticEngine(content, Random(3)).grammarStaircase(); val seen = HashSet<String>()
+        while (!s.finished) { assertTrue(seen.add(s.current!!.second.id)); s.answer(true) }
+        assertEquals(Level.C2, s.confirmed)
+    }
+    @Test fun vocabularyQuestionsAreValid() {
+        for (w in content.words.filter { it.curated }) for (k in 0..2) {
+            val q = WordQuiz.make(w, content.words, k, Random(5))
+            assertTrue(Answers.isCorrect(q, q.answers[0])); if (q.isChoice) assertEquals(4, q.options.toSet().size, "${w.id} $k ${q.options}")
+        }
+    }
+    @Test fun passageLadder() {
+        val l = DiagnosticEngine(content, Random(2)).readingLadder()
+        l.submit(4, 4); assertEquals(Level.A1, l.confirmed); l.submit(2, 4); assertFalse(l.finished); assertEquals(Level.A2, l.level); l.submit(1, 4); assertTrue(l.finished); assertEquals(Level.A1, l.confirmed)
+    }
+    @Test fun reportIsHonest() {
+        val e = DiagnosticEngine(content)
+        assertEquals(Level.A1, e.overall(listOf(Level.A1, Level.A2, Level.A2, Level.A1, Level.A1, Level.A0)))
+        val r = e.report(0, listOf(SkillResult(Skill.GRAMMAR, Level.A1, Confidence.HIGH, 8, 6, weakTopics = listOf("past_simple")), SkillResult(Skill.VOCABULARY, Level.B1, Confidence.HIGH, 9, 9), SkillResult(Skill.SPEAKING, null, Confidence.LOW, 0, 0)))
+        assertEquals(Level.A1, r.overall); assertTrue("past_simple" in r.topicsToStudy); assertTrue(r.strengths.any { "Словарный" in it }); assertTrue(r.weaknesses.any { "не оценено" in it })
+        assertNull(e.report(0, emptyList()).overall)
+    }
+}
+
+class GrammarCheckerTest {
+    private fun fix(s: String) = checker.correct(s, checker.check(s))
+    @Test fun fixesTypicalMistakes() {
+        mapOf(
+            "He go to school every days." to "He goes to school every day.",
+            "I am agree with you." to "I agree with you.",
+            "She don't like coffee." to "She doesn't like coffee.",
+            "I didn't went there." to "I didn't go there.",
+            "I can to swim." to "I can swim.",
+            "We was at home." to "We were at home.",
+            "I have 25 years." to "I am 25 years old.",
+            "This is more better." to "This is better.",
+            "I want go home." to "I want to go home.",
+            "She is an teacher." to "She is a teacher.",
+            "It took a hour." to "It took an hour.",
+            "He is at a university." to "He is at a university.",
+            "I need an advice." to "I need some advice.",
+            "I listen music." to "I listen to music.",
+            "i like tea." to "I like tea.",
+            "If he will come, I will be happy." to "If he comes, I will be happy.",
+            "I have went to London." to "I have gone to London.",
+            "I live here for five years." to "I have lived here for five years.",
+            "I dont know this langauge." to null,
+            "I enjoy to read books." to "I enjoy reading books.",
+            "She told that I am intrested in art." to null,
+            "He have two brothers." to "He has two brothers.",
+            "I saw him yesterday and he was happy." to "I saw him yesterday and he was happy.",
+            "I don't know nothing." to "I don't know anything.",
+            "I have seen him yesterday." to "I saw him yesterday.",
+        ).forEach { (a, b) -> if (b != null) assertEquals(b, fix(a)) else assertNotEquals(a, fix(a)) }
+    }
+    @Test fun noFalsePositivesOnCourseTexts() {
+        val texts = content.reading.map { it.id to it.paragraphs.joinToString(" ") } + content.writing.map { it.id to it.model } +
+            content.listening.map { it.id to it.lines.joinToString(" ") { l -> l.text } } + content.words.filter { it.curated }.map { it.id to it.example } +
+            content.grammar.flatMap { t -> t.examples.map { t.id to it.en } } + content.speaking.scenarios.flatMap { s -> s.turns.flatMap { t -> t.samples.map { s.id to it } + (s.id to t.ai) } }
+        val bad = texts.flatMap { (id, t) -> checker.check(t).map { "$id: «${it.wrong}» → ${it.suggestion} (${it.message})" } }
+        println("Ложные срабатывания: ${bad.size}\n" + bad.joinToString("\n"))
+        assertTrue(bad.size <= 5)
+    }
+}
+
+class EvaluationTest {
+    @Test fun modelAnswersPassAtTheirLevel() = content.writing.forEach { t -> val r = writing.evaluate(t.model, t.level, t.minWords); assertTrue(r.passed, "${t.id}: $r") }
+    @Test fun weakTextFailsHighLevel() {
+        val r = writing.evaluate("I like my city. It is big. I go to the park. The park is nice. I like it very much. It is good.", Level.B1, 100)
+        assertFalse(r.passed)
+        assertFalse(writing.evaluate("asdf qwer zxcv tyui ghjk", Level.A1, 10).scorable)
+        assertFalse(writing.evaluate("Меня зовут Иван и я живу в Москве", Level.A1, 10).scorable)
+        assertFalse(writing.evaluate("He go shop yesterday and she dont like. They was happy much people informations in monday.", Level.A2, 15).passed)
+    }
+    @Test fun readAloud() {
+        val ok = speaking.readAloud("I don't have any brothers.", SpeechResult("i do not have any brothers"))
+        assertEquals(100, ok.score)
+        val bad = speaking.readAloud("I think it is good", SpeechResult("i sink it good"))
+        assertEquals(WordMark.WRONG, bad.words[1].state); assertEquals(WordMark.MISSING, bad.words[3].state); assertEquals(60, bad.score)
+        assertTrue(bad.comments.any { "th" in it })
+        assertEquals(0, speaking.readAloud("Hello there", SpeechResult("")).score)
+    }
+    @Test fun freeSpeech() {
+        val w = "my name is anna and i am from russia i live in a big city with my family".split(" ")
+        val s = SpeechResult(w.joinToString(" "), w.mapIndexed { i, x -> SpokenWord(x, i * .5, i * .5 + .4, .95) }, 9.0)
+        val r = speaking.freeSpeech(s, Level.A1, 5); assertTrue(r.passed, "$r"); assertTrue(r.issues.isEmpty(), "${r.issues}")
+        assertFalse(speaking.freeSpeech(s, Level.B2, 45).passed); assertFalse(speaking.freeSpeech(SpeechResult(""), Level.A1, 5).scorable)
+    }
+}
+
+class PlanTest {
+    private val levels = mapOf(Skill.GRAMMAR to Level.A1, Skill.VOCABULARY to Level.A2, Skill.READING to Level.A2, Skill.LISTENING to Level.A1, Skill.WRITING to Level.A1, Skill.SPEAKING to Level.A0)
+    private val input = PlanInput(100, levels, weakTopics = listOf("past_simple", "to_be"))
+    private val p = Planner(content)
+    @Test fun everyDayHasTasksWithRealReferences() {
+        val plan = p.build(input); assertEquals(365, plan.map { it.day }.toSet().size)
+        for (t in plan) when (t.kind) {
+            TaskKind.GRAMMAR_LESSON, TaskKind.GRAMMAR_TEST -> assertNotNull(content.topic(t.refId))
+            TaskKind.READING -> assertTrue(content.reading.any { it.id == t.refId }); TaskKind.LISTENING -> assertTrue(content.listening.any { it.id == t.refId })
+            TaskKind.WRITING -> assertTrue(content.writing.any { it.id == t.refId }); TaskKind.SPEAKING_DIALOG -> assertTrue(content.speaking.scenarios.any { it.id == t.refId })
+            else -> {}
+        }
+        assertEquals("to_be", plan.first().refId); assertEquals(12, plan.count { it.kind == TaskKind.DIAGNOSTIC })
+        plan.groupBy { it.day }.filter { d -> d.value.none { it.kind == TaskKind.DIAGNOSTIC } }.forEach { (d, t) -> assertTrue(t.sumOf { it.minutes } in 35..55, "день $d: $t") }
+        println(plan.take(12).joinToString("\n")); Horizon.entries.forEach { println("${it.titleRu}: ${p.goals(input, it, plan)}") }
+    }
+    @Test fun weakSkillGetsMoreTime() {
+        fun speak(i: PlanInput) = p.build(i, 60).count { it.kind.skill == Skill.SPEAKING }
+        assertTrue(speak(input) > speak(input.copy(levels = levels + (Skill.SPEAKING to Level.B2))))
+    }
+    @Test fun adaptsToPaceAndProgress() {
+        assertTrue(p.load(input.copy(completion = 0.2)) < p.load(input))
+        assertNotEquals("to_be", p.build(input.copy(weakTopics = emptyList(), passedTopics = setOf("to_be")), 1).first().refId)
+        for (m in listOf(10, 15, 30, 60, 90, 120)) p.build(input.copy(minutesPerDay = m), 30).groupBy { it.day }.values.first().let { assertTrue(it.sumOf { t -> t.minutes } in m - 5..m + 10, "$m: $it") }
+    }
+}
+
+class SrsTest {
+    @Test fun intervalsGrowAndReset() {
+        var s = SrsState(); var day = 0L; val iv = ArrayList<Int>()
+        repeat(6) { s = Srs.review(s, Grade.GOOD, day); iv += s.interval; day = s.due }
+        assertEquals(iv.sorted(), iv); assertTrue(s.mastered)
+        val f = Srs.review(s, Grade.AGAIN, day); assertEquals(day, f.due); assertEquals(1, f.lapses); assertTrue(f.ease < s.ease)
+    }
+    @Test fun streakAndXp() {
+        assertEquals(3, Streak.current(setOf(8, 9, 10), 10)); assertEquals(2, Streak.current(setOf(8, 9), 10)); assertEquals(0, Streak.current(setOf(7), 10)); assertEquals(3, Streak.best(setOf(1, 2, 3, 7)))
+        assertEquals(1, Xp.level(99)); assertEquals(2, Xp.level(100)); assertEquals(3, Xp.level(300)); for (l in 1..50) assertEquals(l, Xp.level(Xp.floor(l)))
+    }
+}
+
+class TutorTest {
+    private val prof = LearnerProfile("Аня", Level.A1, mapOf(Skill.GRAMMAR to Level.A1), listOf("To be"), listOf("past_simple"), emptyList(), 10, 2)
+    private val t = OfflineTutor(content, checker) { if (it == "house") "дом" else null }
+    @Test fun offlineReplies() {
+        assertEquals("present_perfect_intro", t.reply(TutorMode.TEACHER, "объясни present perfect", prof).topicId)
+        assertTrue("goes" in t.reply(TutorMode.TEACHER, "He go to school", prof).text)
+        assertTrue("дом" in t.reply(TutorMode.TRANSLATOR, "house", prof).text); assertTrue("house" in t.reply(TutorMode.TRANSLATOR, "дом", prof).text)
+        assertNotNull(t.reply(TutorMode.EXAMINER, "", prof).question); assertTrue("Past Simple" in t.reply(TutorMode.ANALYST, "", prof).text)
+    }
+    @Test fun promptsAndParsing() {
+        TutorMode.entries.forEach { assertTrue("A1" in Prompts.system(it, prof)) }
+        val local = writing.evaluate("He go to school every day with his friends.", Level.A1, 5)
+        val r = Prompts.parseWriting("Sure! {\"grammar\":70,\"vocabulary\":60,\"structure\":60,\"task\":90,\"corrected\":\"He goes\",\"issues\":[{\"wrong\":\"go\",\"right\":\"goes\",\"why\":\"he\"}],\"comments\":[\"ок\"]} done", "He go to school every day with his friends.", local)!!
+        assertTrue(r.byAi); assertEquals("goes", r.issues[0].suggestion); assertNull(Prompts.parseWriting("no json", "x", local))
+    }
+}

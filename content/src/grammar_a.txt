@@ -1,0 +1,457 @@
+#A0|alphabet|Alphabet|Алфавит и звуки
+! В английском алфавите 26 букв: 5 гласных (A, E, I, O, U), 20 согласных и буква Y, которая бывает и гласной, и согласной. Название буквы и звук, который она даёт в слове, часто не совпадают, поэтому слово всегда учат вместе с произношением.
+! Чтобы продиктовать имя или адрес, буквы называют по-английски: это называется spelling.
+- Гласная в открытом слоге (слово кончается на немую e) читается как название буквы: name, like, home.
+- В закрытом слоге (после гласной стоит согласная) звук краткий: cat, big, hot.
+- Сочетания дают один звук: sh = [ʃ], ch = [tʃ], th = [θ] или [ð], ph = [f].
+- Немая e на конце слова не читается.
+= My name is Kate. | Меня зовут Кейт. (открытый слог — «эй»)
+= The cat is big. | Кот большой. (закрытый слог — краткие звуки)
+= How do you spell your name? | Как пишется ваше имя по буквам?
+= This ship is fast. | Этот корабль быстрый. (sh — один звук)
+? Сколько букв в английском алфавите? | 26 | 33 | 24 | 28 || В английском алфавите 26 букв, в русском — 33.
+? В каком слове буква a читается как в названии буквы («эй»)? | name | cat | man | bag || В name немая e на конце открывает слог, поэтому a читается «эй».
+? Какие буквы — гласные? | A, E, I, O, U | B, C, D | S, T, R | K, L, M || Пять основных гласных: A, E, I, O, U.
+? В каком слове есть звук [ʃ] («ш»)? | ship | chip | this | sip || Сочетание sh всегда читается как «ш».
+> Напишите букву, которая идёт после G. | H || Порядок: E, F, G, H, I.
+T? В каком слове буква i читается как «ай»? | like | big | sit | ship || Немая e на конце: like — открытый слог.
+T? Какая буква в слове home не читается? | e | h | o | m || Конечная e немая, но удлиняет гласную o.
+T? Как спросить «Как это пишется по буквам?» | How do you spell it? | How are you? | What is it? | Where is it? || Глагол to spell — называть по буквам.
+T> Напишите букву, которая идёт перед Q. | P || Порядок: O, P, Q.
+#A0|pronouns|Personal Pronouns|Личные местоимения
+! Местоимения заменяют имя или предмет: I (я), you (ты, вы), he (он), she (она), it (оно, предмет, животное), we (мы), they (они).
+! После глагола и предлога форма меняется: me, you, him, her, it, us, them. Для предметов всегда используйте it, даже если по-русски слово мужского или женского рода.
+- I всегда пишется с большой буквы.
+- you — и «ты», и «вы».
+- Стол, книга, город — всегда it, а не he или she.
+- Кто делает — I, he, she, we, they. На кого направлено — me, him, her, us, them.
+= She is my sister. | Она моя сестра.
+= I like it. | Мне это нравится.
+= We know him. | Мы знаем его.
+= They are with us. | Они с нами.
+? Anna is a doctor. ___ is thirty. | She | He | It | Her || Anna — женщина и подлежащее, поэтому She.
+? This is my book. ___ is new. | It | He | She | They || Предмет в единственном числе — it.
+? I love my parents. I call ___ every day. | them | they | him | their || После глагола нужна объектная форма: them.
+? Tom and I are friends. ___ are students. | We | They | I | Us || «Том и я» = мы, we.
+> Переведите одним словом: Помоги мне! — Help ___! | me || После глагола help — объектная форма me.
+> Peter is here. Do you know ___? | him || Peter — он; после глагола know — him.
+T? Look at the dog! ___ is so small. | It | They | We | Him || Одно животное — it.
+T? My brother is a student. ___ is twenty. | He | Him | His | She || Брат, подлежащее — He.
+T? Can you help ___? We are lost. | us | we | our | they || После help нужна форма us.
+T> Olga is nice. I like ___. | her || После глагола like — her.
+T? Где ошибка? | Me am a teacher. | I am a teacher. | He is a teacher. | We are teachers. || Подлежащее — I, а не me.
+#A0|to_be|To be|Глагол to be: am, is, are
+! В русском мы говорим «Я студент», а в английском обязательно нужен глагол: I am a student («Я есть студент»). Без него предложение неправильное.
+! Глагол to be меняется: I am; he, she, it is; you, we, they are. В речи сокращают: I'm, he's, they're.
+- I am / he, she, it is / you, we, they are.
+- Отрицание: ставим not после глагола — I am not, he is not (isn't), they are not (aren't).
+- Вопрос: глагол выходит вперёд — Are you ready? Is she at home?
+- Возраст тоже с to be: I am 20 (а не I have 20).
+= I am from Uzbekistan. | Я из Узбекистана.
+= She is not at work. | Она не на работе.
+= Are you ready? — Yes, I am. | Ты готов? — Да.
+= They are my friends. | Они мои друзья.
+= He is thirty years old. | Ему тридцать лет.
+? I ___ a student. | am | is | are | be || С I всегда am.
+? My parents ___ at home. | are | is | am | be || Parents = they, поэтому are.
+? ___ she your teacher? | Is | Are | Am | Do || She → is, в вопросе ставим его вперёд.
+> The weather ___ cold today. (to be) | is || Weather = it, поэтому is.
+> They ___ not tired. (to be) | are || They → are.
+? Как сказать «Мне 25 лет»? | I am 25. | I have 25. | Me is 25. | I 25 years. || Возраст выражается глаголом to be.
+T? We ___ from Russia. | are | is | am | be || We → are.
+T? It ___ not my phone. | is | are | am | do || It → is.
+T> ___ you hungry? (to be) | Are || You → are, в вопросе глагол впереди.
+T? Где правильно? | He is a driver. | He a driver. | He are a driver. | He am a driver. || Нужен глагол is для he.
+T> I ___ not busy now. (to be) | am || С I только am.
+#A1|articles_basic|Articles: a, an, the|Артикли: основы
+! Перед предметом в единственном числе в английском почти всегда стоит артикль. A или an — «один из многих, какой-то», когда мы говорим о предмете впервые. The — «тот самый», когда собеседник понимает, о чём речь.
+! Проверка: можно мысленно подставить «какой-то» — a/an. Можно подставить «этот» — the.
+- a перед согласным звуком: a book, a car, a university (звук [j]).
+- an перед гласным звуком: an apple, an hour (h не читается).
+- Впервые упомянули — a/an, второй раз — the.
+- С профессиями — a/an: She is a doctor.
+- Без артикля: имена, большинство стран и городов, my/his/this + слово.
+= I have a cat. The cat is black. | У меня есть кот. Кот чёрный.
+= She is an engineer. | Она инженер.
+= Open the window, please. | Откройте окно, пожалуйста.
+= We live in London. | Мы живём в Лондоне.
+? She eats ___ apple every morning. | an | a | the two | — || Apple начинается с гласного звука, поэтому an.
+? I bought a shirt. ___ shirt is blue. | The | A | An | — || Второе упоминание — уже известная рубашка: the.
+? He is ___ teacher. | a | an | the | — || Профессия — a, teacher начинается с согласного.
+? I waited for ___ hour. | an | a | the | — || В hour буква h не читается, первый звук гласный.
+> Look at ___ sun! (артикль) | the || Солнце одно, поэтому the.
+> We need ___ new car. (артикль) | a || Какая-то новая машина — a.
+T? My sister studies at ___ university. | a | an | — | any || University начинается со звука [j], это согласный: a.
+T? They live in ___ Paris. | — | a | the | an || С названиями городов артикль не нужен.
+T? There is a man at the door. ___ man looks angry. | The | A | An | — || О мужчине уже сказали — the.
+T> He has ___ old bike. (артикль) | an || Old начинается с гласного звука.
+T? This is ___ my book. | — | a | the | an || Перед my артикль не ставится.
+#A1|plurals|Plural Nouns|Множественное число
+! Чтобы сказать «несколько», обычно добавляем -s: book — books. Некоторые слова меняются по-своему, их нужно запомнить.
+- -s: cats, days. После s, x, ch, sh — -es: buses, boxes, watches.
+- Согласная + y → -ies: city — cities. Но boy — boys.
+- -f/-fe → -ves: knife — knives, wife — wives.
+- Исключения: man — men, woman — women, child — children, person — people, foot — feet, tooth — teeth.
+= Two boxes are empty. | Две коробки пустые.
+= The children are at school. | Дети в школе.
+= Big cities are noisy. | Большие города шумные.
+= There are many people here. | Здесь много людей.
+? one city — two ___ | cities | citys | cityes | city || Согласная + y → ies.
+? one child — three ___ | children | childs | childrens | childes || Children — исключение, без -s.
+> one box — five ___ | boxes || После x добавляем -es.
+> one woman — two ___ | women || Woman → women.
+? The people ___ friendly. | are | is | am | be || People — множественное число, поэтому are.
+T? one knife — two ___ | knives | knifes | knifees | knive || -fe → -ves.
+T> one man — four ___ | men || Man → men.
+T? Brush your ___! | teeth | tooths | teeths | toothes || Tooth → teeth.
+T> one watch — two ___ | watches || После ch — -es.
+T? Где правильно? | two boys | two boies | two boyes | two boy || Перед y гласная, поэтому просто -s.
+#A1|possessives|Possessives|Чей? my, your, 's
+! Чтобы сказать «мой, твой, его», используем my, your, his, her, its, our, their перед предметом. Чтобы сказать «книга Анны», добавляем 's к имени: Anna's book.
+- my, your, his, her, its, our, their + существительное.
+- Владелец + 's: my brother's car. Если слово уже кончается на -s: my parents' house.
+- Без предмета: mine, yours, his, hers, ours, theirs.
+- its (его, о предмете) и it's (it is) — разные вещи.
+= This is her bag. | Это её сумка.
+= My brother's name is Ali. | Моего брата зовут Али.
+= This phone is mine. | Этот телефон мой.
+= The dog likes its toy. | Собака любит свою игрушку.
+? This is Tom. ___ wife is a nurse. | His | He | Her | Him || Жена Тома — его жена: his.
+? We love ___ city. | our | us | we | ours || Перед предметом — our.
+? This is ___ car. | my father's | my father | my fathers' is | of my father || Владелец + 's.
+> This bag belongs to me. It is ___. | mine || Без существительного — mine.
+> She is with ___ children. (её) | her || Её — her.
+T? They sold ___ house. | their | them | they | theirs || Перед house нужно their.
+T? The cat is washing ___ face. | its | it's | it | his's || Принадлежность — its без апострофа.
+T? Is this pen ___? | yours | your | you | you're || Без существительного — yours.
+T> ___ name is Maria. She is from Spain. | Her || Имя женщины — her name.
+T? Как сказать «машина моих родителей»? | my parents' car | my parents car | my parent's' car | car my parents || Множественное на -s: только апостроф.
+#A1|this_that|This, That, These, Those|Указательные слова
+! This и these — о том, что рядом; that и those — о том, что далеко. This/that — один предмет, these/those — несколько.
+- this (этот, рядом) → these (эти).
+- that (тот, далеко) → those (те).
+- По телефону представляются так: This is Anna.
+= This coffee is hot. | Этот кофе горячий.
+= These shoes are new. | Эти туфли новые.
+= That building is a museum. | То здание — музей.
+= Those people are tourists. | Те люди — туристы.
+? ___ books here are mine. | These | This | That | Those || Рядом и несколько — these.
+? Look at ___ star in the sky! | that | this | these | those || Далеко и одна — that.
+? ___ is my friend Dan. (он рядом) | This | These | Those | They || Представляем одного человека рядом — this.
+> ___ shoes over there are nice. (те) | Those || Далеко, несколько — those.
+> ___ apple in my hand is sweet. (это) | This || Рядом, одно — this.
+T? ___ are my keys. (в руке) | These | This | That | It || Несколько предметов рядом — these.
+T? Can you see ___ mountains far away? | those | these | this | that || Далеко, несколько.
+T> Hello, ___ is Kate speaking. (по телефону) | this || По телефону говорят This is...
+T? Где ошибка? | This shoes are small. | These shoes are small. | That shoe is small. | Those shoes are small. || Shoes — множественное, нужно these.
+#A1|present_simple|Present Simple|Настоящее простое время
+! Present Simple говорит о привычках, фактах и расписаниях: то, что бывает обычно, всегда, каждый день. Главная сложность — окончание -s у he, she, it.
+! В вопросах и отрицаниях появляется помощник do (или does для he/she/it). Когда есть does, основной глагол теряет -s.
+- I, you, we, they + work; he, she, it + works.
+- Отрицание: I don't work; she doesn't work.
+- Вопрос: Do you work? Does she work?
+- Слова-подсказки: always, usually, often, sometimes, never, every day.
+- Go → goes, watch → watches, study → studies, have → has.
+= I drink tea every morning. | Я пью чай каждое утро.
+= He works in a bank. | Он работает в банке.
+= She doesn't eat meat. | Она не ест мясо.
+= Do you speak English? | Ты говоришь по-английски?
+= The shop opens at nine. | Магазин открывается в девять.
+? My brother ___ in Moscow. | lives | live | living | is live || Brother = he, нужен -s.
+? ___ you like coffee? | Do | Does | Are | Is || You + обычный глагол → Do.
+? She ___ like fish. | doesn't | don't | isn't | not || She → doesn't.
+> He ___ TV every evening. (watch) | watches || После ch добавляем -es.
+> We ___ football on Sundays. (play) | play || We — без окончания.
+? Does he ___ here? | work | works | working | worked || После does глагол без -s.
+T? They ___ to school by bus. | go | goes | going | are go || They — без -s.
+T> My mother ___ very early. (get up) | gets up || Mother = she → gets up.
+T? Where ___ she live? | does | do | is | are || She → does.
+T> I ___ (not / know) the answer. | don't know ; do not know || I → don't + глагол.
+T? Он обычно ходит пешком. | He usually walks. | He walks usual. | He usually walk. | He is usually walk. || Наречие перед глаголом, глагол с -s.
+#A1|present_continuous|Present Continuous|Настоящее длительное время
+! Present Continuous описывает действие прямо сейчас или временную ситуацию. Формула: am/is/are + глагол с -ing. Нельзя забывать ни to be, ни -ing.
+! Ещё так говорят о договорённостях на ближайшее будущее: I'm meeting Tom tomorrow.
+- I am working; he is working; they are working.
+- Отрицание: not после to be. Вопрос: to be вперёд.
+- Make → making; run → running; lie → lying.
+- Глаголы know, like, want, need, understand обычно не ставят в -ing.
+- Подсказки: now, at the moment, today, Look! Listen!
+= I am reading now. | Я сейчас читаю.
+= She isn't sleeping. | Она не спит.
+= What are you doing? | Что ты делаешь?
+= We are staying at a hotel this week. | На этой неделе мы живём в отеле.
+? Look! It ___. | is raining | rains | raining | rain || Прямо сейчас: is + raining.
+? What ___ they doing now? | are | do | is | does || They → are + doing.
+? I ___ this song. (вообще, всегда) | like | am liking | liking | likes || Like — глагол состояния, без -ing.
+> She ___ dinner at the moment. (cook) | is cooking ; 's cooking || Сейчас: is + cooking.
+> Be quiet! The baby ___. (sleep) | is sleeping ; 's sleeping || Действие сейчас.
+? He usually ___ tea, but today he is drinking coffee. | drinks | is drinking | drink | drinking || Usually → Present Simple.
+T? Listen! Someone ___ the piano. | is playing | plays | play | playing || Listen! — действие сейчас.
+T> We ___ TV now. (not / watch) | are not watching ; aren't watching || We are not + -ing.
+T? I ___ what you mean. | understand | am understanding | understanding | understands || Understand не употребляют в Continuous.
+T> They ___ in the park right now. (run) | are running || Удваиваем n: running.
+T? Где ошибка? | She working now. | She is working now. | She works every day. | Is she working? || Пропущен глагол is.
+#A1|have_got|Have / Have got|Иметь: have и have got
+! «У меня есть» по-английски — I have или I have got. Дословный перевод «at me is» — ошибка. Для he/she/it нужна форма has.
+- I/you/we/they have; he/she/it has.
+- Вопрос: Do you have a car? или Have you got a car?
+- Отрицание: I don't have / I haven't got.
+- Have также в выражениях: have breakfast, have a shower, have a good time.
+= I have two brothers. | У меня два брата.
+= She has got blue eyes. | У неё голубые глаза.
+= Do you have a minute? | У тебя есть минутка?
+= We don't have any milk. | У нас нет молока.
+? He ___ a new phone. | has | have | is | haves || He → has.
+? ___ you have a pen? | Do | Have | Are | Does || Вопрос с have: Do you have…?
+? She doesn't ___ a car. | have | has | having | got || После doesn't — have.
+> I ___ breakfast at 8. (have) | have || I → have.
+> My sister ___ got a cat. | has || Sister → has got.
+T? Как сказать «У меня есть вопрос»? | I have a question. | At me is a question. | Me has a question. | I am a question. || Обладание — I have.
+T? Tom ___ got any money. | hasn't | haven't | don't | isn't || Tom → hasn't got.
+T> ___ she have children? | Does || She → does.
+T> They ___ a big house. (have) | have || They → have.
+#A1|can|Can / Can't|Мочь и уметь: can
+! Can показывает умение или возможность, а также просьбу и разрешение. После can глагол идёт без to и без -s, и can не меняется по лицам.
+- I/he/they can + глагол: He can swim.
+- Отрицание: can't (cannot). Вопрос: Can you help me?
+- После can нет to: I can speak (не can to speak).
+= She can cook very well. | Она очень хорошо готовит.
+= I can't find my keys. | Я не могу найти ключи.
+= Can you repeat that, please? | Можете повторить, пожалуйста?
+= Can I sit here? | Можно здесь сесть?
+? He can ___ three languages. | speak | speaks | to speak | speaking || После can — глагол без to и -s.
+? ___ you help me, please? | Can | Do can | Are | Does || Просьба: Can you…?
+> I'm sorry, I ___ come today. (не могу) | can't ; cannot || Отрицание — can't.
+? She ___ swim. | can | cans | is can | can to || Can не меняется.
+> Can he ___ a car? (drive) | drive || После can — drive.
+T? Birds can ___. | fly | flies | to fly | flying || После can глагол без изменений.
+T? ___ I use your phone? | Can | Am | Does | Is || Просьба о разрешении — Can I…?
+T? Где ошибка? | I can to dance. | I can dance. | She can't dance. | Can you dance? || После can не нужно to.
+T> It's dark. I ___ see anything. (не могу) | can't ; cannot || Невозможность — can't.
+#A1|there_is|There is / There are|Наличие: there is, there are
+! Когда говорим, что где-то что-то есть, начинаем с there is (один предмет) или there are (несколько). На русский there не переводится: перевод обычно начинают с места.
+- There is a park near my house. There are two parks.
+- Отрицание: there isn't a… / there aren't any…
+- Вопрос: Is there…? Are there…?
+- Если перечисляем, смотрим на первый предмет: There is a table and two chairs.
+= There is a bank on this street. | На этой улице есть банк.
+= There are five rooms in the house. | В доме пять комнат.
+= Is there a chemist's near here? | Здесь рядом есть аптека?
+= There isn't any milk. | Молока нет.
+? ___ a cat on the roof. | There is | There are | It has | Is || Один предмет — there is.
+? There ___ many people here. | are | is | have | has || Много — are.
+? ___ there any good cafés here? | Are | Is | Do | Have || Множественное число → Are there.
+> There ___ a problem with my computer. | is || Один предмет — is.
+> There ___ not any eggs in the fridge. | are || Eggs — множественное.
+T? В городе есть музей. | There is a museum in the city. | It is museum in the city. | In city has museum. | There are a museum in the city. || Наличие — there is.
+T? ___ there a lift in this building? | Is | Are | Does | Has || Один лифт → Is there.
+T> There ___ three books on the table. | are || Три книги — are.
+T? There isn't ___ water. | any | some | no | a || В отрицании — any.
+#A1|prepositions_basic|Prepositions of Time and Place|Предлоги времени и места
+! Предлоги нельзя переводить один в один. Для времени есть чёткая система: at — точное время, on — день, in — месяц, год, часть дня.
+! Для места: in — внутри, on — на поверхности, at — в точке (на остановке, на работе).
+- at 5 o'clock, at night, at the weekend.
+- on Monday, on 5 May, on my birthday.
+- in the morning, in June, in 2024, in winter.
+- in the room, on the table, at the bus stop, at home, at work.
+- to — движение куда: go to school. Но go home — без to.
+= The lesson starts at ten. | Урок начинается в десять.
+= I was born in May. | Я родился в мае.
+= See you on Friday. | Увидимся в пятницу.
+= The keys are on the table. | Ключи на столе.
+= She is at work. | Она на работе.
+? We meet ___ Monday. | on | in | at | to || День недели — on.
+? My birthday is ___ July. | in | on | at | to || Месяц — in.
+? The film starts ___ 7:30. | at | in | on | to || Точное время — at.
+> He works ___ night. (предлог) | at || Устойчиво: at night.
+> The milk is ___ the fridge. (предлог) | in || Внутри — in.
+? I go ___ work by bus. | to | in | at | on || Движение куда — to.
+T? I drink coffee ___ the morning. | in | at | on | to || Части дня — in the morning.
+T> She is ___ home now. (предлог) | at || Устойчиво: at home.
+T? The picture is ___ the wall. | on | in | at | to || На поверхности — on.
+T? I was born ___ 1999. | in | on | at | to || Год — in.
+T? Я иду домой. | I'm going home. | I'm going to home. | I'm going at home. | I go in home. || С home предлог to не нужен.
+#A1|past_to_be|Was / Were|To be в прошлом: was, were
+! В прошлом am и is превращаются в was, are — в were. «Я был дома» — I was at home. Вспомогательный did здесь не нужен.
+- I, he, she, it was; you, we, they were.
+- Отрицание: wasn't, weren't. Вопрос: Was he…? Were you…?
+- Подсказки: yesterday, last week, in 2010, two days ago.
+= I was tired yesterday. | Вчера я был уставшим.
+= They were at the party. | Они были на вечеринке.
+= Where were you last night? | Где ты был вчера вечером?
+= It wasn't expensive. | Это было недорого.
+? She ___ at school yesterday. | was | were | is | did || She → was.
+? ___ you at home last night? | Were | Was | Did | Are || You → were.
+> We ___ very happy. (to be, прошлое) | were || We → were.
+> The film ___ boring. (to be, прошлое) | was || It → was.
+? They ___ late. | weren't | wasn't | didn't | not || They → weren't.
+T? I ___ in London last year. | was | were | am | did || I → was.
+T> Where ___ your parents yesterday? | were || Parents → were.
+T? Где ошибка? | We was at home. | I was at home. | They were at home. | He wasn't at home. || We → were.
+T> It ___ cold last night. | was || It → was.
+#A2|past_simple|Past Simple|Прошедшее простое время
+! Past Simple — действие в прошлом, которое закончилось, обычно в понятный момент: вчера, в 2015 году, два дня назад. Правильные глаголы получают -ed, неправильные нужно выучить.
+! В вопросах и отрицаниях используется did, и тогда основной глагол возвращается в начальную форму.
+- Правильные: work → worked, study → studied, stop → stopped.
+- Неправильные: go → went, see → saw, buy → bought, have → had.
+- Отрицание: didn't + начальная форма: I didn't go.
+- Вопрос: Did you see…?
+- Подсказки: yesterday, last, ago, in 2010, when.
+= We visited Kazan last summer. | Прошлым летом мы были в Казани.
+= She bought a new coat. | Она купила новое пальто.
+= I didn't see him. | Я его не видел.
+= Did you sleep well? | Ты хорошо спал?
+? I ___ to the cinema yesterday. | went | go | goed | was go || Go → went.
+? He didn't ___ my message. | read | reads | reading | readed || После didn't — начальная форма.
+? ___ they come to the party? | Did | Do | Were | Was || Past Simple вопрос → Did.
+> She ___ the exam last week. (pass) | passed || Правильный глагол: -ed.
+> We ___ a lot of photos. (take) | took || Take → took.
+> When did you ___ your job? (start) | start || После did — начальная форма.
+T? They ___ a house two years ago. | bought | buyed | buy | have bought || Ago → Past Simple; buy → bought.
+T> I ___ (not / understand) the question. | didn't understand ; did not understand || Didn't + начальная форма.
+T? Where ___ you go last night? | did | do | were | was || Прошлое → did.
+T> He ___ me a letter. (write, прошлое) | wrote || Write → wrote.
+T? Где ошибка? | I didn't went there. | I didn't go there. | I went there. | Did you go there? || После didn't нужна форма go.
+#A2|past_continuous|Past Continuous|Прошедшее длительное время
+! Past Continuous рисует фон: действие было в процессе в определённый момент прошлого. Формула: was/were + -ing. Часто короткое действие (Past Simple) прерывает длинное (Past Continuous).
+- I/he/she/it was working; you/we/they were working.
+- When + Past Simple, While + Past Continuous.
+- At 5 pm yesterday, all evening — подсказки.
+= I was cooking when you called. | Я готовил, когда ты позвонил.
+= What were you doing at eight? | Что ты делал в восемь?
+= While we were walking, it started to rain. | Пока мы гуляли, пошёл дождь.
+= They weren't listening. | Они не слушали.
+? She ___ when I arrived. | was sleeping | slept already | is sleeping | were sleeping || Процесс в момент прихода: was sleeping.
+? While I ___ dinner, the phone rang. | was making | made | am making | make || While + длительное действие.
+> We ___ TV at 9 pm yesterday. (watch) | were watching || We were + -ing.
+? I was reading when the light ___. | went out | was going out | goes out | go out || Короткое прерывающее действие — Past Simple.
+> It ___ when we left. (rain) | was raining || It was + raining.
+T? What ___ you doing at midnight? | were | was | did | are || You → were.
+T> He broke his leg while he ___. (ski) | was skiing || Процесс: was skiing.
+T? They ___ when the teacher came in. | were talking | was talking | talking | are talking || They → were talking.
+T? I saw Tom while I ___ for the bus. | was waiting | waited yet | am waiting | wait || While + was waiting.
+T> She ___ (not / work) at that moment. | was not working ; wasn't working || Wasn't + -ing.
+#A2|future_simple|Future: will and going to|Будущее: will и going to
+! О будущем говорят по-разному. Will — решение прямо сейчас, обещание, предсказание по мнению. Going to — план, который уже есть, или вывод из того, что видно.
+- will + глагол: I'll help you. Отрицание: won't.
+- am/is/are going to + глагол: We're going to move.
+- Договорённость с датой — Present Continuous: I'm flying on Friday.
+- После when, if, before, after о будущем — настоящее время: when he comes.
+= I'll call you later. | Я позвоню тебе позже. (обещание)
+= We are going to buy a flat. | Мы собираемся купить квартиру. (план)
+= Look at the clouds! It's going to rain. | Посмотри на облака! Сейчас пойдёт дождь.
+= I'll tell him when he comes. | Я скажу ему, когда он придёт.
+? The phone is ringing. — I ___ it! | 'll answer | am going to answer yesterday | answered | answers || Решение прямо сейчас — will.
+? She has a ticket. She ___ visit Rome. | is going to | will to | goes to | is go to || Готовый план — going to.
+? I'll phone you when I ___ home. | get | will get | got | getting || После when о будущем — Present Simple.
+> I promise I ___ tell anyone. (не буду) | won't ; will not || Отрицание will — won't.
+> They ___ going to get married. (to be) | are || They are going to.
+T? I think people ___ live on Mars one day. | will | are going | going to | do || Предсказание по мнению — will.
+T? Watch out! You ___ fall! | are going to | will to | go to | going || Видим признаки сейчас — going to.
+T> If it ___ tomorrow, we'll stay home. (rain) | rains || После if — Present Simple.
+T> Don't worry, I ___ help you. | will ; 'll || Обещание — will.
+T? Где ошибка? | I will to go. | I will go. | I'm going to go. | I won't go. || После will нет to.
+#A2|comparatives|Comparatives and Superlatives|Степени сравнения
+! Короткие прилагательные получают -er (сравнение) и -est (самый): big — bigger — the biggest. Длинные — слова more и the most. Нельзя смешивать: more bigger — ошибка.
+- 1 слог: cheap — cheaper — the cheapest.
+- На -y: easy — easier — the easiest.
+- 2+ слога: more beautiful — the most beautiful.
+- Исключения: good — better — best; bad — worse — worst; far — further — furthest.
+- Сравниваем с than; одинаково: as tall as.
+= Today is colder than yesterday. | Сегодня холоднее, чем вчера.
+= This is the best café in town. | Это лучшее кафе в городе.
+= Health is more important than money. | Здоровье важнее денег.
+= She is as tall as her mother. | Она такого же роста, как мама.
+? My bag is ___ than yours. | heavier | more heavy | heavyer | heaviest || На -y → -ier.
+? It's the ___ film I have ever seen. | worst | baddest | worse | most bad || Bad → worst.
+> This book is ___ than that one. (interesting) | more interesting || Длинное слово → more.
+> Everest is the ___ mountain in the world. (high) | highest || Самый → the highest.
+? He is as ___ as me. | old | older | oldest | more old || As … as — начальная форма.
+T? English is ___ than Chinese for me. | easier | more easy | easyer | easiest || Easy → easier.
+T> My English is ___ than last year. (good) | better || Good → better.
+T? She is the ___ person I know. | kindest | kinder | most kind of | more kind || Самый добрый → the kindest.
+T? Где ошибка? | This is more cheaper. | This is cheaper. | This is the cheapest. | This is more expensive. || Нельзя соединять more и -er.
+T> London is bigger ___ Oxford. | than || Сравнение — than.
+#A2|quantifiers|Much, Many, Some, Any|Количество
+! Английские слова делятся на исчисляемые (можно посчитать: apples) и неисчисляемые (water, money, information). От этого зависит, какое слово количества выбрать.
+- many + исчисляемые: many friends. much + неисчисляемые: much time (обычно в вопросах и отрицаниях).
+- a lot of — с любыми.
+- some — в утверждениях и предложениях угостить; any — в вопросах и отрицаниях.
+- a few + исчисляемые; a little + неисчисляемые.
+- Неисчисляемые в английском: advice, news, information, money, furniture, work.
+= How much money do you have? | Сколько у тебя денег?
+= There aren't many shops here. | Здесь мало магазинов.
+= I need some advice. | Мне нужен совет.
+= We have a few minutes. | У нас есть несколько минут.
+? How ___ sugar do you want? | much | many | few | a lot || Sugar неисчисляемое → much.
+? I don't have ___ friends here. | many | much | a little | some of || Friends можно посчитать → many.
+? Would you like ___ tea? | some | any | many | a few || Предложение угостить — some.
+> There isn't ___ bread left. | any || В отрицании — any.
+? Can I give you ___? | some advice | an advice | advices | many advices || Advice неисчисляемое: some advice.
+> I have a ___ questions. (несколько) | few || Questions исчисляемые → a few.
+T? We only have a ___ time. | little | few | many | some || Time неисчисляемое → a little.
+T? How ___ people were there? | many | much | little | any || People → many.
+T? The news ___ good. | is | are | were | have || News — неисчисляемое, ед. число.
+T> He doesn't eat ___ meat. (много) | much || Meat неисчисляемое, отрицание → much.
+T> There are ___ apples in the bag. (несколько, утверждение) | some ; a few || Утверждение → some.
+#A2|modals_basic|Must, Have to, Should|Модальные глаголы: must, have to, should
+! Модальные глаголы показывают отношение к действию: обязан, стоит, нельзя. После must и should глагол без to.
+! Важное отличие: mustn't — «нельзя», а don't have to — «не обязательно».
+- must — сильная обязанность, часто по мнению говорящего.
+- have to — нужно по правилам или обстоятельствам; he has to; Do you have to…?
+- mustn't — запрет. don't have to — нет необходимости.
+- should — совет: You should rest.
+= You must see this film! | Ты должен посмотреть этот фильм!
+= I have to get up at six. | Мне приходится вставать в шесть.
+= You mustn't smoke here. | Здесь нельзя курить.
+= You don't have to pay. It's free. | Платить не нужно. Это бесплатно.
+= You should see a doctor. | Тебе стоит сходить к врачу.
+? You look tired. You ___ go to bed. | should | mustn't | don't have to | can to || Совет — should.
+? It's free. You ___ pay. | don't have to | mustn't | must | should to || Нет необходимости — don't have to.
+? He ___ wear a uniform at work. | has to | have to | must to | musts || He → has to.
+> You ___ not use your phone in the exam. It's forbidden. | must || Запрет — must not.
+> Do you ___ to work on Saturdays? | have || Вопрос: Do you have to…?
+T? You ___ drive without a licence. | mustn't | don't have to | shouldn't to | haven't to || Запрещено законом — mustn't.
+T? Tomorrow is Sunday. I ___ get up early. | don't have to | mustn't | must | has to || Не обязательно.
+T? She should ___ more water. | drink | to drink | drinks | drinking || После should — без to.
+T> We ___ to wait for an hour yesterday. (have, прошлое) | had || Прошедшее от have to — had to.
+T> You ___ eat less sugar. (совет) | should ; ought to || Совет — should.
+#A2|present_perfect_intro|Present Perfect: Introduction|Настоящее совершенное: введение
+! Present Perfect связывает прошлое с настоящим: важен опыт или результат сейчас, а не когда это произошло. Формула: have/has + третья форма глагола.
+- I have seen; she has seen. Сокращения: I've, she's.
+- Опыт: ever, never — Have you ever been to Italy?
+- Результат: just, already, yet — I've already eaten.
+- Если есть yesterday, ago, in 2010 — нужен Past Simple.
+= I have lost my keys. | Я потерял ключи (их нет сейчас).
+= Have you ever tried sushi? | Ты когда-нибудь пробовал суши?
+= She has just left. | Она только что ушла.
+= We haven't finished yet. | Мы ещё не закончили.
+? She has ___ her homework. | done | did | do | doing || Третья форма do → done.
+? Have you ever ___ to Paris? | been | was | be | went || Опыт поездок: been.
+> I have never ___ a tiger. (see) | seen || See – saw – seen.
+? I haven't finished ___. | yet | already | just | ever || В отрицании — yet.
+> They have just ___. (arrive) | arrived || Правильный глагол: arrived.
+T? He ___ already read this book. | has | have | is | did || He → has.
+T? I ___ him yesterday. | saw | have seen | seen | see || Yesterday → Past Simple.
+T> Have you ___ your ticket? (buy) | bought || Buy – bought – bought.
+T? Have you ___ eaten Indian food? | ever | never yet | just now | ago || Когда-либо — ever.
+T> She has ___ her leg. (break) | broken || Break – broke – broken.
+#A2|conjunctions|Basic Conjunctions|Союзы: and, but, because, so
+! Союзы соединяют мысли. Because отвечает на вопрос «почему?», so показывает следствие. По-русски мы можем сказать «хотя…, но…», а по-английски although и but вместе не ставят.
+- and — и; but — но; or — или.
+- because + причина; so + результат.
+- although — хотя (без but во второй части).
+- when, while, before, after, until — о времени.
+= I was tired, so I went to bed. | Я устал, поэтому лёг спать.
+= I stayed home because it was raining. | Я остался дома, потому что шёл дождь.
+= Although it was late, we kept working. | Хотя было поздно, мы продолжали работать.
+= Wait here until I come back. | Подожди здесь, пока я не вернусь.
+? I like tea ___ I don't like coffee. | but | so | because | or || Противопоставление — but.
+? She was ill, ___ she stayed at home. | so | because | but | or || Следствие — so.
+> I'm learning English ___ I want to travel. (причина) | because || Причина — because.
+? ___ he is rich, he isn't happy. | Although | But | Because | So || Хотя — although.
+> Do you want tea ___ coffee? | or || Выбор — or.
+T? Wash your hands ___ you eat. | before | until | so | but || До еды — before.
+T? Где ошибка? | Although it was cold, but we went out. | Although it was cold, we went out. | It was cold, but we went out. | It was cold, so we stayed in. || Although и but вместе не используют.
+T> He passed the exam ___ he studied hard. (причина) | because || Причина — because.
+T? We waited ___ the rain stopped. | until | because of | so | or || До того момента, как — until.

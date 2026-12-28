@@ -1,0 +1,229 @@
+@A0|Первые слова
+hello|int|привет; здравствуйте|Hello, my name is Anna.|Здравствуйте, меня зовут Анна.|hi|goodbye
+goodbye|int|до свидания|Goodbye, see you tomorrow.|До свидания, увидимся завтра.|bye|hello
+please|adv|пожалуйста (просьба)|Water, please.|Воды, пожалуйста.||
+sorry|adj|извините; сожалеющий|I am sorry, I am late.|Извините, я опоздал.||
+yes|adv|да|Yes, I am ready.|Да, я готов.||no
+no|adv|нет|No, it is not my bag.|Нет, это не моя сумка.||yes
+name|n|имя; название|What is your name?|Как вас зовут?||
+friend|n|друг|He is my best friend.|Он мой лучший друг.|pal|enemy
+@A0|Люди и семья
+man|n|мужчина|The man is tall.|Мужчина высокий.||woman
+woman|n|женщина|The woman is a doctor.|Женщина — врач.||man
+boy|n|мальчик|The boy has a ball.|У мальчика мяч.||girl
+girl|n|девочка; девушка|The girl is happy.|Девочка счастлива.||boy
+child|n|ребёнок|The child is asleep.|Ребёнок спит.|kid|adult
+mother|n|мать|My mother is at home.|Моя мама дома.|mum|father
+father|n|отец|My father is a driver.|Мой отец — водитель.|dad|mother
+brother|n|брат|My brother is ten.|Моему брату десять лет.||sister
+sister|n|сестра|Her sister is a student.|Её сестра — студентка.||brother
+family|n|семья|My family is big.|Моя семья большая.||
+@A0|Дом и предметы
+house|n|дом|The house is old.|Дом старый.|home|
+room|n|комната|My room is small.|Моя комната маленькая.||
+door|n|дверь|Close the door, please.|Закройте дверь, пожалуйста.||
+window|n|окно|Open the window.|Откройте окно.||
+table|n|стол|The book is on the table.|Книга на столе.|desk|
+chair|n|стул|This chair is new.|Этот стул новый.|seat|
+bed|n|кровать|The cat is on the bed.|Кот на кровати.||
+book|n|книга|This book is good.|Эта книга хорошая.||
+phone|n|телефон|Where is my phone?|Где мой телефон?||
+bag|n|сумка|Her bag is red.|Её сумка красная.||
+car|n|машина|His car is black.|Его машина чёрная.||
+key|n|ключ|The key is in my bag.|Ключ в моей сумке.||
+@A0|Еда и напитки
+water|n|вода|I drink water every day.|Я пью воду каждый день.||
+bread|n|хлеб|The bread is fresh.|Хлеб свежий.||
+milk|n|молоко|The milk is cold.|Молоко холодное.||
+tea|n|чай|I like green tea.|Я люблю зелёный чай.||
+coffee|n|кофе|This coffee is hot.|Этот кофе горячий.||
+apple|n|яблоко|The apple is sweet.|Яблоко сладкое.||
+egg|n|яйцо|I eat an egg for breakfast.|Я ем яйцо на завтрак.||
+food|n|еда|The food is very good here.|Еда здесь очень хорошая.|meal|
+@A0|Простые действия
+go|v|идти; ехать|I go to work by bus.|Я езжу на работу на автобусе.||come
+come|v|приходить|Come here, please.|Иди сюда, пожалуйста.||go
+eat|v|есть, кушать|We eat at seven.|Мы едим в семь.||
+drink|v|пить|I drink tea in the morning.|Утром я пью чай.||
+see|v|видеть|I see a big house.|Я вижу большой дом.||
+like|v|нравиться; любить|I like this song.|Мне нравится эта песня.|enjoy|dislike
+want|v|хотеть|I want a cup of tea.|Я хочу чашку чая.|wish|
+have|v|иметь|I have two cats.|У меня два кота.|own|
+@A0|Признаки и числа
+good|adj|хороший|It is a good film.|Это хороший фильм.|nice|bad
+bad|adj|плохой|The weather is bad today.|Сегодня плохая погода.|awful|good
+big|adj|большой|Moscow is a big city.|Москва — большой город.|large|small
+small|adj|маленький|I have a small dog.|У меня маленькая собака.|little|big
+new|adj|новый|This is my new phone.|Это мой новый телефон.||old
+old|adj|старый|The church is very old.|Церковь очень старая.||new
+hot|adj|горячий; жаркий|It is hot in summer.|Летом жарко.||cold
+cold|adj|холодный|The water is cold.|Вода холодная.|cool|hot
+one|num|один|I have one brother.|У меня один брат.||
+two|num|два|Two teas, please.|Два чая, пожалуйста.||
+ten|num|десять|It is ten o'clock.|Сейчас десять часов.||
+day|n|день|Have a nice day!|Хорошего дня!||night
+@A1|Распорядок дня
+morning|n|утро|I run in the morning.|Я бегаю по утрам.||evening
+evening|n|вечер|We watch TV in the evening.|Вечером мы смотрим телевизор.||morning
+night|n|ночь|He works at night.|Он работает ночью.||day
+week|n|неделя|There are seven days in a week.|В неделе семь дней.||
+month|n|месяц|January is a cold month.|Январь — холодный месяц.||
+year|n|год|I was born in the year 2000.|Я родился в 2000 году.||
+breakfast|n|завтрак|I have breakfast at eight.|Я завтракаю в восемь.||
+lunch|n|обед|We have lunch at work.|Мы обедаем на работе.||
+dinner|n|ужин|Dinner is ready.|Ужин готов.|supper|
+sleep|v|спать|I sleep eight hours a night.|Я сплю восемь часов в сутки.||wake
+work|v|работать|She works in a hospital.|Она работает в больнице.||rest
+start|v|начинать|The lesson starts at nine.|Урок начинается в девять.|begin|finish
+finish|v|заканчивать|I finish work at six.|Я заканчиваю работу в шесть.|end|start
+usually|adv|обычно|I usually walk to school.|Я обычно хожу в школу пешком.|normally|rarely
+always|adv|всегда|She is always busy.|Она всегда занята.||never
+never|adv|никогда|He never drinks coffee.|Он никогда не пьёт кофе.||always
+often|adv|часто|We often go to the park.|Мы часто ходим в парк.|frequently|rarely
+@A1|Город и транспорт
+city|n|большой город|Paris is a beautiful city.|Париж — красивый город.|town|village
+street|n|улица|There is a bank on this street.|На этой улице есть банк.|road|
+shop|n|магазин|The shop is open now.|Магазин сейчас открыт.|store|
+bus|n|автобус|The bus is late again.|Автобус снова опаздывает.||
+train|n|поезд|The train leaves at six.|Поезд отправляется в шесть.||
+station|n|станция; вокзал|Where is the station?|Где находится вокзал?||
+airport|n|аэропорт|The airport is far from here.|Аэропорт далеко отсюда.||
+ticket|n|билет|I need a ticket to London.|Мне нужен билет до Лондона.||
+hotel|n|гостиница|Our hotel is near the sea.|Наша гостиница рядом с морем.||
+hospital|n|больница|She is a nurse in a hospital.|Она медсестра в больнице.|clinic|
+bank|n|банк|The bank closes at five.|Банк закрывается в пять.||
+left|adv|налево; слева|Turn left at the corner.|На углу поверните налево.||right
+right|adj|правый; правильный|That is the right answer.|Это правильный ответ.|correct|wrong
+near|prep|рядом с|I live near the park.|Я живу рядом с парком.|close to|far
+far|adv|далеко|The school is not far.|Школа недалеко.||near
+@A1|Покупки и одежда
+buy|v|покупать|I want to buy a new coat.|Я хочу купить новое пальто.|purchase|sell
+sell|v|продавать|They sell fresh fruit here.|Здесь продают свежие фрукты.||buy
+pay|v|платить|Can I pay by card?|Можно заплатить картой?||
+money|n|деньги|I don't have much money.|У меня немного денег.|cash|
+price|n|цена|What is the price of this shirt?|Сколько стоит эта рубашка?|cost|
+cheap|adj|дешёвый|This café is cheap and good.|Это кафе дешёвое и хорошее.|inexpensive|expensive
+expensive|adj|дорогой (по цене)|The hotel was very expensive.|Гостиница была очень дорогой.|costly|cheap
+clothes|n|одежда|These clothes are too small.|Эта одежда слишком мала.||
+shirt|n|рубашка|He is wearing a white shirt.|На нём белая рубашка.||
+dress|n|платье|What a beautiful dress!|Какое красивое платье!||
+shoes|n|обувь; туфли|My shoes are dirty.|Мои туфли грязные.||
+wear|v|носить (одежду)|She often wears jeans.|Она часто носит джинсы.||
+size|n|размер|What size do you need?|Какой размер вам нужен?||
+@A1|Еда
+meat|n|мясо|I don't eat meat.|Я не ем мясо.||
+fish|n|рыба|We have fish on Fridays.|По пятницам мы едим рыбу.||
+vegetable|n|овощ|Carrots are my favourite vegetable.|Морковь — мой любимый овощ.||
+fruit|n|фрукты|Eat more fruit!|Ешь больше фруктов!||
+cook|v|готовить (еду)|My father cooks very well.|Мой папа очень хорошо готовит.||
+kitchen|n|кухня|Mum is in the kitchen.|Мама на кухне.||
+hungry|adj|голодный|I am hungry. Let's eat.|Я голоден. Давай поедим.||full
+thirsty|adj|испытывающий жажду|Are you thirsty? Have some water.|Хочешь пить? Выпей воды.||
+sweet|adj|сладкий|This cake is too sweet.|Этот торт слишком сладкий.|sugary|bitter
+restaurant|n|ресторан|We had dinner in a restaurant.|Мы ужинали в ресторане.||
+@A1|Учёба и работа
+student|n|студент; ученик|He is a good student.|Он хороший ученик.|pupil|teacher
+teacher|n|учитель|Our teacher is from Canada.|Наш учитель из Канады.|tutor|student
+job|n|работа, должность|She has a new job.|У неё новая работа.|work|
+office|n|офис|The office is on the third floor.|Офис на третьем этаже.||
+learn|v|учить; учиться|I am learning English.|Я учу английский.|study|
+read|v|читать|I read before bed.|Я читаю перед сном.||
+write|v|писать|Please write your name here.|Пожалуйста, напишите здесь своё имя.||
+speak|v|говорить|Do you speak English?|Вы говорите по-английски?|talk|
+listen|v|слушать|I listen to music every day.|Я слушаю музыку каждый день.||
+understand|v|понимать|I don't understand this word.|Я не понимаю это слово.|get|misunderstand
+question|n|вопрос|Can I ask a question?|Можно задать вопрос?||answer
+answer|n|ответ|I don't know the answer.|Я не знаю ответа.|reply|question
+help|v|помогать|Can you help me, please?|Вы можете мне помочь?|assist|
+@A1|Описание
+happy|adj|счастливый|The children look happy.|Дети выглядят счастливыми.|glad|sad
+sad|adj|грустный|Why are you so sad?|Почему ты такой грустный?|unhappy|happy
+tired|adj|уставший|I am tired after work.|Я устал после работы.|exhausted|fresh
+busy|adj|занятой|Sorry, I am busy now.|Извините, я сейчас занят.|occupied|free
+free|adj|свободный; бесплатный|Are you free on Saturday?|Ты свободен в субботу?||busy
+beautiful|adj|красивый|The view is beautiful.|Вид красивый.|lovely|ugly
+easy|adj|лёгкий, простой|This test is easy.|Этот тест лёгкий.|simple|difficult
+difficult|adj|трудный|Chinese is a difficult language.|Китайский — трудный язык.|hard|easy
+fast|adj|быстрый|He has a fast car.|У него быстрая машина.|quick|slow
+slow|adj|медленный|The internet is slow today.|Интернет сегодня медленный.||fast
+young|adj|молодой|She is young and clever.|Она молодая и умная.||old
+weather|n|погода|The weather is fine today.|Погода сегодня хорошая.||
+rain|n|дождь|I don't like rain.|Я не люблю дождь.||
+@A2|Путешествия
+travel|v|путешествовать|I want to travel around Asia.|Я хочу путешествовать по Азии.||
+trip|n|поездка|How was your trip to Italy?|Как прошла поездка в Италию?|journey|
+luggage|n|багаж|Our luggage is very heavy.|Наш багаж очень тяжёлый.|baggage|
+passport|n|паспорт|Don't forget your passport.|Не забудь паспорт.||
+flight|n|рейс, перелёт|The flight takes three hours.|Перелёт занимает три часа.||
+arrive|v|прибывать|We arrived late at night.|Мы прибыли поздно ночью.|reach|leave
+leave|v|уезжать; оставлять|I leave home at eight.|Я выхожу из дома в восемь.|depart|arrive
+abroad|adv|за границей|She has never been abroad.|Она никогда не была за границей.|overseas|
+guest|n|гость|The guests arrived at six.|Гости пришли в шесть.|visitor|host
+book a table|phr|забронировать столик|I'd like to book a table for two.|Я хотел бы забронировать столик на двоих.||
+map|n|карта|Can you show me on the map?|Можете показать на карте?||
+tourist|n|турист|The city is full of tourists.|Город полон туристов.||local
+delay|n|задержка|There is a two-hour delay.|Задержка два часа.||
+@A2|Здоровье
+health|n|здоровье|Smoking is bad for your health.|Курение вредно для здоровья.||
+ill|adj|больной|He is ill and can't come.|Он болен и не может прийти.|sick|healthy
+medicine|n|лекарство|Take this medicine twice a day.|Принимайте это лекарство дважды в день.|drug|
+pain|n|боль|I have a pain in my back.|У меня боль в спине.|ache|
+headache|n|головная боль|I have a terrible headache.|У меня ужасно болит голова.||
+hurt|v|болеть; причинять боль|My leg hurts.|У меня болит нога.|ache|
+appointment|n|запись на приём; встреча|I have an appointment at ten.|У меня запись на десять.|meeting|
+exercise|n|упражнение; физнагрузка|Exercise makes you stronger.|Физические упражнения делают сильнее.|training|
+healthy|adj|здоровый; полезный|She eats healthy food.|Она ест полезную пищу.|fit|unhealthy
+tooth|n|зуб|I need to have this tooth checked.|Мне нужно проверить этот зуб.||
+@A2|Люди и чувства
+angry|adj|злой, сердитый|Why is he so angry with me?|Почему он так зол на меня?|furious|calm
+afraid|adj|испуганный, боящийся|I am afraid of dogs.|Я боюсь собак.|scared|brave
+bored|adj|скучающий|The children are bored.|Детям скучно.||excited
+excited|adj|взволнованный (радостно)|I'm excited about the holiday.|Я в предвкушении отпуска.|thrilled|bored
+surprised|adj|удивлённый|We were surprised by the news.|Мы были удивлены новостью.|amazed|
+worried|adj|обеспокоенный|She is worried about her exam.|Она волнуется из-за экзамена.|anxious|calm
+kind|adj|добрый|It was very kind of you.|Это было очень любезно с вашей стороны.|nice|cruel
+polite|adj|вежливый|He is always polite to customers.|Он всегда вежлив с клиентами.|courteous|rude
+rude|adj|грубый|It is rude to shout at people.|Кричать на людей грубо.|impolite|polite
+clever|adj|умный|She is the cleverest girl in class.|Она самая умная девочка в классе.|smart|stupid
+quiet|adj|тихий|It is very quiet here at night.|Ночью здесь очень тихо.|silent|loud
+noisy|adj|шумный|Our neighbours are very noisy.|Наши соседи очень шумные.|loud|quiet
+neighbour|n|сосед|My neighbour has three dogs.|У моего соседа три собаки.||
+@A2|Общение
+call|v|звонить; называть|I'll call you tonight.|Я позвоню тебе вечером.|phone|
+invite|v|приглашать|They invited us to the wedding.|Они пригласили нас на свадьбу.||
+visit|v|посещать|We visit our grandparents every month.|Мы навещаем бабушку и дедушку каждый месяц.||
+explain|v|объяснять|Could you explain this rule?|Не могли бы вы объяснить это правило?|clarify|
+agree|v|соглашаться|I agree with you.|Я с тобой согласен.||disagree
+decide|v|решать|We decided to stay at home.|Мы решили остаться дома.|choose|
+remember|v|помнить; вспоминать|I can't remember his name.|Не могу вспомнить его имя.|recall|forget
+forget|v|забывать|Don't forget to lock the door.|Не забудь закрыть дверь.||remember
+promise|v|обещать|He promised to help us.|Он обещал нам помочь.||
+borrow|v|брать взаймы|Can I borrow your pen?|Можно одолжить твою ручку?||lend
+lend|v|давать взаймы|Could you lend me ten dollars?|Не мог бы ты одолжить мне десять долларов?||borrow
+message|n|сообщение|I sent you a message.|Я отправил тебе сообщение.||
+conversation|n|разговор|We had a long conversation.|У нас был долгий разговор.|talk|
+@A2|Дом и быт
+clean|v|убирать, чистить|I clean my flat on Saturdays.|По субботам я убираю квартиру.|tidy|dirty
+wash|v|мыть; стирать|Wash your hands before dinner.|Помой руки перед ужином.||
+furniture|n|мебель|We bought some new furniture.|Мы купили новую мебель.||
+flat|n|квартира|They live in a small flat.|Они живут в маленькой квартире.|apartment|
+floor|n|пол; этаж|My office is on the second floor.|Мой офис на втором этаже.||ceiling
+rent|v|арендовать, снимать|We rent a house near the river.|Мы снимаем дом у реки.|hire|
+move|v|двигаться; переезжать|They moved to a new city last year.|В прошлом году они переехали в новый город.||
+repair|v|чинить|He repaired my bike.|Он починил мой велосипед.|fix|break
+broken|adj|сломанный|The lift is broken again.|Лифт снова сломан.||
+empty|adj|пустой|The fridge is empty.|Холодильник пустой.||full
+@A2|Природа и время
+forest|n|лес|There are bears in this forest.|В этом лесу есть медведи.|wood|
+river|n|река|We swam in the river.|Мы плавали в реке.||
+mountain|n|гора|The mountains are covered with snow.|Горы покрыты снегом.||valley
+island|n|остров|They spent a week on an island.|Они провели неделю на острове.||
+storm|n|буря, гроза|The storm broke many trees.|Буря сломала много деревьев.||
+season|n|время года; сезон|Autumn is my favourite season.|Осень — моё любимое время года.||
+holiday|n|отпуск; праздник|We are on holiday in Greece.|Мы в отпуске в Греции.|vacation|
+early|adv|рано|I got up early today.|Сегодня я встал рано.||late
+late|adj|поздний; опоздавший|Sorry I'm late.|Извините за опоздание.||early
+already|adv|уже|I have already seen this film.|Я уже видел этот фильм.||
+soon|adv|скоро|The doctor will see you soon.|Врач скоро вас примет.|shortly|
+maybe|adv|может быть|Maybe she is at work.|Может быть, она на работе.|perhaps|
+enough|adv|достаточно|We don't have enough time.|У нас недостаточно времени.|sufficient|

@@ -1,0 +1,246 @@
+#A0|l_a0_1|Короткий диалог|Nice to Meet You|Знакомство
+F1: Hello! My name is Anna. What is your name?
+M1: Hi, Anna. I am Ben.
+F1: Nice to meet you, Ben. Are you a student?
+M1: No, I am a doctor. And you?
+F1: I am a teacher.
+? What is the man's name? | Ben | Tom | Dan || I am Ben.
+? What is Ben's job? | A doctor | A student | A teacher || I am a doctor.
+? What is Anna? | A teacher | A doctor | A driver || I am a teacher.
+#A0|l_a0_2|Короткий диалог|One Tea, Please|Один чай, пожалуйста
+M1: Good morning!
+F1: Good morning! One tea, please.
+M1: With milk?
+F1: Yes, please. And two eggs.
+M1: Here you are. Ten dollars, please.
+? What does the woman drink? | Tea with milk | Coffee | Water || One tea… with milk — yes.
+? How many eggs does she want? | Two | One | Ten || And two eggs.
+? How much is it? | Ten dollars | Two dollars | Six dollars || Ten dollars, please.
+#A1|l_a1_1|Повседневный разговор|At the Clothes Shop|В магазине одежды
+F1: Can I help you?
+M1: Yes, please. How much is this blue shirt?
+F1: It's twenty-five pounds.
+M1: Have you got it in a large?
+F1: Let me see. No, sorry, we only have a large in white.
+M1: OK, white is fine. Can I try it on?
+F1: Of course. The changing room is on the left, next to the shoes.
+? How much is the shirt? | £25 | £20 | £35 || Twenty-five pounds.
+? Which colour is there in a large? | White | Blue | Black || We only have a large in white.
+? Where is the changing room? | On the left | On the right | Upstairs || On the left, next to the shoes.
+? What does the man want to do? | Try the shirt on | Buy shoes | Leave the shop || Can I try it on?
+#A1|l_a1_2|Повседневный разговор|What Time Is the Train?|Во сколько поезд?
+M1: Excuse me, what time is the next train to Oxford?
+F1: There's one at ten fifteen, from platform four.
+M1: And when does it arrive?
+F1: At eleven twenty. It takes about an hour.
+M1: Great. A return ticket, please.
+F1: That's eighteen pounds. Hurry up, it's five past ten!
+? When does the train leave? | 10:15 | 10:50 | 11:20 || Ten fifteen.
+? Which platform? | Four | Five | Ten || Platform four.
+? What ticket does the man buy? | A return ticket | A one-way ticket | Two tickets || A return ticket — туда и обратно.
+? What time is it now? | 10:05 | 10:15 | 9:55 || It's five past ten.
+#A1|l_a1_3|История|My Brother Jack|Мой брат Джек
+F1: My brother Jack is twenty-three. He lives in a small town near the sea. He works in a hotel, but he doesn't like his job very much. He gets up at five every day because he makes breakfast for the guests. In the afternoon he is free. He swims or he plays the guitar. He can play very well. On Sundays he visits our parents, and we all have lunch together.
+? Where does Jack work? | In a hotel | In a school | On a ship || He works in a hotel.
+? Why does he get up early? | To make breakfast for guests | To swim | To play the guitar || He makes breakfast for the guests.
+? What can he do very well? | Play the guitar | Cook | Drive || He can play very well.
+? What does he do on Sundays? | Visits his parents | Works | Sleeps || On Sundays he visits our parents.
+#A1|l_a1_4|Короткий диалог|A Phone Call|Телефонный звонок
+F1: Hello?
+M1: Hi, Sara, it's Mike. What are you doing?
+F1: I'm cooking. My sister and her children are here.
+M1: Oh, OK. Do you want to go to the cinema tomorrow?
+F1: Tomorrow is Friday. I work on Fridays. What about Saturday?
+M1: Saturday is good. The film starts at half past seven.
+F1: Perfect. Let's meet at seven, in front of the cinema.
+? What is Sara doing now? | Cooking | Working | Watching a film || I'm cooking.
+? When will they go to the cinema? | On Saturday | On Friday | On Sunday || Saturday is good.
+? What time will they meet? | At 7:00 | At 7:30 | At 6:30 || Let's meet at seven.
+? Who is at Sara's home? | Her sister and the children | Mike | Her parents || My sister and her children are here.
+#A2|l_a2_1|Повседневный разговор|A Problem at the Hotel|Проблема в гостинице
+M1: Good evening, reception. How can I help?
+F1: Hello, this is room two one four. I'm afraid the shower isn't working. There's no hot water.
+M1: I'm very sorry about that. I'll send someone up in ten minutes.
+F1: Well, I have a dinner at eight and it's already twenty past seven.
+M1: I understand. In that case, I can move you to another room right now. Room three oh five is free, and it has a view of the lake.
+F1: That sounds better. Will it cost more?
+M1: No, not at all. And breakfast tomorrow is free, because of the trouble.
+F1: That's very kind. Thank you.
+? What is the problem? | There is no hot water | The room is noisy | The lights don't work || There's no hot water.
+? What time is it now? | 7:20 | 8:00 | 7:10 || Twenty past seven.
+? What does the receptionist offer? | A different room | Her money back | A free dinner || I can move you to another room.
+? What will be free? | Breakfast | Dinner | The room || Breakfast tomorrow is free.
+#A2|l_a2_2|История|The First Day|Первый день
+M1: I will never forget my first day at work. I got up early and put on my new suit. I wanted to arrive before everyone else. But when I left the house, it was raining, and of course I didn't have an umbrella. Then the bus didn't come, so I had to run. When I arrived, I was completely wet and twenty minutes late. My new boss looked at me and started to laugh. I thought, that's it, I've lost my job. But then she gave me a towel and a cup of hot tea and said, "Don't worry. On my first day, I went to the wrong building."
+? What was the weather like? | It was raining | It was snowing | It was sunny || It was raining.
+? Why did he run? | The bus didn't come | He forgot his umbrella | He likes sport || The bus didn't come, so I had to run.
+? How late was he? | Twenty minutes | Ten minutes | An hour || Twenty minutes late.
+? What happened to the boss on her first day? | She went to the wrong place | She was late too | She lost her job || I went to the wrong building.
+#A2|l_a2_3|Повседневный разговор|Holiday Plans|Планы на отпуск
+F1: So, have you decided where to go this summer?
+M1: Not yet. I wanted to go to Spain, but the flights are really expensive in August.
+F1: Why don't you go in September? It's cheaper, and it's not so hot.
+M1: I can't. My course starts on the third of September.
+F1: What about camping, then? We went to the mountains last year. It was wonderful, and it cost almost nothing.
+M1: Hmm, I've never slept in a tent.
+F1: You can borrow ours. We aren't going to use it this year because of the baby.
+M1: Really? That would be great!
+? Why isn't he going to Spain? | It's too expensive | It's too cold | He has already been there || Flights are really expensive in August.
+? Why can't he travel in September? | His course starts | It's too hot | He has to work || My course starts on the third of September.
+? What does the woman offer to lend him? | A tent | Money | A car || You can borrow ours (tent).
+? Why won't she need it? | She has a baby | She bought a new one | She doesn't like camping || Because of the baby.
+#A2|l_a2_4|Интервью|A Young Chef|Молодой повар
+F1: Today I'm talking to Leo Martin, who has just opened his first restaurant. Leo, how old were you when you started cooking?
+M1: I was eight. My grandmother taught me how to make soup.
+F1: Did you study cooking at school?
+M1: No, I studied computers, but I hated it. I left after one year and got a job in a hotel kitchen. I washed dishes for six months.
+F1: And what's the most difficult part of your job now?
+M1: Not the cooking. It's finding good people to work with.
+F1: Do you cook at home?
+M1: Never! My wife does. She's better than me, but don't tell anyone.
+? Who taught Leo to cook? | His grandmother | His wife | A teacher || My grandmother taught me.
+? What did he study? | Computers | Cooking | Languages || I studied computers.
+? What was his first job in the hotel? | Washing dishes | Cooking soup | Serving guests || I washed dishes for six months.
+? What is the hardest thing for him now? | Finding good staff | Cooking | Getting up early || Finding good people to work with.
+#B1|l_b1_1|Повседневный разговор|Should I Take the Job?|Соглашаться ли на работу?
+F1: You look worried. What's up?
+M1: I've been offered a job in Manchester. The salary is much better than what I earn now.
+F1: That's fantastic! So why the long face?
+M1: Well, I'd have to move, and Julia has just started working at the school here. She loves it. If I accept, we'll only see each other at weekends.
+F1: Have you talked to her about it?
+M1: Not yet. I know what she'll say. She'll tell me to take it, even if she doesn't mean it.
+F1: Then maybe you should ask the company whether you could work from home a couple of days a week. Lots of firms allow that now.
+M1: I hadn't thought of that, actually. They want an answer by Thursday, so I'd better call them tomorrow.
+? Why is the man unsure about the job? | He would be away from Julia | The salary is low | He doesn't like Manchester || We'll only see each other at weekends.
+? What does he think Julia will say? | That he should accept | That he should refuse | That she will move || She'll tell me to take it.
+? What does the woman suggest? | Asking to work partly from home | Refusing the offer | Finding Julia a job || Work from home a couple of days a week.
+? What will he do tomorrow? | Phone the company | Talk to Julia | Accept the job || I'd better call them tomorrow.
+#B1|l_b1_2|Интервью|Living without Plastic|Жизнь без пластика
+M1: My guest today is Nina Clark, who hasn't bought anything made of plastic for a whole year. Nina, what gave you the idea?
+F1: I went diving in Thailand, and I saw more plastic bags than fish. I came home feeling terrible, and I decided to do something, even something small.
+M1: What was the hardest thing to replace?
+F1: You might think food, but no. It was toothpaste. In the end I learned to make my own. My children said it tasted horrible, and they were right, but we've got used to it.
+M1: Has it cost you more money?
+F1: At the beginning, yes. But now I spend less, because I buy less. Half the things I used to buy, I didn't really need.
+M1: And do you think one person can change anything?
+F1: One person, no. But since I started writing about it, eleven families on my street have joined me.
+? What made Nina start? | A diving trip | A TV programme | Her children || I went diving in Thailand.
+? What was most difficult to replace? | Toothpaste | Food | Bags || It was toothpaste.
+? How has it affected her spending? | She spends less now | She spends more now | There is no change || Now I spend less, because I buy less.
+? What has happened on her street? | Other families have joined | People laughed at her | A shop opened || Eleven families have joined me.
+#B1|l_b1_3|История|The Dog Who Waited|Собака, которая ждала
+F1: When I was a student, I used to see the same dog every morning outside the railway station. He was old and brown, and he always sat beside the same bench. I thought he was homeless, so one day I brought him some sausage. A man who was selling newspapers laughed at me. "He's not hungry," he said. "He's got a better home than you have." It turned out that the dog belonged to a doctor who took the seven-thirty train. Every day the dog walked to the station with him, waited all day, and walked home with him in the evening. I asked the man what happened at weekends. "Oh," he said, "at weekends he comes alone. I think he just likes the trains."
+? Why did she bring the dog food? | She thought he had no home | He was her dog | The newspaper seller asked her || I thought he was homeless.
+? Who did the dog belong to? | A doctor | The newspaper seller | Nobody || The dog belonged to a doctor.
+? What did the dog do all day? | Waited for his owner | Travelled by train | Looked for food || Waited all day.
+? What is surprising about weekends? | The dog still comes to the station | The station is closed | The doctor brings food || At weekends he comes alone.
+#B1|l_b1_4|Разговор|Lost in the City|Заблудились в городе
+M1: I think we've passed this church already.
+F1: We have. Twice. I told you we should have turned right at the bridge.
+M1: My phone says it's straight on.
+F1: Your phone also said the restaurant was open on Mondays, and look what happened.
+M1: Fair enough. Shall we ask someone?
+F1: There's a policeman over there. Excuse me! We're looking for the History Museum.
+M2: The History Museum? It moved last year. It's across the river now, opposite the theatre. You can walk, it takes about half an hour, or take tram number nine from this stop.
+F1: What time does it close?
+M2: Six, I think. But they don't let anyone in after five.
+M1: It's twenty past four. Let's take the tram.
+? How many times have they passed the church? | Twice before | Once before | Never || We have. Twice.
+? Why couldn't they find the museum? | It has moved | It is closed for ever | The policeman was wrong || It moved last year.
+? When is the last entry? | At five | At six | At half past four || They don't let anyone in after five.
+? How will they get there? | By tram | On foot | By taxi || Let's take the tram.
+#B2|l_b2_1|Интервью|The Science of Habits|Наука о привычках
+F1: Doctor Hayes, we often hear that it takes twenty-one days to form a habit. Is there any truth in that?
+M1: Very little, I'm afraid. The figure comes from a book written by a plastic surgeon in the nineteen sixties. When researchers actually measured it, the average was closer to sixty-six days, and for some people it took more than eight months.
+F1: That sounds rather discouraging.
+M1: I'd say the opposite. It means that if you haven't managed it in three weeks, there's nothing wrong with you. And missing a single day turned out to make practically no difference.
+F1: So what does make a difference?
+M1: Context. People who attach a new behaviour to something they already do, say, stretching while the kettle boils, are far more likely to stick with it. Willpower is overrated. The people we think of as disciplined have usually just arranged their lives so that they don't need much of it.
+? Where does the "21 days" idea come from? | A book by a surgeon | A large scientific study | Doctor Hayes's research || Из книги пластического хирурга.
+? What effect does missing one day have? | Almost none | You must start again | It doubles the time || Practically no difference.
+? What helps people to keep a new habit? | Linking it to an existing routine | Strong willpower | Starting on a Monday || Attach a new behaviour to something they already do.
+? What does he say about disciplined people? | They organise life to avoid temptation | They are born that way | They have stronger willpower || Arranged their lives so that they don't need much of it.
+#B2|l_b2_2|Разговор носителей|The Flatmate|Сосед по квартире
+F1: I'm going to have to say something to Greg. I've had it up to here.
+F2: Oh no. Is it the dishes again?
+F1: The dishes, the music, the fact that he's borrowed my charger and denied all knowledge of it. But what really got to me was yesterday. I'd cooked enough curry for three days, and when I got in from work, the pan was in the sink.
+F2: He ate the lot?
+F1: And left a note saying it could have done with more salt!
+F2: You're joking. To be fair, though, he did look after your cat for a fortnight.
+F1: I know, I know. That's what makes it so hard. He's lovely, he's just completely hopeless to live with.
+F2: Why don't you suggest splitting the fridge? A shelf each, names on everything. Then you don't have to make it personal.
+F1: Hm. That might actually work. It beats writing him an angry note, which is what I was about to do.
+? What does "I've had it up to here" mean? | She has lost patience | She is full | She is tall || Моё терпение лопнуло.
+? What annoyed her most? | He ate all her food | He played loud music | He lost her cat || What really got to me… curry.
+? Why does she find it difficult to complain? | Greg helped with her cat | Greg is her boss | Greg owns the flat || He did look after your cat.
+? What solution do they agree on? | Dividing the fridge | Moving out | Writing a note || Splitting the fridge.
+#B2|l_b2_3|История|The Painting in the Attic|Картина на чердаке
+M1: My neighbour Ruth is the least sentimental person I know, so when she decided to clear out her attic, she was ruthless. Everything went: letters, furniture, her wedding dress. Among the rubbish was a small, dark painting of a harbour, which she offered to me for the price of the frame. I turned it down. It was, frankly, hideous. A week later, a man at a car boot sale paid her five pounds for it. You can probably guess the rest. The following spring she saw it on the news. Under two centuries of dirt there had been a rather good Dutch landscape, and it had just been sold for ninety thousand. I rushed over, expecting to find her in tears. She was watering her roses. "Well," she said, "I've had that thing for forty years and it never made me happy for a minute. At least I got a fiver out of it."
+? How did the speaker feel about the painting? | He thought it was ugly | He wanted to buy it | He knew it was valuable || It was, frankly, hideous.
+? How much did Ruth get for it? | £5 | £90,000 | Nothing || Paid her five pounds.
+? How did Ruth react to the news? | Calmly | With tears | With anger || Она спокойно поливала розы.
+? What does the story tell us about Ruth? | She isn't attached to possessions | She is greedy | She is forgetful || The least sentimental person.
+#B2|l_b2_4|Дискуссия|Exams: For and Against|Экзамены: за и против
+F1: If you ask me, exams test nothing but memory. You cram for a fortnight, and a month later it's all gone.
+M1: I see what you mean, but what would you put in their place? Coursework? These days you can't even be sure who's written it.
+F1: You could have interviews. If you talk to someone for fifteen minutes, you soon find out whether they understand the subject.
+M1: In a class of ten, perhaps. Try that with three hundred students. Besides, an interview is far less fair. Some people are charming, and others go to pieces.
+F1: People go to pieces in exams as well.
+M1: True. But at least the paper is the same for everyone, and whoever marks it doesn't know your name.
+F1: All right, I'll give you that. But surely it shouldn't all depend on a single day in June.
+M1: Now there I'm with you completely.
+? What is the woman's main criticism of exams? | They only test memory | They are too easy | They are expensive || Test nothing but memory.
+? Why does the man reject interviews? | They are impractical and less fair | They are too short | They are boring || Триста студентов + обаяние влияет.
+? What advantage of exams does the man mention? | They are anonymous | They are quick | They are cheap || Doesn't know your name.
+? On what do they finally agree? | One day shouldn't decide everything | Exams should be abolished | Coursework is best || Не должно всё зависеть от одного дня.
+#C1|l_c1_1|Интервью|The Economics of Free|Экономика бесплатного
+M1: We're told constantly that if you're not paying for the product, you are the product. Is that a fair summary?
+F1: It's a good slogan, but it obscures as much as it reveals. Broadcast television was funded by advertising for decades, and nobody described viewers as products. What's changed is the granularity. A broadcaster knew roughly who was watching. A platform knows what you hesitated over at two in the morning.
+M1: And people don't seem to mind.
+F1: They say they do. When asked, a clear majority claim to value their privacy highly. Then they'll hand over their address book in exchange for a filter that turns them into a cat. Economists call it the privacy paradox, but I'm not convinced it's paradoxical at all. If the cost is invisible and deferred, and the benefit is immediate, most of us will behave accordingly. We do exactly the same with our pensions.
+M1: So the answer is better information?
+F1: I used to think so. But nobody reads the information we already have. I'd put my money on better defaults.
+? What is her opinion of the slogan? | It is partly misleading | It is completely accurate | It is meaningless || Obscures as much as it reveals.
+? What makes platforms different from television? | The detail of the data they hold | Their use of advertising | The number of viewers || Granularity — детализация.
+? Why does she mention pensions? | To show we neglect distant costs | To criticise old people | To change the subject || Невидимая отложенная цена.
+? What does she now believe would help? | Safer default settings | More information | Higher prices || I'd put my money on better defaults.
+#C1|l_c1_2|Разговор носителей|After the Presentation|После презентации
+M1: Well, that could have gone worse.
+F1: Could it? I lost my thread halfway through, the projector packed up, and I called the chief executive Martin.
+M1: He is called Martin.
+F1: He's called Marcus.
+M1: Ah. Still, he laughed. And your answer on the budget was spot on. You could see them all scribbling it down.
+F1: I was winging it, to be honest. I'd only glanced at those figures over breakfast.
+M1: Then you've got a gift for it. Look, they wouldn't have stayed twenty minutes over if they weren't interested. I'd be very surprised if we didn't hear from them by the end of the week.
+F1: You're just being nice.
+M1: I'm never nice. Ask anyone. Come on, lunch is on me.
+? What does "I was winging it" mean? | She was improvising | She was lying | She was in a hurry || Импровизировать без подготовки.
+? Which was a mistake she made? | Using the wrong name | Arriving late | Forgetting the budget || Назвала Маркуса Мартином.
+? Why is the man optimistic? | The audience stayed longer than planned | They signed a contract | They praised her || Stayed twenty minutes over.
+? What does "lunch is on me" mean? | I'll pay | I'm hungry | I've spilled my lunch || Я угощаю.
+#C1|l_c1_3|Лекция|Why Maps Lie|Почему карты лгут
+F1: Every map you have ever seen is wrong, and it could not be otherwise. You cannot flatten a sphere without tearing or stretching it, as anyone who has tried to flatten an orange peel will confirm. The familiar classroom map was devised in fifteen sixty-nine to help sailors, and for that purpose it is superb: a straight line on the map is a constant compass bearing at sea. The price is paid in area. Greenland appears to rival Africa, whereas in reality Africa is some fourteen times larger. Does it matter? Critics argue that generations of pupils have absorbed a distorted sense of which parts of the world are important. Others reply that the fault lies not with the map but with whoever hung it in a classroom. My own view is that the remedy is not a better map but several of them, side by side, each lying in its own particular way.
+? Why must every flat map be inaccurate? | A sphere can't be flattened without distortion | Sailors made mistakes | The world keeps changing || Нельзя расправить сферу без искажений.
+? What was the 1569 map designed for? | Navigation | Schools | Political purposes || To help sailors.
+? What does she say about Greenland? | It looks much bigger than it is | It is bigger than Africa | It is missing || На карте равна Африке, а реально в 14 раз меньше.
+? What does she recommend? | Using several different maps | Abandoning maps | Keeping the old map || Several of them, side by side.
+#C2|l_c2_1|Лекция|On Being Wrong|Об ошибках
+M1: The curious thing about being wrong is that it feels exactly like being right. It is only the discovery that stings. Up to that moment, we stroll along in perfect contentment, like the cartoon coyote who has already run off the cliff but has yet to look down. I dwell on this because we habitually speak of error as if it were something that befalls other people through carelessness or stupidity. Presented with someone who disagrees with us, we assume first that they are ignorant; when it transpires that they know as much as we do, that they are idiots; and when they prove to be nothing of the kind, that they must be wicked. It rarely crosses our minds to add a fourth possibility to the list. And yet the capacity to err is hardly a flaw in the machinery of thought. It is the same faculty that lets us imagine what is not there, which is to say, it is how we come to have novels, theories and plans for the weekend.
+? What does the coyote illustrate? | We don't feel our errors until we notice them | Mistakes are funny | Animals make errors too || Ошибка ощущается как правота до момента открытия.
+? What is the unstated "fourth possibility"? | That we ourselves are wrong | That they are joking | That both are right || Что ошибаемся мы сами.
+? How does the speaker regard the ability to err? | As inseparable from imagination | As a defect to be removed | As a sign of wickedness || Та же способность, что и воображение.
+#C2|l_c2_2|Разговор носителей|The Reunion|Встреча выпускников
+F1: So, did you brave the reunion in the end?
+M1: I did, against my better judgement. I'd steeled myself for an evening of people comparing kitchens.
+F1: And?
+M1: There was a fair amount of kitchen. But then I got cornered by Douglas Pike, of all people.
+F1: Not the one who made your life a misery?
+M1: The very same. He'd evidently been rehearsing. He came out with this halting little speech about how he'd been a wretched boy and had thought about it on and off for thirty years.
+F1: Goodness. What did you say?
+M1: That's the ghastly part. I couldn't for the life of me remember what he was talking about. I mean, I remembered disliking him. But the incident itself, whatever it was, had simply gone.
+F1: You didn't tell him that?
+M1: Heavens, no. I forgave him very handsomely. It seemed the least I could do.
+? What had the man expected of the evening? | Dull talk about possessions | A pleasant surprise | An argument || People comparing kitchens.
+? What did Douglas want to do? | Apologise | Boast | Borrow money || Речь о том, каким он был скверным мальчишкой.
+? What was embarrassing for the speaker? | He had forgotten the incident | He had also been cruel | He didn't recognise Douglas || Couldn't remember what he was talking about.
+? Why did he forgive Douglas anyway? | Out of kindness, to spare his feelings | He was afraid of him | Douglas insisted || It seemed the least I could do.

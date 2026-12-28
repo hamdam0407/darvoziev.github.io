@@ -1,0 +1,32 @@
+A0|My name is Anna.|Меня зовут Анна.
+A0|I have a big black cat.|У меня большой чёрный кот.
+A0|This is my mother.|Это моя мама.
+A0|Good morning, how are you?|Доброе утро, как дела?
+A0|I like tea and coffee.|Я люблю чай и кофе.
+A1|She goes to school by bus every day.|Она каждый день ездит в школу на автобусе.
+A1|There are three books on the table.|На столе три книги.
+A1|What time does the train leave?|Во сколько отправляется поезд?
+A1|I don't have any brothers or sisters.|У меня нет братьев и сестёр.
+A1|Can you help me find this street?|Можете помочь мне найти эту улицу?
+A2|I was cooking dinner when the phone rang.|Я готовил ужин, когда зазвонил телефон.
+A2|The weather was better than we expected.|Погода была лучше, чем мы ожидали.
+A2|You should drink more water and get some rest.|Вам стоит пить больше воды и отдыхать.
+A2|Have you ever been to another country?|Вы когда-нибудь были в другой стране?
+A2|We are going to visit my parents next weekend.|На следующих выходных мы собираемся к моим родителям.
+B1|I have been working here for almost three years.|Я работаю здесь почти три года.
+B1|If it rains tomorrow, we will stay at home and watch a film.|Если завтра пойдёт дождь, мы останемся дома и посмотрим фильм.
+B1|The woman who lives next door is a famous writer.|Женщина, живущая по соседству, — известная писательница.
+B1|He told me that he had already finished the report.|Он сказал мне, что уже закончил отчёт.
+B1|I used to play football, but now I prefer swimming.|Раньше я играл в футбол, а теперь предпочитаю плавание.
+B2|Although the plan was expensive, everyone agreed that it was necessary.|Хотя план был дорогим, все согласились, что он необходим.
+B2|If I had known about the meeting, I would have prepared a presentation.|Если бы я знал о встрече, я бы подготовил презентацию.
+B2|The government should have invested more money in public transport.|Правительству следовало больше вложить в общественный транспорт.
+B2|She is said to be one of the most influential scientists in the world.|Говорят, она одна из самых влиятельных учёных в мире.
+B2|By the time we arrive, the film will have already started.|К нашему приходу фильм уже начнётся.
+C1|Not only did the experiment fail, but it also raised serious ethical questions.|Эксперимент не только провалился, но и поднял серьёзные этические вопросы.
+C1|What worries me most is the growing inequality between urban and rural areas.|Больше всего меня беспокоит растущее неравенство между городом и селом.
+C1|Having analysed the results thoroughly, the researchers reached an unexpected conclusion.|Тщательно проанализировав результаты, исследователи пришли к неожиданному выводу.
+C1|It could be argued that technology has undermined our ability to concentrate.|Можно утверждать, что технологии подорвали нашу способность сосредотачиваться.
+C2|Had the committee scrutinised the proposal more rigorously, the controversy might have been averted.|Изучи комитет предложение тщательнее, скандала можно было бы избежать.
+C2|Notwithstanding the widespread scepticism, the initiative proved remarkably resilient.|Несмотря на всеобщий скепсис, инициатива оказалась удивительно живучей.
+C2|The author's ostensibly simple prose conceals a labyrinth of philosophical ambiguity.|За внешне простой прозой автора скрывается лабиринт философской неоднозначности.

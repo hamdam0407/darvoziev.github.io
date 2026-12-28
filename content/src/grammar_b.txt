@@ -1,0 +1,512 @@
+#B1|perfect_vs_past|Present Perfect vs Past Simple|Present Perfect или Past Simple
+! Главный вопрос: указано ли законченное время? Если да (yesterday, in 2015, when I was a child) — Past Simple. Если время не названо или период ещё не закончился (today, this week, in my life) — Present Perfect.
+- for — сколько длится: for five years; since — с какого момента: since 2019.
+- «Я живу здесь 5 лет» = I have lived here for five years (не I live).
+- Вопрос When…? — всегда Past Simple.
+- been to — съездил и вернулся; gone to — уехал и ещё там.
+= I have known her since school. | Я знаю её со школы.
+= I met her in 2010. | Я познакомился с ней в 2010 году.
+= We have had three meetings this week. | На этой неделе у нас было три встречи.
+= He has gone to the shop. | Он ушёл в магазин (ещё не вернулся).
+? I ___ here since 2018. | have lived | live | lived | am living || Since + до сих пор → Present Perfect.
+? When ___ you buy this car? | did | have | do | had || When → Past Simple.
+? We've been married ___ ten years. | for | since | during | from || Длительность — for.
+> She ___ in Spain for two years, then she moved to France. (work) | worked || Период закончился → Past Simple.
+> I ___ three coffees today. (have, день не закончился) | have had ; 've had || Today ещё идёт → Present Perfect.
+T? Where's Tom? — He has ___ to the bank. | gone | been | went | go || Он ещё там — gone.
+T? I ___ him since Monday. | haven't seen | didn't see | don't see | wasn't seeing || Since → Present Perfect.
+T> We ___ to Turkey last summer. (go) | went || Last summer → Past Simple.
+T> How long have you ___ your wife? (know) | known || Know – knew – known.
+T? I've worked here ___ January. | since | for | in | from || Момент начала — since.
+#B1|perfect_continuous|Present Perfect Continuous|Present Perfect Continuous
+! Это время подчёркивает длительность действия, которое началось раньше и продолжается или только что закончилось и оставило след. Формула: have/has been + -ing.
+- I have been waiting for an hour — жду уже час.
+- Видимый результат: You're wet! Have you been running?
+- Сколько сделано (результат) — Present Perfect: I've written three letters. Сколько времени — Continuous.
+- Глаголы состояния (know, like, be) — без Continuous.
+= I've been learning English for a year. | Я учу английский уже год.
+= It has been raining all day. | Весь день идёт дождь.
+= How long have you been waiting? | Как долго ты ждёшь?
+= She has been cooking — the kitchen is a mess. | Она готовила, на кухне беспорядок.
+? She ___ since 8 o'clock. | has been working | is working | works | worked || Длится с восьми до сих пор.
+? I ___ three emails this morning. | have written | have been writing | write | am writing || Количество результата — Present Perfect.
+> How long have you been ___ for? (wait) | waiting || Have been + -ing.
+? I ___ him for years. | have known | have been knowing | know | am knowing || Know — глагол состояния.
+> Your eyes are red. Have you ___ crying? | been || Have been crying.
+T? They ___ TV for three hours. | have been watching | are watching | watch | watched since || Длительность до сих пор.
+T> He has been ___ football since he was six. (play) | playing || Has been + playing.
+T? How many books ___ this year? | have you read | have you been reading | do you read | are you reading || Сколько штук — Present Perfect.
+T> It ___ been snowing since Monday. | has || It → has.
+#B1|past_perfect|Past Perfect|Прошедшее совершенное время
+! Past Perfect — «прошлое до прошлого»: действие случилось раньше другого прошлого действия. Формула: had + третья форма, одинаково для всех лиц.
+- When I arrived, the train had left — поезд ушёл раньше.
+- Подсказки: already, just, by the time, before, after.
+- Если события идут по порядку, достаточно Past Simple.
+= The film had started when we got there. | Фильм уже начался, когда мы пришли.
+= I had never flown before that day. | До того дня я никогда не летал.
+= She was upset because she had lost her ring. | Она расстроилась, потому что потеряла кольцо.
+? When we arrived, they ___ dinner. | had already eaten | have already eaten | already eat | were eat || Поели раньше, чем мы пришли.
+? I didn't recognise him because he ___ a lot. | had changed | has changed | changes | change || Изменился раньше → had changed.
+> She realised she had ___ her passport at home. (leave) | left || Leave – left – left.
+> By the time the police came, the thief ___ gone. | had || Had + третья форма.
+? First I had breakfast, then I ___ to work. | went | had gone | have gone | go || Последовательность — Past Simple.
+T? He was tired because he ___ well. | hadn't slept | hasn't slept | doesn't sleep | not slept || Причина раньше результата.
+T> I had never ___ sushi before I went to Japan. (try) | tried || Had + tried.
+T? By the time I was ten, we ___ three times. | had moved | have moved | move | were moving || К моменту в прошлом — Past Perfect.
+T> When I got home, my family had ___ to bed. (go) | gone || Go – went – gone.
+#B1|used_to|Used to|Раньше: used to
+! Used to описывает привычки и состояния, которые были раньше, но больше не актуальны: I used to smoke — раньше курил, теперь нет.
+! Не путайте с be used to + -ing — «быть привыкшим»: I'm used to getting up early.
+- used to + глагол. Вопрос: Did you use to…? Отрицание: didn't use to.
+- would + глагол — только повторявшиеся действия, не состояния.
+- be used to + существительное/-ing — привык.
+- get used to — привыкать.
+= I used to live in a village. | Раньше я жил в деревне.
+= Did you use to play chess? | Ты раньше играл в шахматы?
+= She is used to working at night. | Она привыкла работать ночью.
+? He ___ have long hair, but now he's bald. | used to | is used to | use to | would || Прошлое состояние — used to.
+? Did you ___ to walk to school? | use | used | using | uses || После did — use.
+> I'm used to ___ early. (get up) | getting up || Be used to + -ing.
+? I can't get used ___ here. | to living | to live | living | live || Get used to + -ing.
+> There ___ to be a cinema here. | used || Раньше был — used to be.
+T? She ___ like olives, but now she loves them. | didn't use to | didn't used to | wasn't used | not used to || Отрицание: didn't use to.
+T? I ___ driving on the left. I do it every day. | am used to | used to | use to | was use to || Привык — am used to.
+T> When I was a child, we used to ___ our grandparents every week. (visit) | visit || Used to + начальная форма.
+T? Где ошибка? | I am used to get up early. | I used to get up early. | I am used to getting up early. | I didn't use to get up early. || Am used to требует -ing.
+#B1|conditionals_01|Zero and First Conditionals|Условные предложения 0 и 1 типа
+! Условное предложение состоит из условия (if) и результата. Нулевой тип — законы и всегда верные вещи. Первый тип — реальная ситуация в будущем.
+! Главная ошибка — will после if. По-русски «если он придёт», а по-английски настоящее время: if he comes.
+- Тип 0: If + Present, Present — If you heat ice, it melts.
+- Тип 1: If + Present, will — If it rains, we will stay.
+- unless = if not: Unless you hurry, you'll be late.
+- Вместо if: when, as soon as, until — то же правило.
+= If you mix blue and yellow, you get green. | Если смешать синий и жёлтый, получится зелёный.
+= If I have time, I'll call you. | Если у меня будет время, я позвоню.
+= I won't go unless you come with me. | Я не пойду, если ты не пойдёшь со мной.
+? If she ___ hard, she will pass. | studies | will study | studied | study || После if — Present Simple.
+? If you don't water plants, they ___. | die | will died | died | would die || Общий закон — Present.
+> We'll miss the train if we ___ hurry. (не) | don't ; do not || Условие в настоящем.
+? You won't pass ___ you study. | unless | if | when | because || Если не — unless.
+> If you help me, I ___ help you. | will ; 'll || Результат в будущем — will.
+T? I'll text you as soon as I ___. | arrive | will arrive | arrived | arriving || As soon as + Present.
+T? If it ___ sunny tomorrow, we'll have a picnic. | is | will be | was | be || После if нет will.
+T> Water boils if you ___ it to 100 degrees. (heat) | heat || Тип 0 — Present.
+T? Где ошибка? | If he will come, I'll be happy. | If he comes, I'll be happy. | I'll be happy if he comes. | Unless he comes, I won't be happy. || После if не ставим will.
+#B1|conditional_2|Second Conditional|Условные предложения 2 типа
+! Второй тип — воображаемая или маловероятная ситуация сейчас или в будущем: «если бы у меня был миллион». Прошедшее время здесь показывает не время, а нереальность.
+- If + Past Simple, would + глагол.
+- С to be — were для всех лиц (was — разговорно): If I were you…
+- would не ставят после if.
+- could = мог бы: If I had a car, I could drive you.
+= If I had more time, I would travel. | Если бы у меня было больше времени, я бы путешествовал.
+= If I were you, I would apologise. | На твоём месте я бы извинился.
+= What would you do if you won the lottery? | Что бы ты сделал, если бы выиграл в лотерею?
+? If I ___ rich, I would buy an island. | were | am | will be | would be || Нереальное условие — were.
+? If she lived nearby, we ___ meet more often. | would | will | did | are || Результат — would.
+> If I ___ his number, I would call him. (know) | knew || If + Past Simple.
+> What would you do if you ___ a ghost? (see) | saw || See → saw.
+? If I were you, I ___ that. | wouldn't do | won't do | didn't do | don't do || Совет: would not do.
+T? If he ___ harder, he would get better marks. | worked | works | would work | will work || После if — Past Simple.
+T> I would help you if I ___ busy. (not / be) | weren't ; were not ; wasn't ; was not || Нереальное условие.
+T? ___ you live abroad if you had the chance? | Would | Will | Do | Did || Нереальный результат — would.
+T? Где ошибка? | If I would have money, I would buy it. | If I had money, I would buy it. | I would buy it if I had money. | If I had money, I could buy it. || После if не ставим would.
+#B1|passive|Passive Voice|Страдательный залог
+! Пассив нужен, когда важнее действие или предмет, чем тот, кто действует: «дом построили в 1900 году». Формула: to be в нужном времени + третья форма.
+- Present: is made. Past: was made. Future: will be made.
+- Present Perfect: has been made. Continuous: is being made. С модальными: can be made.
+- Кем — by: written by Pushkin. Чем (инструмент) — with.
+= This bridge was built in 1900. | Этот мост построили в 1900 году.
+= English is spoken all over the world. | На английском говорят во всём мире.
+= Your order has been sent. | Ваш заказ отправлен.
+= The room is being cleaned. | Комнату сейчас убирают.
+? This phone ___ in China. | was made | made | is make | has made || Телефон сделали → was made.
+? The letter ___ tomorrow. | will be sent | will send | is send | sent || Будущий пассив: will be + V3.
+> The novel was ___ by Tolstoy. (write) | written || Write – wrote – written.
+> Coffee is ___ in Brazil. (grow) | grown || Grow – grew – grown.
+? My car ___ at the moment. | is being repaired | is repairing | repairs | has repaired || Сейчас ремонтируют: is being.
+? The window was broken ___ a stone. | with | by | from | of || Инструмент — with.
+T? The meeting has ___ cancelled. | been | be | being | was || Present Perfect Passive: has been.
+T> The museum is ___ at six every day. (close) | closed || Is + closed.
+T? This form must ___ today. | be signed | sign | signed | be sign || Модальный + be + V3.
+T> The thieves were ___ by the police. (catch) | caught || Catch – caught – caught.
+T? America ___ in 1492. | was discovered | discovered | is discovered | has been discovered || Дата в прошлом → was + V3.
+#B1|reported_speech|Reported Speech|Косвенная речь
+! Когда пересказываем чужие слова, время обычно сдвигается на шаг назад: «I am tired» → He said he was tired. Меняются и местоимения, и слова времени.
+- Present → Past; Past / Present Perfect → Past Perfect; will → would; can → could.
+- say something; tell somebody something: He told me…
+- Вопрос: прямой порядок слов — She asked where I lived. Да/нет вопрос — if.
+- Просьба: He asked me to help. Отрицательная: told me not to go.
+- today → that day; tomorrow → the next day; here → there.
+= She said she was busy. | Она сказала, что занята.
+= He told me he would come. | Он сказал мне, что придёт.
+= They asked if I could drive. | Они спросили, умею ли я водить.
+= Mum told us not to be late. | Мама сказала нам не опаздывать.
+? He said he ___ ill. | was | is been | be | were being || Am → was.
+? She ___ me that she liked the film. | told | said | spoke | talked || С me — told.
+? He asked me where I ___. | worked | did work | do work | was work || Прямой порядок без did.
+> "I will help you." → She said she ___ help me. | would || Will → would.
+> "Do you like it?" → He asked ___ I liked it. | if ; whether || Общий вопрос → if.
+? The doctor told me ___ smoke. | not to | don't | to not to | no || Отрицательная просьба: not to.
+T? "I have finished." → He said he ___ finished. | had | has | have | was || Present Perfect → Past Perfect.
+T> She asked me what time it ___. (to be) | was || Прямой порядок: it was.
+T? He ___ that he didn't know. | said | told | asked me | spoke || Без адресата — said.
+T> The teacher asked us ___ be quiet. | to || Ask somebody to do.
+T? "Can you swim?" → She asked me if I ___ swim. | could | can to | did | would can || Can → could.
+#B1|relative_clauses|Relative Clauses|Придаточные: who, which, that, where
+! Эти слова соединяют предложения и уточняют, о ком или о чём речь: «человек, который…», «дом, где…».
+- who — о людях; which — о вещах; that — о людях и вещах; where — о месте; whose — чей.
+- Если who/which/that — не подлежащее, его можно опустить: the film (that) I saw.
+- Дополнительная информация выделяется запятыми, и там нельзя that: My brother, who lives in Berlin, …
+= The woman who called is my aunt. | Женщина, которая звонила, — моя тётя.
+= This is the book I told you about. | Это книга, о которой я тебе говорил.
+= That's the house where I grew up. | Это дом, где я вырос.
+= I met a man whose son is a pilot. | Я познакомился с мужчиной, чей сын — пилот.
+? The man ___ lives next door is a doctor. | who | which | where | whose || О человеке — who.
+? This is the café ___ we met. | where | which | who | that's || О месте — where.
+? She has a dog ___ name is Max. | whose | who | which | who's || Чьё имя — whose.
+> The phone ___ I bought is already broken. | that ; which || О вещи — that / which.
+> Paris, ___ is the capital of France, is beautiful. | which || После запятой нельзя that — which.
+T? People ___ exercise live longer. | who | which | whose | what || О людях — who.
+T? My mother, ___ is 60, runs every day. | who | that | which | whom's || После запятой о человеке — who.
+T> That's the girl ___ brother plays for Milan. | whose || Чей брат — whose.
+T? Где who/that можно опустить? | The man that I saw was tall. | The man that saw me was tall. | The dog that bit me was big. | The girl who won is here. || Там, где есть своё подлежащее (I).
+#B1|gerund_infinitive|Gerunds and Infinitives|Герундий и инфинитив
+! После одних глаголов идёт -ing, после других — to + глагол. Это нужно учить вместе с глаголом. После предлога всегда -ing.
+- -ing: enjoy, finish, avoid, mind, suggest, keep, give up, can't stand.
+- to: want, decide, hope, plan, agree, promise, refuse, learn, would like.
+- Оба варианта: like, love, start, begin.
+- После предлога — -ing: interested in learning, good at cooking.
+- stop doing — перестать; stop to do — остановиться, чтобы сделать. remember/forget: to — о будущем действии, -ing — о прошлом.
+= I enjoy reading before bed. | Я люблю читать перед сном.
+= She decided to change her job. | Она решила сменить работу.
+= He left without saying goodbye. | Он ушёл, не попрощавшись.
+= I stopped to have a coffee. | Я остановился, чтобы выпить кофе.
+? I want ___ a doctor. | to become | becoming | become | to becoming || Want + to.
+? Do you mind ___ the window? | opening | to open | open | opened || Mind + -ing.
+> She is good at ___. (sing) | singing || После предлога — -ing.
+> They agreed ___ us. (help) | to help || Agree + to.
+? He gave up ___ last year. | smoking | to smoke | smoke | smoked || Give up + -ing.
+? Remember ___ the door when you leave! | to lock | locking | lock | locked || Действие впереди — to.
+T? I'm looking forward to ___ you. | seeing | see | be seeing | saw || Здесь to — предлог, поэтому -ing.
+T> We hope ___ you soon. (see) | to see || Hope + to.
+T> She avoided ___ my question. (answer) | answering || Avoid + -ing.
+T? I remember ___ him at a party years ago. | meeting | to meet | meet | met || Воспоминание о прошлом — -ing.
+T? He suggested ___ to the beach. | going | to go | us to go | go to || Suggest + -ing.
+#B1|modals_deduction|Might, Must, Can't: Deduction|Предположения: might, must, can't
+! Модальными глаголами можно показать степень уверенности. Must — «должно быть», почти уверен. Might/may/could — «возможно». Can't — «не может быть».
+- must be: He must be at home, the light is on.
+- might / may / could be: She might be busy.
+- can't be: It can't be true! (не mustn't)
+- О процессе: He must be sleeping.
+= You must be tired after the trip. | Ты, должно быть, устал после поездки.
+= It might rain later. | Позже может пойти дождь.
+= She can't be thirty. She looks fifteen! | Не может быть, что ей тридцать.
+? The lights are off. They ___ be at home. | can't | must | mustn't | should || Уверены, что нет — can't.
+? He drives a Ferrari. He ___ be rich. | must | can't | might not | mustn't || Уверенный вывод — must.
+> I'm not sure, but it ___ snow tomorrow. (возможно) | might ; may ; could || Возможность — might.
+? She isn't answering. She ___ be driving. | might | can't to | mustn't | is || Возможное объяснение.
+> You've worked for 12 hours. You ___ be exhausted! | must || Логичный вывод — must.
+T? That ___ be Tom. Tom is in Spain! | can't | must | might | mustn't || Невозможно — can't.
+T? Take an umbrella. It ___ rain. | might | must | can't | mustn't || Возможно — might.
+T> There's nobody else here, so this ___ be your bag. | must || Уверенный вывод.
+T? Kate is absent. She ___ be ill, I don't know. | may | must to | can't | is || Не уверен — may.
+#B2|conditional_3|Third and Mixed Conditionals|Условные 3 типа и смешанные
+! Третий тип — о прошлом, которое уже нельзя изменить: «если бы я знал тогда». Смешанный тип соединяет прошлое условие и настоящий результат или наоборот.
+- Тип 3: If + had V3, would have V3.
+- Смешанный: If + had V3, would + глагол (сейчас).
+- Постоянное качество → прошлый результат: If I were braver, I would have said it.
+- Вместо would: could have, might have.
+= If I had known, I would have told you. | Если бы я знал, я бы тебе сказал.
+= If she had taken the job, she would be in Rome now. | Если бы она согласилась на работу, сейчас была бы в Риме.
+= We could have won if we had tried harder. | Мы могли бы выиграть, если бы больше старались.
+? If you ___ me, I would have helped. | had asked | asked | have asked | would ask || Прошлое нереальное — had asked.
+? If he had left earlier, he ___ the train. | would have caught | would catch | will catch | caught || Результат в прошлом: would have V3.
+> If we had ___ a map, we wouldn't have got lost. (take) | taken || Had + V3.
+? If I had studied medicine, I ___ a doctor now. | would be | would have been | will be | am || Результат сейчас — would be.
+> She would have come if she had ___ about it. (know) | known || Know – knew – known.
+T? I wouldn't have married him if I ___ the truth. | had known | knew | have known | would know || Условие в прошлом.
+T? If you had saved some money, you ___ broke now. | wouldn't be | wouldn't have been | won't be | aren't || Now → would be.
+T> If it hadn't rained, we would have ___ out. (go) | gone || Would have + V3.
+T? If I were more patient, I ___ shouted at him yesterday. | wouldn't have | wouldn't | won't have | hadn't || Постоянное качество → результат в прошлом.
+#B2|future_perfect|Future Perfect and Future Continuous|Future Perfect и Future Continuous
+! Future Continuous — действие будет в процессе в определённый момент. Future Perfect — действие завершится к моменту в будущем.
+- will be + -ing: This time tomorrow I'll be flying.
+- will have + V3: By June I will have finished.
+- by (к) — подсказка для Future Perfect; at this time — для Continuous.
+- Длительность к моменту: By May I'll have been working here for ten years.
+= This time next week I'll be lying on a beach. | В это время через неделю я буду лежать на пляже.
+= By 2030 they will have built the road. | К 2030 году дорогу построят.
+= Will you be using the car tonight? | Ты будешь сегодня вечером пользоваться машиной?
+? By Friday I ___ the report. | will have finished | will finish it by | will be finishing | finish || К пятнице завершу.
+? At 10 tomorrow we ___ an exam. | will be taking | will have taken | take | have taken || Процесс в момент будущего.
+> By the end of the year she will have ___ 50 books. (read) | read || Третья форма read — read.
+> Don't call at 8. I'll be ___ dinner. (have) | having || Will be + -ing.
+? They'll have been working for ten hours ___ midnight. | by | at | until | since || К моменту — by.
+T? They will ___ married for 20 years next month. | have been | be | been | being || К моменту — will have been.
+T? This time tomorrow we ___ over the Atlantic. | will be flying | will have flown | fly | are flown || Процесс в момент.
+T> By the time you arrive, I will have ___. (leave) | left || Leave → left.
+T? ___ you have finished by six? | Will | Do | Are | Have || Future Perfect вопрос.
+#B2|passive_advanced|Advanced Passive and Causative|Сложный пассив и have something done
+! Have something done — «мне сделали»: услугу выполняет кто-то другой. I cut my hair — подстригся сам; I had my hair cut — меня подстригли.
+! В новостях и официальном стиле пассив используют со словами мнения: He is said to be rich.
+- have / get + предмет + V3.
+- It is said that he is… = He is said to be…
+- О прошлом: He is said to have lived there.
+- Глаголы с двумя дополнениями: I was given a book.
+= I had my car repaired. | Мне отремонтировали машину.
+= She is believed to be in London. | Считается, что она в Лондоне.
+= We were offered a discount. | Нам предложили скидку.
+? I need to have my eyes ___. | tested | test | testing | to test || Have + предмет + V3.
+? He is said ___ a genius. | to be | being | that he is | be || Is said + to.
+> We had our house ___ last year. (paint) | painted || Have + предмет + V3.
+? I ___ given two tickets. | was | did | have | had || Мне дали — was given.
+> The painting is thought to have been ___ in 1920. (steal) | stolen || Steal – stole – stolen.
+T? She ___ her hair cut every month. | has | is | does | makes || Have something done.
+T? The company is reported ___ millions last year. | to have lost | to lose | losing | lost || О прошлом — to have V3.
+T> I must get my passport ___. (renew) | renewed || Get + предмет + V3.
+T? Мне сделали фотографию. | I had my photo taken. | I took my photo. | I had taken my photo. | I have take my photo. || Услуга: had … taken.
+#B2|past_modals|Past Modals|Модальные о прошлом
+! Модальный глагол + have + V3 — догадка или сожаление о прошлом. Should have — следовало, но не сделал. Must have — наверняка сделал. Can't have — не мог.
+- should have done — упрёк или сожаление.
+- must have done — уверенный вывод о прошлом.
+- might / could have done — возможно.
+- can't have done — точно нет.
+- needn't have done — сделал зря.
+= You should have told me. | Тебе следовало мне сказать.
+= She must have forgotten. | Она, наверное, забыла.
+= He can't have seen us. | Он не мог нас видеть.
+= I needn't have cooked; they had eaten. | Я зря готовил: они уже поели.
+? The ground is wet. It ___ rained. | must have | should have | can't have | needn't have || Уверенный вывод о прошлом.
+? I failed. I ___ studied more. | should have | must have | can't have | might || Сожаление — should have.
+> He isn't here yet. He might have ___ the bus. (miss) | missed || Might have + V3.
+? She was with me all day. She ___ done it. | can't have | must have | should have | needn't have || Невозможно.
+> You shouldn't have ___ that. It hurt her. (say) | said || Shouldn't have + V3.
+T? You ___ bought milk. We have plenty. | needn't have | must have | can't have | might || Сделано зря.
+T? I can't find my wallet. I ___ left it in the taxi. | might have | should have | needn't have | can't || Возможно.
+T> They must have ___ very happy when they won. (be) | been || Must have been.
+T? Ему следовало извиниться. | He should have apologised. | He must have apologised. | He should apologised. | He had to apologised. || Should have + V3.
+#B2|wish|Wish and If only|Сожаления: wish, if only
+! После wish время сдвигается назад: о настоящем — Past Simple, о прошлом — Past Perfect. Wish + would — раздражение или желание, чтобы кто-то изменил поведение.
+- I wish I knew — жаль, что не знаю (сейчас).
+- I wish I had known — жаль, что не знал (тогда).
+- I wish you would stop — перестань же.
+- If only — сильнее, чем wish. It's time + Past: It's time we left.
+= I wish I had more free time. | Жаль, что у меня мало свободного времени.
+= I wish I hadn't said that. | Жаль, что я это сказал.
+= I wish you would listen to me. | Хоть бы ты меня слушал.
+= It's time you went to bed. | Тебе пора спать.
+? I wish I ___ taller. | were | am | will be | would be || О настоящем — Past.
+? I wish I ___ so much last night. | hadn't eaten | didn't eat | haven't eaten | wouldn't eat || О прошлом — Past Perfect.
+> I wish I ___ speak French. (can) | could || Can → could.
+? I wish it ___ raining! | would stop | will stop | stops | had stop || Желание перемены — would.
+> It's time we ___ home. (go) | went || It's time + Past Simple.
+T? If only I ___ her advice! Now it's too late. | had taken | took | take | would take || Сожаление о прошлом.
+T> I wish I ___ the answer now. (know) | knew || О настоящем — Past Simple.
+T? I wish my neighbours ___ so much noise. | wouldn't make | won't make | don't make | hadn't make || Раздражение — wouldn't.
+T? Жаль, что я живу далеко. | I wish I didn't live so far. | I wish I don't live so far. | I wish I hadn't lived so far. | I wish I won't live so far. || О настоящем — didn't live.
+#B2|articles_advanced|Articles: Advanced|Артикли: тонкости
+! Без артикля говорят о чём-то вообще: Life is short. С the — о конкретном: the life of a sailor. С географией есть система, которую стоит запомнить.
+- Без артикля: вообще о множественном и неисчисляемом — I love music. Cats are clever.
+- the: реки, моря, океаны, горные цепи, группы островов, страны с Kingdom/States/Republic.
+- Без артикля: озёра, отдельные горы, большинство стран, улицы.
+- the + прилагательное = группа людей: the rich, the unemployed.
+- school/hospital/prison без артикля — по назначению: He is in hospital.
+= Money can't buy happiness. | Счастье не купишь.
+= The money on the table is yours. | Деньги на столе — твои.
+= The Nile is longer than the Volga. | Нил длиннее Волги.
+= She went to prison. / She visited the prison. | Она села в тюрьму. / Она посетила тюрьму.
+? ___ honesty is important. | — | The | A | An || Общее понятие — без артикля.
+? They sailed across ___ Atlantic. | the | — | a | an || Океаны — с the.
+? He climbed ___ Everest. | — | the | an | a || Отдельная гора — без артикля.
+> We should help ___ poor. (артикль) | the || The + прилагательное = группа людей.
+? She lives in ___ Netherlands. | the | — | a | an || The Netherlands — исключение с the.
+T? ___ coffee I bought yesterday is great. | The | — | A | An || Конкретный кофе — the.
+T? He was in ___ hospital for a week after the operation. | — | a | an | that || По назначению (пациент) — без артикля.
+T? ___ Lake Baikal is the deepest lake. | — | The | A | An || Озёра — без артикля.
+T> She plays ___ violin. (артикль) | the || Музыкальные инструменты — the.
+T? ___ dogs are loyal animals. | — | The | A | Any || О собаках вообще — без артикля.
+#B2|linking|Linking and Contrast|Связки: however, despite, whereas
+! Связки делают речь логичной, но у каждой своя конструкция. После despite и because of — существительное или -ing, после although и because — целое предложение.
+- although / even though + предложение; despite / in spite of + существительное или -ing.
+- because + предложение; because of / due to + существительное.
+- However — новое предложение, с запятой.
+- whereas, while — сравнение двух фактов.
+- in order to / so that — цель.
+= Despite the rain, we went out. | Несмотря на дождь, мы вышли.
+= He is rich; however, he isn't happy. | Он богат, однако не счастлив.
+= I'm quiet, whereas my sister is very loud. | Я тихий, тогда как моя сестра шумная.
+= I wrote it down so that I wouldn't forget. | Я записал, чтобы не забыть.
+? ___ being tired, she finished the work. | Despite | Although | However | Because || Перед -ing — despite.
+? The flight was cancelled ___ the storm. | because of | because | although | so that || Перед существительным — because of.
+> ___ though he was ill, he went to work. | Even || Even though — хотя.
+? The food was good. ___, the service was slow. | However | Although | Despite | Whereas || Новое предложение с запятой.
+> In ___ of the cold, they swam in the sea. | spite || In spite of = despite.
+T? He's shy, ___ his brother is very confident. | whereas | despite | due to | in order to || Сравнение — whereas.
+T? She left early ___ catch the train. | in order to | so that | because | due || Цель + глагол — in order to.
+T? The delay was ___ bad weather. | due to | because | although | however || Was due to + существительное.
+T? ___ he had no experience, he got the job. | Although | Despite | In spite of | Due to || Перед предложением — although.
+#C1|inversion|Inversion for Emphasis|Инверсия
+! Если поставить в начало отрицательное или ограничительное выражение, порядок слов становится как в вопросе. Это звучит сильно и официально.
+- Never have I seen… ; Rarely do we…
+- Not only did he lie, but he also… ; No sooner had I… than…
+- Only then did I… ; Only when I arrived did I realise…
+- Under no circumstances should you… ; Little did he know…
+- So tired was she that… ; Hardly had we begun when…
+= Never have I been so happy. | Никогда я не был так счастлив.
+= Not only did she win, but she also broke the record. | Она не только победила, но и побила рекорд.
+= Under no circumstances should you open this door. | Ни при каких обстоятельствах не открывайте эту дверь.
+? Never ___ such a beautiful sunset. | have I seen | I have seen | I saw | did I saw || После never в начале — инверсия.
+? Not only ___ late, but he also forgot the documents. | was he | he was | he did | did he || Инверсия с to be.
+> No sooner had I sat down ___ the phone rang. | than || No sooner … than.
+? Little ___ that he was being watched. | did he know | he knew | he did know | knew he || Инверсия с did.
+> Hardly had we left ___ it began to rain. | when || Hardly … when.
+? Only after the meeting ___ the truth. | did I learn | I learned | I did learn | learned I || Only after … + инверсия.
+T? Rarely ___ such talent. | do we see | we see | we do see | see we || Rarely + инверсия.
+T> Under no circumstances ___ you sign this. (совет: следует) | should || Инверсия с should.
+T? Not until midnight ___ home. | did he get | he got | got he | he did get || Not until + инверсия.
+T? So loud ___ that nobody could hear me. | was the music | the music was | did the music | music was || So + adj + инверсия.
+T? Где ошибка? | Seldom I have heard such nonsense. | Seldom have I heard such nonsense. | I have seldom heard such nonsense. | Never have I heard such nonsense. || После seldom нужна инверсия.
+#C1|cleft|Cleft Sentences|Расщеплённые предложения
+! Cleft-предложения выделяют нужную часть: «именно Том разбил окно», «что мне нужно — так это отдых».
+- It is/was … that/who …: It was Tom who broke it.
+- What I need is a rest.
+- The reason why… is that… ; The thing that… is…
+- All I want is… — «всё, чего я хочу…».
+= It was in Paris that they met. | Именно в Париже они познакомились.
+= What annoys me is his attitude. | Что меня раздражает, так это его отношение.
+= All you have to do is press the button. | Всё, что нужно, — нажать кнопку.
+? ___ my brother who called you. | It was | There was | He was | That || It was … who.
+? ___ I need is a good night's sleep. | What | That | Which | It || What-cleft.
+> It was not until 1990 ___ the wall came down. | that || It was not until … that.
+? ___ I did was ask a simple question. | All | That | It | Which || All I did was…
+> The reason ___ I'm calling is to apologise. | why ; that || The reason why / that.
+T? It's not the price ___ worries me, it's the quality. | that | what | who | it || It's … that.
+T? What he did ___ to call the police. | was | did | is been | has || What he did was…
+T> ___ impressed me most was her courage. | What || What … was.
+T? Именно ты должен извиниться. | It's you who should apologise. | You it should apologise. | There is you should apologise. | What you should apologise. || It's … who.
+#C1|participle_clauses|Participle Clauses|Причастные обороты
+! Причастный оборот заменяет целое придаточное и делает письменную речь плотнее. Подлежащее оборота и главной части должно совпадать.
+- Причина / время: Feeling tired, she went home.
+- Более раннее действие: Having finished work, he left.
+- Пассив: Built in 1800, the house needs repairs.
+- Отрицание: Not knowing what to say, I kept silent.
+= Having read the letter, she burst into tears. | Прочитав письмо, она разрыдалась.
+= Written in haste, the report was full of errors. | Написанный наспех отчёт был полон ошибок.
+= Not wanting to wake him, I left quietly. | Не желая его будить, я тихо ушёл.
+? ___ the exam, he celebrated with friends. | Having passed | Passed | Being pass | To have passed || Более раннее действие — having V3.
+? ___ from a distance, the island looks tiny. | Seen | Seeing | Having seen | To see || Остров видят — пассив: seen.
+> Not ___ the way, we asked a policeman. (know) | knowing || Not + -ing.
+? ___ in a poor family, she understood the value of money. | Having grown up | Grown up by | To grow up | Been growing || Более раннее обстоятельство.
+> ___ by his friends, he applied for the job. (encourage) | Encouraged || Пассив: его ободрили.
+T? В каком предложении ошибка (не то подлежащее)? | Walking home, the rain started. | Walking home, I got wet. | Having eaten, we left. | Seen from above, the city is beautiful. || Дождь не шёл домой: подлежащие не совпадают.
+T> ___ finished the book, she returned it. | Having || Having + V3.
+T? ___ about the delay, passengers became angry. | Not having been told | Not telling | Not to tell | Having not tell || Им не сообщили — пассив перфект.
+T? The man ___ next to her is her lawyer. | sitting | sat down | sits | to sitting || Активное причастие.
+#C1|subjunctive|The Subjunctive|Сослагательное наклонение
+! После слов требования и важности (insist, suggest, recommend, essential) в that-предложении ставят начальную форму глагола для всех лиц: He insisted that she be there.
+- suggest / recommend / demand / insist that + глагол без -s.
+- It is vital / essential / important that he be informed.
+- В британском чаще: that he should be informed.
+- Устойчивое: If need be, God bless you, as it were, long live.
+= I suggest that he see a specialist. | Я предлагаю ему обратиться к специалисту.
+= It is essential that everyone arrive on time. | Крайне важно, чтобы все пришли вовремя.
+= They demanded that she resign. | Они потребовали, чтобы она ушла в отставку.
+? The judge insisted that the witness ___ present. | be | is been | was being | been || Сослагательное: be.
+? I recommend that she ___ early. | leave | leaves | left | leaving || Без -s.
+> It is vital that the patient ___ kept warm. | be ; should be || That + be + V3.
+? They proposed that the meeting ___ postponed. | be | is | was | being || Propose that + be.
+> We demand that he ___ us the truth. (tell) | tell ; should tell || Начальная форма.
+T? It is important that he ___ informed. | be | is being | being | been || Сослагательное наклонение.
+T? She asked that her name ___ mentioned. | not be | is not | not being | wasn't to || Отрицание: not + глагол.
+T? The doctor recommended that he ___ smoking. | stop | stops | stopped to | stopping || Без окончания.
+T> I'll come early if need ___. | be || Устойчивое: if need be.
+#C1|hedging|Hedging and Distancing|Смягчение и осторожность
+! В академической и деловой речи прямые утверждения звучат резко. Их смягчают: It would appear that…, This may suggest…, tend to.
+- seem / appear to: The results appear to support this.
+- tend to — как правило: Men tend to…
+- It could be argued that… ; There is a tendency for…
+- Вежливость: I was wondering if you could… ; I'm afraid…
+- somewhat, relatively, arguably, to some extent.
+= It would seem that we have a problem. | Похоже, у нас проблема.
+= Prices tend to rise in summer. | Летом цены, как правило, растут.
+= I was wondering if you could help me. | Не могли бы вы мне помочь?
+? The data ___ to support the theory. | appear | look like | are appear | is seem || Appear to.
+? Children ___ to learn faster than adults. | tend | are tend | use | trend || Tend to — склонны.
+> It could be ___ that the policy has failed. (argue) | argued || It could be argued.
+? Самая вежливая просьба: | I was wondering if you could send it. | Send it. | You must send it. | I want you to send it. || Past Continuous смягчает.
+> This is true to some ___. (в некоторой степени) | extent ; degree || To some extent.
+T? The plan is ___ risky. (несколько) | somewhat | somewhere | somehow of | some || Somewhat — несколько.
+T? There is ___ evidence to suggest a link. | some | an | many | few || Evidence неисчисляемое.
+T? It ___ appear that the figures are wrong. | would | is | does to | has || It would appear that.
+T> I'm ___ I can't agree with you. (боюсь) | afraid || Вежливый отказ.
+#C2|conditional_inversion|Inverted and Implied Conditionals|Условные без if
+! В формальной речи if убирают и ставят вспомогательный глагол вперёд: Had I known… Условие также можно скрыть в словах but for, otherwise, supposing.
+- Had I known = If I had known.
+- Were she to ask = If she asked. Should you need = If you need.
+- But for your help = Если бы не твоя помощь.
+- provided (that), as long as, on condition that — при условии.
+= Had I known, I would have acted differently. | Знай я об этом, я поступил бы иначе.
+= Should you have any questions, please contact us. | Если возникнут вопросы, свяжитесь с нами.
+= But for the traffic, we would have arrived on time. | Если бы не пробки, мы бы приехали вовремя.
+? ___ I known earlier, I would have come. | Had | If | Have | Would || Инверсия: Had I known.
+? ___ you need assistance, press this button. | Should | Would | Had | Were || Should you need = если понадобится.
+> ___ he to resign, chaos would follow. | Were || Were he to resign.
+? ___ your support, I would have given up. | But for | Unless | Despite of | Without that || But for = если бы не.
+> You may go, ___ that you return by ten. (при условии) | provided ; providing || Provided that.
+T? ___ it not been for her, we would be lost. | Had | If | Were | Should || Had it not been for…
+T? Leave now; ___ you'll miss it. | otherwise | unless | provided | but for || Иначе — otherwise.
+T> ___ I in your position, I would refuse. | Were || Were I = If I were.
+T? Which is the same as "If you should change your mind"? | Should you change your mind | Would you change your mind | Had you changed your mind | Do you change your mind || Инверсия с should.
+#C2|nominalisation|Nominalisation|Номинализация
+! В научном и официальном стиле действия превращают в существительные: «They decided quickly» → «The decision was made quickly». Текст становится плотнее, но злоупотребление делает его тяжёлым.
+- decide → decision; analyse → analysis; fail → failure; refuse → refusal; able → ability.
+- Нужны «слабые» глаголы: make a decision, carry out an analysis, give rise to.
+- Длинная именная группа: the rapid growth of urban populations.
+= The refusal of the offer surprised everyone. | Отказ от предложения всех удивил.
+= An analysis of the data was carried out. | Был проведён анализ данных.
+= His failure to respond led to confusion. | То, что он не ответил, привело к путанице.
+? The committee ___ a decision. | reached | did | had made of | got to || Reach / make a decision.
+? They refused → their ___ | refusal | refusing of | refusement | refusion || Refuse → refusal.
+> The population grew quickly → the rapid ___ of the population. | growth || Grow → growth.
+> We analysed the data → we carried out an ___ of the data. | analysis || Analyse → analysis.
+? The new law ___ rise to protests. | gave | made | did | brought || Give rise to — вызвать.
+T? He failed to appear → His ___ to appear... | failure | failing of | fail | failment || Fail → failure.
+T> The company expanded → the ___ of the company | expansion || Expand → expansion.
+T? A thorough investigation was ___ out. | carried | made | done | taken || Carry out an investigation.
+T? The ___ of the bridge took five years. | construction | constructing it | construct | constructive || Construct → construction.
+#C2|fronting|Fronting, Ellipsis and Substitution|Вынесение вперёд, эллипсис, замена
+! Носители пропускают то, что понятно из контекста, и меняют порядок слов ради акцента. Это делает речь естественной.
+- Эллипсис: (Are you) Coming? — I'd love to (come).
+- Замена: so, not, one, do so — I think so. I hope not.
+- Fronting: That I can't tell you. Strange as it may seem…
+- So do I / Neither do I — «я тоже» / «я тоже нет».
+= Strange as it may seem, I enjoyed it. | Как ни странно, мне понравилось.
+= Will it rain? — I hope not. | Будет дождь? — Надеюсь, нет.
+= I'd like to go, but I don't think I'll be able to. | Я бы хотел пойти, но, думаю, не смогу.
+? I can't swim. — ___ can I. | Neither | So | Either | Nor do || Согласие с отрицанием — Neither.
+? Is he coming? — I'm afraid ___. | not | no | don't | isn't || I'm afraid not.
+> Difficult ___ it may be, we must try. | as ; though || Adj + as it may be.
+? He asked me to leave, and I ___. | did so | made so | did that so | so || Замена: did so.
+> She loves jazz and so ___ I. | do || So do I.
+T? I haven't seen it. — Nor ___ I. | have | do | haven't | did || Повторяем вспомогательный: have.
+T> Try ___ I might, I couldn't open it. | as ; though || Try as I might.
+T? Would you like to join us? — I'd love ___. | to | it | that | so || Эллипсис: to вместо to join.
+T? These shoes are too small. Have you got bigger ___? | ones | one | them | those || Замена множественного — ones.
+#C2|discourse|Discourse Markers and Register|Маркеры речи и регистр
+! На уровне C2 важно не только правильно, но и уместно. Слова-маркеры показывают отношение говорящего и ведут слушателя, а регистр (официальный или разговорный) должен быть единым.
+- Уступка: Granted, … ; Admittedly, … ; That said, …
+- Уточнение: That is to say, … ; In other words, …
+- Возврат к теме: As I was saying; Anyway.
+- Формально: obtain, commence, regarding; нейтрально: get, start, about.
+= The film is long. That said, it's never boring. | Фильм длинный. При этом он ни разу не скучен.
+= Admittedly, I made a mistake. | Признаю, я ошибся.
+= Regarding your request, we regret to inform you… | Относительно вашего запроса, с сожалением сообщаем…
+? The hotel is expensive. ___, the service is superb. | That said | For instance | Thus far | As I was saying || Уступка: при этом.
+? ___, it was partly my fault. | Admittedly | Whereas | Thereby | Lest || Признание.
+? Выберите официальный вариант: | We regret to inform you | Sorry to say | Bad news, guys | Too bad, but || Официальное письмо.
+> In other ___, we have failed. | words || In other words.
+> Speak quietly ___ you wake the baby. (чтобы не) | lest || Lest — чтобы не.
+T? Какой глагол официальнее, чем start? | commence | kick off | get going | begin with it || Commence — официальный.
+T? He resigned, ___ ending a long career. | thereby | whereby that | therefore of | although || Thereby + -ing.
+T? "Granted" в начале предложения означает: | допустим, согласен | подаренный | срочно | наконец || Уступка собеседнику.
+T> That is to ___, we need more time. | say || То есть — that is to say.

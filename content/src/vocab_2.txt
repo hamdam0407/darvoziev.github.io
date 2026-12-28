@@ -1,0 +1,220 @@
+@B1|Работа и карьера
+experience|n|опыт|She has ten years of experience.|У неё десять лет опыта.|background|inexperience
+salary|n|зарплата|The salary is quite low.|Зарплата довольно низкая.|pay|
+employer|n|работодатель|My employer pays for the course.|Мой работодатель оплачивает курс.|boss|employee
+employee|n|сотрудник|The company has 200 employees.|В компании 200 сотрудников.|worker|employer
+interview|n|собеседование; интервью|I have a job interview tomorrow.|Завтра у меня собеседование.||
+apply|v|подавать заявление; применять|He applied for a job in Berlin.|Он подал заявку на работу в Берлине.||
+skill|n|навык|Cooking is a useful skill.|Умение готовить — полезный навык.|ability|
+colleague|n|коллега|My colleagues are very friendly.|Мои коллеги очень дружелюбные.|co-worker|
+deadline|n|крайний срок|The deadline is on Friday.|Крайний срок — пятница.||
+responsible|adj|ответственный|She is responsible for sales.|Она отвечает за продажи.|reliable|irresponsible
+manage|v|управлять; справляться|He managed to finish on time.|Ему удалось закончить вовремя.|cope|fail
+improve|v|улучшать|I want to improve my English.|Я хочу улучшить свой английский.|enhance|worsen
+succeed|v|добиться успеха|If you work hard, you will succeed.|Если будешь усердно работать, добьёшься успеха.|achieve|fail
+quit|v|увольняться; бросать|She quit her job last month.|В прошлом месяце она уволилась.|leave|join
+@B1|Общество и мнение
+opinion|n|мнение|In my opinion, it's a bad idea.|По моему мнению, это плохая идея.|view|
+reason|n|причина|What is the reason for the delay?|В чём причина задержки?|cause|
+advantage|n|преимущество|One advantage is the low price.|Одно из преимуществ — низкая цена.|benefit|disadvantage
+argue|v|спорить; утверждать|They argue about money all the time.|Они постоянно спорят из-за денег.|quarrel|agree
+suggest|v|предлагать|I suggest going by train.|Я предлагаю поехать на поезде.|propose|
+believe|v|верить; полагать|I don't believe this story.|Я не верю этой истории.|think|doubt
+support|v|поддерживать|My family supports me.|Моя семья меня поддерживает.|back|oppose
+government|n|правительство|The government raised taxes.|Правительство повысило налоги.|authorities|
+law|n|закон|Everyone must obey the law.|Все должны соблюдать закон.|rule|
+crime|n|преступление|Crime has fallen this year.|В этом году преступность снизилась.|offence|
+society|n|общество|Modern society depends on technology.|Современное общество зависит от технологий.|community|
+education|n|образование|Education should be free.|Образование должно быть бесплатным.|schooling|
+influence|v|влиять|Friends influence our choices.|Друзья влияют на наш выбор.|affect|
+allow|v|позволять|Smoking is not allowed here.|Здесь не разрешается курить.|permit|forbid
+@B1|Характер и отношения
+confident|adj|уверенный|She sounds confident on the phone.|По телефону она звучит уверенно.|sure|insecure
+honest|adj|честный|To be honest, I didn't like it.|Честно говоря, мне не понравилось.|truthful|dishonest
+patient|adj|терпеливый|A good teacher is patient.|Хороший учитель терпелив.|tolerant|impatient
+lazy|adj|ленивый|I feel lazy on Sundays.|По воскресеньям мне лень.|idle|hard-working
+generous|adj|щедрый|My uncle is very generous.|Мой дядя очень щедрый.|giving|mean
+stubborn|adj|упрямый|He is too stubborn to say sorry.|Он слишком упрям, чтобы извиниться.|obstinate|flexible
+trust|v|доверять|You can trust me.|Ты можешь мне доверять.|rely on|distrust
+relationship|n|отношения|They have a close relationship.|У них близкие отношения.|bond|
+behave|v|вести себя|The children behaved well.|Дети хорошо себя вели.|act|
+apologise|v|извиняться|He apologised for being late.|Он извинился за опоздание.||
+complain|v|жаловаться|She complained about the noise.|Она пожаловалась на шум.|moan|praise
+share|v|делиться|We share a room.|Мы живём в одной комнате.|split|
+embarrassed|adj|смущённый|I was embarrassed by my mistake.|Мне было неловко из-за ошибки.|ashamed|proud
+proud|adj|гордый|We are proud of our son.|Мы гордимся своим сыном.||ashamed
+@B1|Технологии и среда
+device|n|устройство|This device measures temperature.|Это устройство измеряет температуру.|gadget|
+develop|v|развивать; разрабатывать|They are developing a new app.|Они разрабатывают новое приложение.|create|
+download|v|скачивать|You can download the file for free.|Файл можно скачать бесплатно.||upload
+environment|n|окружающая среда|We must protect the environment.|Мы должны защищать окружающую среду.|nature|
+pollution|n|загрязнение|Air pollution is a serious problem.|Загрязнение воздуха — серьёзная проблема.|contamination|
+waste|v|тратить впустую|Don't waste your time.|Не трать время впустую.|squander|save
+save|v|сохранять; экономить; спасать|We are saving money for a car.|Мы копим деньги на машину.|keep|waste
+protect|v|защищать|Sunscreen protects your skin.|Солнцезащитный крем защищает кожу.|defend|harm
+damage|n|ущерб|The storm caused serious damage.|Буря нанесла серьёзный ущерб.|harm|
+increase|v|увеличивать(ся)|Prices increased by five percent.|Цены выросли на пять процентов.|rise|decrease
+reduce|v|сокращать|We need to reduce costs.|Нам нужно сократить расходы.|cut|increase
+solve|v|решать (проблему)|She solved the problem quickly.|Она быстро решила проблему.|resolve|
+discover|v|обнаруживать|Scientists discovered a new planet.|Учёные открыли новую планету.|find|
+@B1|События и действия
+happen|v|происходить|What happened last night?|Что случилось вчера вечером?|occur|
+expect|v|ожидать|I didn't expect to see you here.|Я не ожидал увидеть тебя здесь.|anticipate|
+avoid|v|избегать|Try to avoid sugar.|Старайтесь избегать сахара.|escape|face
+prefer|v|предпочитать|I prefer tea to coffee.|Я предпочитаю чай кофе.|favour|
+realise|v|осознавать|I realised that I was wrong.|Я понял, что ошибался.|understand|
+notice|v|замечать|Did you notice her new haircut?|Ты заметил её новую стрижку?|spot|ignore
+prevent|v|предотвращать|Washing hands prevents illness.|Мытьё рук предотвращает болезни.|stop|cause
+offer|v|предлагать (что-то)|They offered me a job.|Мне предложили работу.|propose|refuse
+refuse|v|отказываться|He refused to answer.|Он отказался отвечать.|decline|accept
+accept|v|принимать|She accepted the invitation.|Она приняла приглашение.|receive|refuse
+compare|v|сравнивать|Compare the two pictures.|Сравните две картинки.|contrast|
+achieve|v|достигать|You can achieve your goals.|Ты можешь достичь своих целей.|reach|fail
+although|conj|хотя|Although it was late, we stayed.|Хотя было поздно, мы остались.|though|
+instead|adv|вместо этого|Let's walk instead.|Давай вместо этого пройдёмся.|rather|
+recently|adv|недавно, в последнее время|I have been busy recently.|В последнее время я был занят.|lately|
+eventually|adv|в конце концов|Eventually, we found the hotel.|В конце концов мы нашли гостиницу.|finally|
+look forward to|phr|ждать с нетерпением|I look forward to meeting you.|С нетерпением жду встречи с вами.|anticipate|
+give up|phr|сдаваться; бросать|Never give up on your dreams.|Никогда не отказывайся от мечты.|quit|continue
+find out|phr|узнавать, выяснять|I found out the truth yesterday.|Вчера я узнал правду.|discover|
+get on with|phr|ладить с|I get on with my colleagues.|Я лажу с коллегами.||
+@B2|Мышление и аргументы
+assume|v|предполагать|I assume you have read the report.|Полагаю, вы прочитали отчёт.|suppose|
+claim|v|утверждать|He claims to know the president.|Он утверждает, что знаком с президентом.|assert|deny
+evidence|n|доказательства|There is no evidence against him.|Против него нет доказательств.|proof|
+conclude|v|делать вывод|The study concluded that sleep is vital.|Исследование пришло к выводу, что сон жизненно важен.|infer|
+considerable|adj|значительный|It took a considerable amount of time.|Это заняло значительное время.|substantial|minor
+contradict|v|противоречить|His words contradict the facts.|Его слова противоречат фактам.|oppose|confirm
+convince|v|убеждать|She convinced me to stay.|Она убедила меня остаться.|persuade|dissuade
+relevant|adj|относящийся к делу|That is not relevant to our discussion.|Это не относится к нашему обсуждению.|pertinent|irrelevant
+estimate|v|оценивать приблизительно|Experts estimate the cost at two million.|Эксперты оценивают стоимость в два миллиона.|calculate|
+perspective|n|точка зрения; перспектива|Try to see it from my perspective.|Попробуй взглянуть с моей точки зрения.|viewpoint|
+bias|n|предвзятость|The article shows a clear bias.|В статье видна явная предвзятость.|prejudice|objectivity
+emphasise|v|подчёркивать|The report emphasises safety.|В отчёте подчёркивается безопасность.|stress|downplay
+acknowledge|v|признавать|He acknowledged his mistake.|Он признал свою ошибку.|admit|deny
+@B2|Экономика и бизнес
+investment|n|инвестиция|Education is a good investment.|Образование — хорошая инвестиция.||
+revenue|n|выручка|The company's revenue doubled.|Выручка компании удвоилась.|income|expenditure
+demand|n|спрос; требование|There is a high demand for engineers.|На инженеров высокий спрос.|need|supply
+negotiate|v|вести переговоры|They negotiated a better price.|Они договорились о лучшей цене.|bargain|
+launch|v|запускать|The firm launched a new product.|Фирма запустила новый продукт.|introduce|withdraw
+competitive|adj|конкурентный|The market is very competitive.|Рынок очень конкурентный.|cut-throat|
+expand|v|расширять(ся)|The business expanded into Asia.|Бизнес расширился в Азию.|grow|shrink
+debt|n|долг|He is still paying off his debts.|Он всё ещё выплачивает долги.|liability|
+afford|v|позволить себе|We can't afford a new car.|Мы не можем позволить себе новую машину.||
+recruit|v|нанимать, вербовать|They are recruiting new staff.|Они набирают новых сотрудников.|hire|dismiss
+efficient|adj|эффективный|Trains are an efficient way to travel.|Поезда — эффективный способ передвижения.|effective|inefficient
+consumer|n|потребитель|Consumers want lower prices.|Потребители хотят более низких цен.|customer|producer
+@B2|Общество и проблемы
+controversial|adj|спорный|It is a controversial decision.|Это спорное решение.|disputed|
+consequence|n|последствие|Every action has consequences.|У каждого действия есть последствия.|result|cause
+poverty|n|бедность|Millions of people live in poverty.|Миллионы людей живут в бедности.|hardship|wealth
+inequality|n|неравенство|Inequality is growing in many countries.|Во многих странах растёт неравенство.|disparity|equality
+awareness|n|осведомлённость|The campaign raised public awareness.|Кампания повысила осведомлённость общества.|consciousness|ignorance
+sustainable|adj|устойчивый, экологичный|We need sustainable energy.|Нам нужна экологичная энергия.|renewable|unsustainable
+threat|n|угроза|Climate change is a global threat.|Изменение климата — глобальная угроза.|danger|
+restrict|v|ограничивать|The law restricts advertising.|Закон ограничивает рекламу.|limit|allow
+impact|n|воздействие|Social media has a huge impact on teenagers.|Соцсети сильно влияют на подростков.|effect|
+witness|n|свидетель|A witness saw the accident.|Свидетель видел аварию.|observer|
+justice|n|справедливость; правосудие|They are fighting for justice.|Они борются за справедливость.|fairness|injustice
+contribute|v|вносить вклад|Everyone contributed to the project.|Каждый внёс вклад в проект.||
+@B2|Чувства и состояния
+reluctant|adj|неохотный|She was reluctant to speak.|Она не хотела говорить.|unwilling|eager
+overwhelmed|adj|перегруженный, подавленный|I feel overwhelmed with work.|Я завален работой.|swamped|
+curious|adj|любопытный|Children are naturally curious.|Дети от природы любопытны.|inquisitive|indifferent
+frustrated|adj|раздосадованный|He was frustrated by the delay.|Его раздосадовала задержка.|annoyed|satisfied
+relieved|adj|испытывающий облегчение|I was relieved to hear your voice.|Я с облегчением услышал твой голос.|reassured|worried
+ambitious|adj|амбициозный|She is young and ambitious.|Она молода и амбициозна.|driven|
+sensible|adj|благоразумный|That was a sensible decision.|Это было разумное решение.|reasonable|foolish
+sensitive|adj|чувствительный|He is sensitive to criticism.|Он чувствителен к критике.|touchy|insensitive
+regret|v|сожалеть|I regret selling my old car.|Я жалею, что продал старую машину.|lament|
+hesitate|v|колебаться|Don't hesitate to ask questions.|Не стесняйтесь задавать вопросы.|pause|
+@B2|Фразовые глаголы и связки
+come up with|phr|придумать|She came up with a brilliant idea.|Она придумала блестящую идею.|devise|
+put off|phr|откладывать|Don't put off your homework.|Не откладывай домашнюю работу.|postpone|
+turn down|phr|отклонять; убавлять|He turned down the job offer.|Он отклонил предложение о работе.|reject|accept
+carry out|phr|выполнять, проводить|They carried out an experiment.|Они провели эксперимент.|conduct|
+run out of|phr|израсходовать|We have run out of milk.|У нас закончилось молоко.|exhaust|
+deal with|phr|справляться, иметь дело|How do you deal with stress?|Как вы справляетесь со стрессом?|handle|ignore
+point out|phr|указывать, отмечать|She pointed out several mistakes.|Она указала на несколько ошибок.|indicate|
+take for granted|phr|принимать как должное|We take clean water for granted.|Мы принимаем чистую воду как должное.||appreciate
+despite|prep|несмотря на|Despite the cold, we went out.|Несмотря на холод, мы вышли.|in spite of|because of
+furthermore|adv|более того|It is cheap; furthermore, it is healthy.|Это дёшево; более того, это полезно.|moreover|
+whereas|conj|тогда как|I like tea, whereas he likes coffee.|Я люблю чай, тогда как он — кофе.|while|
+nevertheless|adv|тем не менее|It was hard; nevertheless, we won.|Было тяжело; тем не менее мы победили.|nonetheless|
+@C1|Анализ и абстракции
+ambiguous|adj|двусмысленный|The contract is ambiguous on this point.|В этом пункте договор двусмыслен.|unclear|clear
+comprehensive|adj|всеобъемлющий|It is a comprehensive guide to the city.|Это исчерпывающий путеводитель по городу.|thorough|partial
+inevitable|adj|неизбежный|Change is inevitable.|Перемены неизбежны.|unavoidable|avoidable
+notion|n|понятие, представление|I reject the notion that money is everything.|Я не согласен с представлением, что деньги — это всё.|concept|
+underlying|adj|лежащий в основе|We must address the underlying causes.|Мы должны устранить глубинные причины.|fundamental|superficial
+coherent|adj|связный, логичный|He gave a coherent explanation.|Он дал связное объяснение.|logical|incoherent
+profound|adj|глубокий|The book had a profound effect on me.|Книга глубоко на меня повлияла.|deep|superficial
+subtle|adj|тонкий, едва уловимый|There is a subtle difference in meaning.|Есть тонкая разница в значении.|delicate|obvious
+plausible|adj|правдоподобный|Her story sounds plausible.|Её история звучит правдоподобно.|credible|implausible
+implication|n|следствие; скрытый смысл|Consider the implications of this policy.|Подумайте о последствиях этой политики.|consequence|
+distinguish|v|различать|It is hard to distinguish fact from fiction.|Трудно отличить факт от вымысла.|differentiate|confuse
+undermine|v|подрывать|Constant criticism undermines confidence.|Постоянная критика подрывает уверенность.|weaken|strengthen
+scrutiny|n|тщательная проверка|The plan did not survive close scrutiny.|План не выдержал тщательной проверки.|examination|
+@C1|Действия и процессы
+advocate|v|выступать за|She advocates free education.|Она выступает за бесплатное образование.|support|oppose
+alleviate|v|облегчать|This drug alleviates pain.|Это лекарство облегчает боль.|ease|aggravate
+exacerbate|v|усугублять|The drought exacerbated the crisis.|Засуха усугубила кризис.|worsen|alleviate
+facilitate|v|способствовать|Technology facilitates communication.|Технологии облегчают общение.|enable|hinder
+hinder|v|препятствовать|Bad weather hindered the rescue.|Плохая погода мешала спасению.|impede|facilitate
+allocate|v|выделять, распределять|They allocated funds to research.|Они выделили средства на исследования.|assign|
+comply|v|соблюдать, подчиняться|All firms must comply with the rules.|Все фирмы обязаны соблюдать правила.|obey|violate
+deteriorate|v|ухудшаться|His health deteriorated rapidly.|Его здоровье быстро ухудшалось.|decline|improve
+encompass|v|охватывать|The course encompasses several topics.|Курс охватывает несколько тем.|include|exclude
+foster|v|взращивать, поощрять|Good schools foster creativity.|Хорошие школы развивают творчество.|encourage|discourage
+mitigate|v|смягчать|Trees mitigate the effects of heat.|Деревья смягчают воздействие жары.|lessen|aggravate
+reconcile|v|примирять, согласовывать|It is hard to reconcile work and family.|Трудно совместить работу и семью.|harmonise|
+@C1|Люди и оценки
+articulate|adj|ясно выражающий мысли|She is an articulate speaker.|Она ясно излагает мысли.|eloquent|inarticulate
+diligent|adj|усердный|He is a diligent student.|Он усердный студент.|hard-working|lazy
+resilient|adj|стойкий|Children are surprisingly resilient.|Дети удивительно стойки.|tough|fragile
+meticulous|adj|скрупулёзный|He keeps meticulous records.|Он ведёт скрупулёзные записи.|careful|careless
+versatile|adj|разносторонний|She is a versatile actress.|Она разноплановая актриса.|adaptable|limited
+detrimental|adj|вредный|Stress is detrimental to health.|Стресс вреден для здоровья.|harmful|beneficial
+feasible|adj|осуществимый|Is this plan feasible?|Осуществим ли этот план?|viable|impractical
+tedious|adj|утомительный, нудный|Data entry is tedious work.|Ввод данных — нудная работа.|boring|exciting
+unprecedented|adj|беспрецедентный|The city saw unprecedented growth.|Город пережил беспрецедентный рост.|unparalleled|common
+vulnerable|adj|уязвимый|Old people are vulnerable to flu.|Пожилые люди уязвимы для гриппа.|defenceless|invulnerable
+@C1|Идиомы и выражения
+bear in mind|phr|иметь в виду|Bear in mind that shops close early.|Имейте в виду, что магазины рано закрываются.|remember|forget
+a blessing in disguise|phr|нет худа без добра|Losing that job was a blessing in disguise.|Потеря той работы обернулась благом.||
+get the hang of|phr|освоиться, наловчиться|You'll soon get the hang of it.|Ты скоро освоишься.|master|
+on the verge of|phr|на грани|She was on the verge of tears.|Она была на грани слёз.|close to|
+play it by ear|phr|действовать по обстановке|Let's play it by ear.|Давай по обстоятельствам.|improvise|plan
+cut corners|phr|халтурить, экономить на качестве|Never cut corners on safety.|Никогда не экономьте на безопасности.|skimp|
+@C2|Точность и стиль
+ubiquitous|adj|вездесущий|Smartphones are ubiquitous today.|Смартфоны сегодня повсюду.|omnipresent|rare
+ephemeral|adj|мимолётный|Fame can be ephemeral.|Слава бывает мимолётной.|fleeting|permanent
+pragmatic|adj|прагматичный|We need a pragmatic approach.|Нам нужен прагматичный подход.|practical|idealistic
+intricate|adj|замысловатый|The watch has an intricate mechanism.|У часов сложный механизм.|complex|simple
+candid|adj|откровенный|Thank you for your candid answer.|Спасибо за откровенный ответ.|frank|evasive
+tenuous|adj|слабый, шаткий|The link between them is tenuous.|Связь между ними слабая.|weak|strong
+poignant|adj|трогательный, щемящий|It was a poignant farewell.|Это было трогательное прощание.|touching|
+quintessential|adj|самый типичный|It is the quintessential English village.|Это образцовая английская деревня.|archetypal|
+spurious|adj|ложный, мнимый|He made spurious claims about his past.|Он делал ложные заявления о своём прошлом.|bogus|genuine
+nuance|n|нюанс|Translation often loses nuance.|При переводе часто теряются нюансы.|subtlety|
+paradox|n|парадокс|It is a paradox that we work more and achieve less.|Парадокс: мы больше работаем и меньше достигаем.|contradiction|
+dichotomy|n|дихотомия|This is a false dichotomy.|Это ложная дихотомия.|division|
+@C2|Действия и отношения
+circumvent|v|обходить (правило)|They tried to circumvent the law.|Они пытались обойти закон.|bypass|obey
+corroborate|v|подтверждать|Two witnesses corroborated his story.|Два свидетеля подтвердили его рассказ.|confirm|refute
+epitomise|v|воплощать|She epitomises modern elegance.|Она воплощает современную элегантность.|embody|
+exonerate|v|оправдывать|The evidence exonerated him.|Доказательства оправдали его.|acquit|convict
+galvanise|v|побуждать к действию|The speech galvanised the crowd.|Речь воодушевила толпу.|spur|
+relinquish|v|отказываться, уступать|He relinquished control of the firm.|Он отказался от управления фирмой.|give up|retain
+scrupulous|adj|щепетильный, добросовестный|She is scrupulous about details.|Она щепетильна в деталях.|conscientious|unscrupulous
+vindicate|v|доказать правоту|History vindicated her decision.|История доказала правоту её решения.|justify|
+disparage|v|принижать|Do not disparage other people's work.|Не принижайте чужую работу.|belittle|praise
+elucidate|v|разъяснять|Could you elucidate your last point?|Не могли бы вы разъяснить последний тезис?|clarify|obscure
+@C2|Идиомы
+the tip of the iceberg|phr|верхушка айсберга|These cases are just the tip of the iceberg.|Эти случаи — лишь верхушка айсберга.||
+throw in the towel|phr|сдаться|Don't throw in the towel yet.|Пока не сдавайся.|give up|persevere
+a double-edged sword|phr|палка о двух концах|Fame is a double-edged sword.|Слава — палка о двух концах.||
+sit on the fence|phr|занимать выжидательную позицию|You can't sit on the fence forever.|Нельзя вечно отсиживаться в стороне.|dither|commit
+take with a grain of salt|phr|относиться скептически|Take his stories with a grain of salt.|Относись к его рассказам скептически.|doubt|
+leave no stone unturned|phr|испробовать всё возможное|The police left no stone unturned.|Полиция сделала всё возможное.||

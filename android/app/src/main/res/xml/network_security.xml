@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Домашний сервер работает по HTTP внутри локальной сети, поэтому открытый трафик разрешён.
+     Приложение обращается только к адресу, который пользователь ввёл сам. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

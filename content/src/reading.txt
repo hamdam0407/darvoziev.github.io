@@ -1,0 +1,309 @@
+#A0|r_a0_1|Образовательный текст|My Family|Моя семья
+Hello! My name is Tom. I am ten. This is my family. My mother is a teacher. My father is a driver. I have one sister. Her name is Lucy. She is five. We have a cat. The cat is black and white. I love my family.
+~a driver = водитель
+~black and white = чёрно-белый
+? How old is Tom? | Ten | Five | Two || В тексте: I am ten.
+? What is his father's job? | A driver | A teacher | A doctor || My father is a driver.
+? Who is Lucy? | Tom's sister | Tom's mother | Tom's cat || I have one sister. Her name is Lucy.
+? What colour is the cat? | Black and white | Red | Black || The cat is black and white.
+#A0|r_a0_2|Короткая история|My Room|Моя комната
+This is my room. It is small but nice. The bed is near the window. The table is near the door. My books are on the table. My bag is under the chair. It is red. I like my room.
+~near = рядом с
+~under = под
+? Where is the bed? | Near the window | Near the door | Under the table || The bed is near the window.
+? Where are the books? | On the table | On the bed | In the bag || My books are on the table.
+? What is red? | The bag | The chair | The book || My bag... It is red.
+? The room is... | small | big | old || It is small but nice.
+#A0|r_a0_3|Диалог|In the Café|В кафе
+— Hello! 
+— Hello! A coffee, please.
+— With milk?
+— No, thank you. And one apple, please.
+— Here you are. Three dollars.
+— Thank you! Goodbye!
+~Here you are = Вот, пожалуйста (когда что-то дают)
+? What does the customer drink? | Coffee | Tea | Milk || A coffee, please.
+? Is there milk in the coffee? | No | Yes | We don't know || With milk? — No, thank you.
+? What does the customer eat? | An apple | Bread | An egg || And one apple, please.
+? How much is it? | Three dollars | Two dollars | Ten dollars || Three dollars.
+#A1|r_a1_1|Короткая история|Anna's Day|День Анны
+Anna is a nurse. She lives in a small flat near the hospital. She gets up at six o'clock every morning. She has a quick breakfast, usually bread and tea, and then she walks to work.
+Anna works from seven to three. She likes her job, but she is often tired. After work she goes to the supermarket and buys food for dinner. In the evening she doesn't watch TV. She reads books or calls her mother. She goes to bed early, at ten.
+At the weekend Anna doesn't work. She meets her friends and they go to the park or to the cinema.
+~gets up = встаёт (с постели)
+~a quick breakfast = быстрый завтрак
+~at the weekend = в выходные
+? How does Anna go to work? | On foot | By bus | By car || She walks to work — идёт пешком.
+? When does she finish work? | At three | At seven | At ten || Works from seven to three.
+? What does she do in the evening? | Reads or calls her mother | Watches TV | Goes to the cinema || She reads books or calls her mother.
+? Why can she walk to work? | She lives near the hospital | She has no car | She likes sport || Квартира рядом с больницей.
+#A1|r_a1_2|Письмо|A Letter from London|Письмо из Лондона
+Hi Marco!
+I am in London now. I am staying with a family in a big house. They are very friendly. There are two children, Sam and Lily. They have got a big brown dog.
+In the morning I study English at a school. There are ten students in my class. They are from different countries. In the afternoon we visit museums and parks. The weather isn't very good. It rains a lot, but I have got an umbrella!
+The food is OK, but I miss your pizza.
+See you soon,
+Pedro
+~I miss your pizza = я скучаю по твоей пицце
+~It rains a lot = часто идёт дождь
+~See you soon = до скорой встречи
+? Where is Pedro living in London? | With a family | In a hotel | At the school || Staying with a family.
+? When does he have lessons? | In the morning | In the afternoon | In the evening || In the morning I study English.
+? What is the weather like? | Rainy | Hot | Snowy || It rains a lot.
+? What does Pedro miss? | Marco's pizza | His dog | His school || I miss your pizza.
+#A1|r_a1_3|Объявление|Room for Rent|Сдаётся комната
+ROOM FOR RENT. There is a nice room in our flat near the university. The room has got a bed, a table and a big window. There is a kitchen, but there isn't a washing machine. The room is 300 dollars a month. We are two students, Kate and Olga. We don't smoke, and we don't have pets. The room is free from the first of September. Please call Kate after 6 p.m.
+~for rent = сдаётся в аренду
+~pets = домашние животные
+~a washing machine = стиральная машина
+? What is there NOT in the flat? | A washing machine | A kitchen | A big window || There isn't a washing machine.
+? How much is the room? | $300 a month | $300 a week | $600 a month || 300 dollars a month.
+? When can you call? | At 7 p.m. | At 9 a.m. | At 2 p.m. || After 6 p.m. — после шести вечера.
+? Who lives in the flat? | Two students | A family | One teacher || We are two students.
+#A1|r_a1_4|Образовательный текст|Penguins|Пингвины
+Penguins are birds, but they can't fly. They can swim very well. Most penguins live in the south of the world, in cold places. They eat fish. A penguin has a black back and a white front. Penguins live in big groups. The emperor penguin is the biggest. It can be 120 centimetres tall. The mother gives the father one egg. The father keeps the egg warm on his feet for two months. He doesn't eat in this time!
+~keeps the egg warm = держит яйцо в тепле
+~the biggest = самый большой
+? What can't penguins do? | Fly | Swim | Live in groups || They can't fly.
+? What do they eat? | Fish | Eggs | Birds || They eat fish.
+? Who keeps the egg warm? | The father | The mother | The group || The father keeps the egg warm.
+? What does the father do for two months? | He doesn't eat | He swims | He sleeps in the snow || He doesn't eat in this time.
+#A2|r_a2_1|Рассказ|The Lost Wallet|Потерянный кошелёк
+Last Tuesday, David was waiting for a bus when he saw a wallet on the ground. He picked it up and looked inside. There was a lot of money, about four hundred pounds, but there was no phone number. There was only a photo of a little girl and a library card with a name: Helen Brooks.
+David didn't know what to do. He was a student and he didn't have much money himself. But he went to the library and showed the card. The librarian called Helen, and twenty minutes later she ran through the door. She was almost crying.
+"It isn't the money," she said. "That is the only photo of my daughter when she was three. We lost all the others in a fire."
+She wanted to give David fifty pounds, but he said no. So she bought him a coffee, and they talked for an hour. A month later Helen offered David a job in her bookshop. He still works there today.
+~picked it up = поднял его
+~didn't have much money himself = у него самого было мало денег
+~almost crying = чуть не плакала
+? Where did David find the wallet? | At a bus stop | In a library | In a bookshop || Waiting for a bus — на остановке.
+? How did he find Helen? | Through the library | He phoned her | Through the police || Library card → библиотекарь позвонил.
+? Why was the wallet so important to Helen? | Because of the photo | Because of the money | Because of the library card || It isn't the money… the only photo.
+? What did David get in the end? | A job | Four hundred pounds | A new wallet || Helen offered David a job.
+#A2|r_a2_2|Новость|A Town without Cars|Город без машин
+The small town of Riverton has started an interesting experiment. For one month, nobody can drive a car in the town centre. People can walk, cycle or take a free electric bus.
+At first many shop owners were angry. They thought that customers would not come. But after two weeks the results are surprising. The number of visitors has gone up by twenty per cent, and the cafés have put more tables outside. "I can hear birds in the street now," says Maria Lopez, who has a flower shop.
+Not everyone is happy. Some older people say that the bus stops are too far from their homes. The mayor has promised to add three new stops. In June, the people of Riverton will vote. If more than half say yes, the centre will stay car-free for ever.
+~has gone up by = увеличилось на
+~car-free = без машин
+~for ever = навсегда
+? How long is the experiment? | One month | Two weeks | One year || For one month.
+? What happened to the number of visitors? | It increased | It fell | It didn't change || Has gone up by twenty per cent.
+? What problem do some older people have? | The bus stops are too far | The bus is expensive | The birds are noisy || Bus stops are too far from their homes.
+? Who will decide what happens next? | The people of the town | The mayor alone | The shop owners || The people of Riverton will vote.
+#A2|r_a2_3|Статья|Sleep Better|Спите лучше
+Do you feel tired every morning? You are not alone. Many people sleep less than seven hours a night. Here are some simple ideas that can help.
+First, go to bed at the same time every day, even at the weekend. Your body likes a regular timetable. Second, don't use your phone in bed. The blue light tells your brain that it is still day. You should put your phone in another room and read a paper book instead.
+You should also be careful with coffee. If you drink it after lunch, you may still feel it at midnight. Finally, keep your bedroom cool and dark. Most people sleep best when the temperature is about eighteen degrees.
+If you can't fall asleep after twenty minutes, don't stay in bed. Get up, do something quiet and go back when you feel sleepy.
+~at the same time = в одно и то же время
+~fall asleep = засыпать
+~instead = вместо этого
+? Why is the phone bad before sleep? | Its light makes the brain think it's day | It is noisy | It is expensive || Blue light tells your brain that it is still day.
+? When is it OK to drink coffee? | Before lunch | After dinner | At midnight || After lunch — уже поздно.
+? What should the bedroom be like? | Cool and dark | Warm and light | Warm and dark || Cool and dark.
+? What should you do if you can't sleep? | Get up and do something quiet | Stay in bed | Watch TV in bed || Get up, do something quiet.
+#A2|r_a2_4|Диалог|At the Doctor's|У врача
+Doctor: Good morning. What's the matter?
+Mr Hill: I've had a bad cough for a week, and I feel very tired.
+Doctor: Do you have a temperature?
+Mr Hill: I did at the weekend, but not now.
+Doctor: Let me listen to your chest. Hmm. It isn't serious. You have a bad cold, that's all. Do you smoke?
+Mr Hill: I stopped two years ago.
+Doctor: Excellent. You should rest and drink a lot of water. You don't need any strong medicine.
+Mr Hill: Can I go to work?
+Doctor: What do you do?
+Mr Hill: I'm a cook.
+Doctor: Then you mustn't work this week. You could make other people ill. Come back on Friday if you don't feel better.
+~What's the matter? = Что случилось?
+~have a temperature = иметь повышенную температуру
+~a bad cold = сильная простуда
+? How long has Mr Hill had a cough? | A week | A weekend | Two years || For a week.
+? Does he smoke now? | No, he stopped | Yes, a lot | Only at weekends || I stopped two years ago.
+? Why can't he go to work? | He works with food | He has a temperature | He is too old || Он повар и может заразить людей.
+? What does the doctor tell him to do? | Rest and drink water | Take strong medicine | Go to hospital || Rest and drink a lot of water.
+#B1|r_b1_1|Статья|Learning a Language after Forty|Учить язык после сорока
+Many adults believe that only children can learn a new language well. "I'm too old for this," they say, and they give up before they have even started. But scientists who study the brain have found that this is only partly true.
+It is a fact that children usually develop better pronunciation. If you start learning before the age of ten, you will probably sound like a native speaker. However, adults have other advantages. They understand grammar rules more quickly, they already know how to study, and they have a clear reason for learning. In one study, adults who had thirty hours of lessons learned more than children who had had the same number of hours.
+So why do so many adults fail? The main reason isn't age but time and fear. A child doesn't mind making a hundred mistakes a day. An adult is often embarrassed after the first one. People who succeed are usually those who practise a little every day and who aren't afraid of looking silly.
+Rosa Bianchi started learning Russian when she was sixty-two because her grandson had been born in Moscow. "I make mistakes all the time," she laughs, "but he corrects me. He's a very strict teacher."
+~give up = сдаваться
+~only partly true = верно лишь отчасти
+~doesn't mind making mistakes = не боится ошибаться
+~looking silly = выглядеть глупо
+? What do children do better than adults? | Pronounce | Understand rules | Study regularly || Children develop better pronunciation.
+? What did the study show? | Adults learned more in the same time | Children always win | Age doesn't matter for pronunciation || При равных часах взрослые выучили больше.
+? According to the text, adults fail mainly because of... | lack of time and fear of mistakes | their age | bad teachers || Time and fear.
+? Why did Rosa start learning Russian? | To talk to her grandson | For her job | To live in Moscow || Her grandson had been born in Moscow.
+#B1|r_b1_2|Рассказ|The Wrong Train|Не тот поезд
+Emma had been planning this interview for weeks. She had ironed her best shirt, printed three copies of her CV and gone to bed at nine. Nothing could go wrong.
+At the station she jumped onto the train just as the doors were closing. She found a seat, took out her notes and started reading. It was only forty minutes later, when she looked up and saw the sea, that she realised her mistake. The interview was in Cambridge. There is no sea in Cambridge.
+"Excuse me," she asked the old man opposite her, "where is this train going?"
+"Brighton," he said. "It's non-stop, I'm afraid."
+Emma laughed because otherwise she would have cried. She told the man the whole story. He listened carefully, asked a lot of questions about her work, and at the end he gave her a card. It said: Peter Marsh, Director, Marsh Publishing.
+"We are looking for an editor," he said. "I like people who can laugh when things go wrong. Are you free this afternoon? Our office is five minutes from the beach."
+~just as = как раз когда
+~non-stop = без остановок
+~otherwise = иначе
+~things go wrong = всё идёт не так
+? When did Emma realise her mistake? | When she saw the sea | When the doors closed | When the man told her the time || Looked up and saw the sea.
+? Why did she laugh? | To stop herself from crying | The man told a joke | She was happy to see the sea || Because otherwise she would have cried.
+? Who was the old man? | The head of a publishing company | A train driver | Her interviewer in Cambridge || Director, Marsh Publishing.
+? What impressed him? | Her reaction to a problem | Her CV | Her best shirt || People who can laugh when things go wrong.
+#B1|r_b1_3|Новость|Supermarket Gives Food Away|Супермаркет раздаёт еду
+A supermarket chain in Denmark has opened a shop that sells only food which other shops would throw away. The packets may be damaged, or the date on them may have passed, but everything is still safe to eat. Prices are between thirty and fifty per cent lower than in ordinary supermarkets.
+On the opening day, people waited in the street for more than an hour. The organisers had expected mainly students and people with low incomes, but customers of all kinds came. "I can afford to shop anywhere," said one woman, "but I hate waste."
+Every year about a third of the food produced in the world is never eaten. When food is thrown away, the water, land and energy that were used to produce it are wasted too. If the shop is successful, the company will open five more next year. All the profits are sent to projects that fight hunger in poor countries.
+~throw away = выбрасывать
+~people with low incomes = люди с низкими доходами
+~profits = прибыль
+? What does the shop sell? | Food other shops don't want | Only organic food | Food from poor countries || Еда, которую другие выбросили бы.
+? Who came on the opening day? | Many different people | Only students | Only rich people || Customers of all kinds came.
+? How much of the world's food is wasted? | About a third | About a half | Five per cent || About a third.
+? Where does the profit go? | To projects against hunger | To the customers | To new supermarkets || Projects that fight hunger.
+#B1|r_b1_4|Статья|Why We Forget Names|Почему мы забываем имена
+You meet someone at a party. They tell you their name, you smile, and ten seconds later it has disappeared from your head. Why does this happen, even to people with excellent memories?
+The first explanation is attention. When we meet someone new, we are usually thinking about ourselves: how we look and what we are going to say next. We don't forget the name — we never really hear it.
+The second explanation is that names have no meaning. If I tell you that a man is a baker, you can imagine bread, an oven and a white hat. If I tell you that his name is Mr Baker, there is nothing to imagine. Psychologists have tested this: people remember the job much better than the name, although the word is exactly the same.
+What can you do? Repeat the name immediately: "Nice to meet you, Daniel." Then connect it with a picture, the stranger the better. And if you have already forgotten, just ask again. Most people will be grateful, because they have probably forgotten yours.
+~attention = внимание
+~the stranger the better = чем страннее, тем лучше
+~grateful = благодарный
+? Why don't we "really hear" new names? | We are thinking about ourselves | Parties are noisy | People speak too fast || Мы думаем о себе.
+? What does the "baker / Mr Baker" example show? | Meaning helps memory | Jobs are more important than names | Bakers have good memories || Значение помогает запоминать.
+? What does the writer advise? | Say the name and imagine a picture | Write the name down | Avoid using names || Repeat the name, connect it with a picture.
+? Why will people not be angry if you ask again? | They have probably forgotten your name too | They like talking | They are polite at parties || They have probably forgotten yours.
+#B2|r_b2_1|Статья|The Four-Day Week|Четырёхдневная неделя
+When a New Zealand finance company announced that its staff would work four days while being paid for five, many observers assumed it was a publicity stunt. The results suggested otherwise. Productivity per hour rose by about a fifth, sick leave dropped, and employees reported feeling less stressed both at home and at work.
+Since then, dozens of trials around the world have produced broadly similar findings. Supporters argue that the traditional week contains a great deal of hidden waste: meetings that could have been emails, tasks nobody needs, and hours spent merely looking busy. Give people a good reason to be efficient, they say, and the waste disappears.
+Critics are not convinced. They point out that most trials involve companies which volunteered, and which were therefore likely to succeed. What works for a design studio may be impossible in a hospital, where fewer hours simply mean hiring more nurses. There is also a risk that work becomes more intense, leaving people exhausted by Thursday evening.
+Perhaps the most interesting question is not whether we can work less, but why we have not done so already. In 1930 the economist John Maynard Keynes predicted that his grandchildren would work fifteen hours a week. Technology has delivered the wealth he imagined. The free time, however, has somehow got lost on the way.
+~a publicity stunt = рекламный трюк
+~suggested otherwise = показали обратное
+~a great deal of = очень много
+~merely looking busy = лишь изображать занятость
+? How did many people first react to the company's announcement? | They thought it was done for publicity | They were enthusiastic | They thought it was illegal || Assumed it was a publicity stunt.
+? Why do critics doubt the trials? | The participating companies were not typical | The trials were too short | The employees lied || Участвовали добровольцы, которые и так имели шансы на успех.
+? What is said about hospitals? | They would need more staff | They have too many meetings | They have already changed || Fewer hours mean hiring more nurses.
+? What does the writer imply about Keynes's prediction? | He was right about wealth but wrong about leisure | He was completely wrong | He was right about everything || Богатство пришло, а свободное время — нет.
+#B2|r_b2_2|Рассказ|The Piano|Пианино
+Nobody had played the piano since my grandfather died. It stood in the corner of the living room like an uninvited guest, covered with photographs and dust. My mother kept saying we ought to sell it, yet whenever a buyer rang, she found some reason why the day was inconvenient.
+I was fourteen when I first lifted the lid, more out of boredom than curiosity. Half the keys stuck. The others produced sounds which had only a distant relationship with music. I was about to close it when I noticed that something had been pushed beneath the lowest string: a yellow envelope with my mother's name on it.
+I should have given it to her at once. Instead I put it in my pocket and carried it around for three days, feeling its weight grow. When I finally laid it on the kitchen table, she looked at the handwriting for a long time without touching it.
+"He told me there was a letter," she said at last. "He told me in the hospital. I thought he was confused."
+She never told us what it said. But the next morning a man came to tune the piano, and that evening, for the first time in my life, I heard my mother play.
+~like an uninvited guest = как незваный гость
+~more out of boredom than curiosity = скорее от скуки, чем из любопытства
+~at once = сразу
+~tune the piano = настраивать пианино
+? Why did the mother never sell the piano? | She didn't really want to part with it | Nobody wanted to buy it | It was broken || Она каждый раз находила отговорку.
+? What does "feeling its weight grow" suggest? | The narrator felt increasingly guilty | The envelope got wet | The letter was very long || Метафора нарастающей вины.
+? Why hadn't the mother looked for the letter? | She had not believed her father | She was afraid of it | She had forgotten about it || I thought he was confused.
+? What does the ending show? | The letter changed something in her | She decided to sell the piano | She was a professional musician || Она позвала настройщика и впервые сыграла.
+#B2|r_b2_3|Статья|Do We Need Zoos?|Нужны ли зоопарки?
+Few family traditions divide opinion as sharply as a day at the zoo. To some, zoos are living museums that inspire a lifelong love of nature. To others, they are prisons whose inmates have committed no crime.
+Defenders of zoos emphasise conservation. Several species, among them the Arabian oryx, survive today only because they were bred in captivity and later returned to the wild. Zoos also fund research and give city children what is often their only chance to see an elephant that is not on a screen.
+Opponents reply that such success stories are the exception. The majority of animals kept in zoos are not endangered at all; they are there because visitors like them. Large animals suffer most. Studies have shown that elephants in zoos tend to live considerably shorter lives than those in protected parks, and repetitive behaviour, such as walking in endless circles, is widely regarded as a sign of distress.
+A compromise may be emerging. Some institutions have stopped keeping elephants and bears altogether, concentrating instead on smaller species that genuinely need help. Such zoos attract fewer visitors, but they can answer a question that others prefer to avoid: who is this place really for?
+~bred in captivity = выведены в неволе
+~endangered = под угрозой исчезновения
+~a sign of distress = признак страдания
+~altogether = полностью
+? What does the Arabian oryx illustrate? | Zoos can save species | Animals suffer in zoos | Zoos are expensive || Вид выжил благодаря разведению в неволе.
+? According to opponents, why are most animals in zoos? | Because they are popular | Because they are endangered | Because they are dangerous || They are there because visitors like them.
+? Walking in circles is mentioned as evidence of... | suffering | playfulness | intelligence || A sign of distress.
+? What is the writer's attitude? | Cautiously in favour of reform | Completely against zoos | Completely satisfied with zoos || Автор видит компромисс в реформе.
+#B2|r_b2_4|Эссе|Is Technology Making Us Lonely?|Делают ли технологии нас одинокими?
+It has become fashionable to blame smartphones for almost everything, and loneliness is no exception. The argument seems obvious: we stare at screens instead of faces, collect followers instead of friends and send a heart rather than pay a visit.
+The evidence, however, is mixed. Surveys do show that many young people feel lonely, but similar worries were expressed about television, the telephone and even the novel. Moreover, for those who live far from their families, or who cannot easily leave their homes, a video call is not a poor substitute for company; it is company.
+What seems to matter is not how long we spend online but what we do there. Researchers distinguish between active use, such as writing to friends, and passive use, which means silently scrolling through other people's holidays. The former tends to strengthen existing relationships. The latter often leaves us feeling that everyone else is having a better life.
+Blaming the device is therefore too easy. A phone is like a kitchen knife: whether it prepares a meal or causes an injury depends on the hand that holds it. Before deleting our apps, we might ask a harder question: when did we last invite somebody to dinner?
+~is no exception = не исключение
+~a poor substitute = плохая замена
+~the former … the latter = первое … второе
+~scrolling = пролистывание
+? Why does the writer mention the telephone and the novel? | To show such fears are not new | To show they caused loneliness | To say they are better than phones || Похожие страхи были и раньше.
+? What is "passive use"? | Looking at others' posts without interacting | Calling family | Writing to friends || Silently scrolling.
+? What does "the former" refer to? | Active use | Passive use | Video calls || Первое из двух — active use.
+? What is the main idea? | It depends on how we use technology | Phones should be banned | Loneliness doesn't exist || Важно, что мы делаем, а не сам телефон.
+#C1|r_c1_1|Статья|The Illusion of Knowledge|Иллюзия знания
+Ask a group of adults whether they understand how a zip works, and most will say yes without hesitation. Ask them to explain it, step by step, and confidence evaporates. Psychologists call this the illusion of explanatory depth: we mistake familiarity for understanding.
+The illusion is not simply a matter of vanity. Human beings survive by dividing mental labour. No single person knows how to build a computer from raw materials, yet we benefit from the fact that somebody, somewhere, knows each part. The difficulty is that the boundary between what is in our own heads and what is in other people's is remarkably porous. Having access to knowledge feels very much like having it, a tendency that search engines have done nothing to diminish.
+This has consequences beyond zips. In one experiment, volunteers with strong views on complex policies were asked to explain, in detail, how those policies would actually work. Most found they could not, and their opinions subsequently became more moderate. Tellingly, asking them merely to list reasons for their views had no such effect; if anything, it hardened them.
+There is a practical lesson here. The most effective antidote to dogmatism may be neither facts nor arguments, which people are adept at resisting, but a polite and genuinely curious question: "How exactly would that work?"
+~evaporates = испаряется, исчезает
+~mistake familiarity for understanding = принимать знакомость за понимание
+~porous = проницаемый, размытый
+~if anything = скорее даже наоборот
+~adept at = искусны в
+? What causes the illusion, according to the text? | Confusing access to knowledge with possessing it | A lack of education | Dishonesty in surveys || Доступ к знанию ощущается как само знание.
+? What is implied about search engines? | They reinforce the illusion | They cure the illusion | They are irrelevant to it || Have done nothing to diminish — не ослабили, а скорее усилили.
+? What made the volunteers' views more moderate? | Trying to explain how a policy works | Listing reasons for their views | Hearing opposing facts || Объяснение механизма, а не перечисление доводов.
+? The word "hardened" suggests that their opinions became... | more rigid | more accurate | more moderate || Мнения стали ещё жёстче.
+#C1|r_c1_2|Рассказ|The Translator|Переводчица
+For eleven years Irina had lent her voice to powerful men, and in all that time not one of them had asked for her opinion. She did not resent it. An interpreter, she used to say, is a window: if people notice the glass, something is wrong with it.
+The talks that winter had dragged on for nine days. Both delegations were exhausted, and exhaustion made them careless. On the last afternoon the older of the two ministers leaned back and muttered, in his own language, a remark about the other man's father. It was not intended for translation. It was not, perhaps, even intended to be heard. But the room had fallen silent, and every face turned towards her.
+She could have rendered it faithfully; that was what she was paid for. She could have pretended not to have caught it. In the second and a half that she allowed herself, she thought of the two towns on either side of the river, and of the lights that went out there every evening at six.
+"The minister says," she began evenly, "that your father was known as a man who kept his word."
+There was a long pause. Then, for the first time in nine days, someone across the table smiled. Irina looked down at her notes. For once, she reflected, the glass had been slightly tinted.
+~lent her voice = «одолжила» свой голос (переводила)
+~dragged on = тянулись
+~rendered it faithfully = передала дословно, точно
+~tinted = тонированный, подкрашенный
+? What does the "window" comparison mean? | An interpreter should be unnoticeable | An interpreter sees everything | Interpreting is fragile work || Хорошего переводчика не замечают.
+? What was the minister's original remark most likely to be? | An insult | A compliment | A joke about himself || Переводчица заменила её на похвалу.
+? Why did Irina change it? | To protect the people affected by the conflict | To impress the minister | Because she didn't understand it || Она подумала о двух городах у реки.
+? What does the last sentence imply? | She had interfered with the message on purpose | She had made a mistake | The window in the room was dark || Стекло «подкрашено» — она изменила смысл намеренно.
+#C1|r_c1_3|Статья|Cities That Breathe|Города, которые дышат
+Concrete, for all its virtues, is a spectacularly bad neighbour in a heatwave. It absorbs warmth by day and releases it by night, so that the centre of a large city may be several degrees hotter than the countryside surrounding it. As summers grow longer, this so-called heat island effect is ceasing to be a mere inconvenience and becoming a matter of public health.
+The remedies are, in principle, unglamorous. Trees provide shade and cool the air through evaporation. Pale roofs reflect sunlight. Medellín, in Colombia, planted some thirty "green corridors" along its busiest roads, and temperatures there have reportedly fallen by around two degrees, a figure that sounds modest until one considers that it was achieved without a single air conditioner.
+Yet greenery is seldom distributed evenly. In many cities a map of tree cover is, to an uncomfortable degree, also a map of income. When neglected districts are finally improved, rents tend to follow the leaves upwards, and the very residents for whom the shade was intended may find themselves priced out.
+None of this is an argument against planting trees. It is, rather, an argument for planting them first where they are needed most, and for treating housing policy and climate policy as two halves of the same conversation.
+~for all its virtues = при всех своих достоинствах
+~unglamorous = неэффектный, скромный
+~seldom = редко
+~priced out = вытеснены высокими ценами
+? Why is a two-degree drop presented as impressive? | It required no air conditioning | It happened in one year | It was predicted by scientists || Without a single air conditioner.
+? What does the map of tree cover reveal? | Social inequality | Good urban planning | The age of the city || Карта деревьев — это и карта доходов.
+? "Rents tend to follow the leaves upwards" means that... | greener areas become more expensive | tall trees damage houses | people pay for trees || Озеленение повышает аренду.
+? What does the author recommend? | Coordinating housing and climate policy | Planting fewer trees | Leaving neglected districts alone || Two halves of the same conversation.
+#C2|r_c2_1|Эссе|In Defence of Boredom|В защиту скуки
+We have declared war on boredom and, by any reasonable measure, we have won. There is no queue so short, no lift journey so brief, that it cannot be furnished with a video of somebody else's dog. That the victory may prove Pyrrhic is a thought we are too well entertained to entertain.
+Boredom has always had a bad press. The desert monks numbered it among the demons; the Victorians prescribed needlework. Yet it has an unsung function. An idle mind does not stay idle for long: deprived of stimulation, it begins to supply its own. It wanders, rehearses, regrets, and every so often stumbles upon something worth keeping. The child who whines that there is nothing to do is, had we but the patience to wait, about twenty minutes away from inventing a kingdom.
+What we have abolished, then, is not so much tedium as its aftermath. The vacant interval in which one thought might have collided with another has been leased, second by second, to those who can monetise it. One need not romanticise dull Sunday afternoons to suspect that something was going on in them.
+I do not propose that we throw our telephones into the sea; I should only have to buy another. But it might be worth leaving the odd gap unfilled, if only to find out who turns up.
+~Pyrrhic victory = пиррова победа (слишком дорогой ценой)
+~has had a bad press = имеет дурную репутацию
+~unsung = невоспетый, недооценённый
+~aftermath = последствия
+~the odd gap = редкий, случайный промежуток
+? What is the wordplay in "too well entertained to entertain"? | "Entertain" also means to consider a thought | It is a spelling mistake | It means to invite guests || Entertain a thought — обдумывать мысль.
+? What does the example of the child illustrate? | Boredom leads to creativity | Children lack patience | Parents should entertain children || Ещё 20 минут — и он придумает королевство.
+? Who are "those who can monetise it"? | Companies profiting from our attention | Parents | Monks and Victorians || Те, кто зарабатывает на нашем внимании.
+? The tone of the final paragraph is best described as... | wry and self-aware | furious | despairing || Ироничный, с самоиронией.
+#C2|r_c2_2|Статья|The Tyranny of the Average|Тирания среднего
+In the late 1940s the United States Air Force had a problem: its pilots kept losing control of their aircraft, and neither the machines nor the men could be shown to be at fault. Suspicion fell at length on the cockpit, which had been designed in 1926 to fit the average pilot. Perhaps, it was thought, pilots had simply grown.
+A young researcher, Gilbert Daniels, was set to measure some four thousand of them. Having calculated the average for ten dimensions, he asked a question so naive that nobody had troubled to pose it: how many pilots were average in all ten? His superiors expected most of them to be. The answer was none. By designing for everyone, the engineers had designed for no one. The remedy, adjustable seats and pedals, now seems so self-evident that it is hard to credit that it was ever resisted.
+The moral has been slower to travel. Schools still pace their lessons for a typical pupil whom no teacher has ever met; medicines are dosed for a typical patient who, until fairly recently, was invariably a man. The average is an admirable servant of the statistician, who knows precisely what it leaves out. It is the rest of us, mistaking a summary for a portrait, who end up squeezing real people into imaginary seats.
+~at length = в конце концов
+~hard to credit = трудно поверить
+~invariably = неизменно
+~mistaking a summary for a portrait = принимая сводку за портрет
+? What did Daniels discover? | No pilot matched the average in every dimension | Pilots had grown since 1926 | Most pilots were average || The answer was none.
+? What is implied about medical research in the past? | It largely ignored women | It ignored averages | It was unusually accurate || Типичный пациент неизменно был мужчиной.
+? What is the author's view of averages? | Useful when their limits are understood | Entirely useless | Superior to individual data || Admirable servant of the statistician, who knows what it leaves out.
+? "Imaginary seats" refers metaphorically to... | standards that fit nobody | aircraft of the future | school furniture || Стандарты, которые не подходят никому.
+#C2|r_c2_3|Рассказ|The Inheritance|Наследство
+My aunt bequeathed me her house, her debts and a parrot that disapproved of me. Of the three, only the debts proved manageable.
+The house stood at the end of a lane that the council had long since ceased to acknowledge. It had, the solicitor assured me, "considerable character", by which he meant that the roof leaked in a manner no builder could account for. The parrot, whose name was Gladstone, had spent thirty years in my aunt's company and had acquired not only her vocabulary but her inflections. To be told at breakfast, in the voice of a woman one has recently buried, that one is slouching is an experience I would not wish on anybody.
+I had meant to sell up by the spring. But grief, I was to find, is less a visitor than a lodger, and Gladstone turned out to be the only other creature under that roof who missed her. In the evenings I would read aloud, badly, and he would correct me. By degrees his reproaches softened, or else I had begun to deserve them less.
+Last night, as I was covering his cage, he said something new. "Mind how you go, dear," he said. It was what she used to say at the door. I have cancelled the estate agent. The roof, I dare say, can be persuaded.
+~bequeathed = завещала
+~cease to acknowledge = перестать признавать, замечать
+~slouching = сутулиться
+~less a visitor than a lodger = не столько гость, сколько жилец
+~I dare say = пожалуй, полагаю
+? What does the solicitor's phrase "considerable character" really mean? | The house is in poor condition | The house is beautiful | The house is famous || Ироничный эвфемизм: крыша течёт.
+? "Grief is less a visitor than a lodger" means that grief... | stays for a long time | comes only at night | is unwelcome || Жилец остаётся надолго.
+? How does the narrator's relationship with the parrot change? | From hostility to companionship | From love to dislike | It doesn't change || Общая утрата сблизила их.
+? What does "The roof can be persuaded" imply? | The narrator will stay and repair the house | The house will be sold | The roof is beyond repair || Отменил риелтора — остаётся.

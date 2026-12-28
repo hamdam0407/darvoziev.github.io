@@ -1,0 +1,63 @@
+#A1|introduction|Знакомство|Meeting Someone New|🤝|Alex, a friendly student from Canada you have just met
+Hi there! I'm Alex. What's your name? | Представьтесь: назовите своё имя. | My name is Hamid. ; Hi, I'm Hamid. | name,am,is
+Nice to meet you! Where are you from? | Скажите, откуда вы. | I am from Uzbekistan. ; I'm from Russia. | from
+Great! And what do you do? | Расскажите о работе или учёбе. | I am a student. ; I work in an office. | am,work,study,student
+Interesting! What do you like doing in your free time? | Назовите одно-два хобби. | I like reading and playing football. | like,love,enjoy,play,watch,read
+Me too! Why are you learning English? | Объясните, зачем вам английский. | I want to travel and find a good job. | because,want,need,travel,job,work
+That's a good reason. It was nice talking to you! | Попрощайтесь вежливо. | Nice to meet you too. Goodbye! ; See you later! | nice,bye,goodbye,see,meet,later
+#A1|shopping|Покупки|At the Shop|🛍️|a shop assistant in a clothes shop
+Good afternoon! Can I help you? | Скажите, что вы ищете (например, куртку). | Yes, please. I am looking for a jacket. | looking,need,want,like,jacket,shirt
+Sure. What size do you need? | Назовите размер. | I need a medium. ; Medium, please. | medium,small,large,size
+Here you are. We have it in black and blue. | Выберите цвет. | I would like the blue one, please. | black,blue,like,prefer
+Good choice! Would you like to try it on? | Согласитесь и спросите, где примерочная. | Yes, please. Where is the changing room? | where,yes,room,try
+It's over there. So, how is it? | Скажите, подходит ли вещь, и спросите цену. | It fits well. How much is it? | how much,price,cost,fits,good
+It's forty-five dollars. How would you like to pay? | Скажите, как будете платить. | By card, please. ; I will pay in cash. | card,cash,pay
+#A2|restaurant|Ресторан|Ordering Dinner|🍽️|a waiter in a restaurant
+Good evening! Do you have a reservation? | Скажите, что бронировали столик на двоих (или нет). | Yes, I booked a table for two. ; No, I don't. Do you have a free table? | table,reservation,booked,two,free
+Certainly. Here is the menu. Can I get you something to drink? | Закажите напиток. | Can I have a glass of water, please? | have,like,water,juice,tea,coffee
+And are you ready to order? | Закажите основное блюдо. | I would like the grilled fish with vegetables. | like,have,order,fish,chicken,soup,steak
+Excellent. Is there anything you can't eat? | Скажите об аллергии или ограничениях. | I am allergic to nuts. ; No, I can eat everything. | allergic,no,eat,don't,nuts,meat
+How is everything? | Похвалите еду или вежливо пожалуйтесь. | It is delicious, thank you. ; I'm sorry, but the soup is cold. | delicious,good,cold,great,sorry
+I'm glad to hear that. Anything else? | Попросите счёт. | No, thank you. Could we have the bill, please? | bill,check,pay
+#A2|airport|Аэропорт|At the Airport|✈️|a check-in agent at an airport
+Good morning. Where are you flying today? | Назовите город. | I am flying to London. | flying,to,going
+May I see your passport, please? | Дайте паспорт и вежливо ответьте. | Of course. Here you are. | here,course,sure,yes
+Thank you. How many bags are you checking in? | Скажите, сколько чемоданов. | Just one suitcase. ; I have two bags. | one,two,bag,suitcase,bags,luggage
+Did you pack your bags yourself? | Ответьте на вопрос безопасности. | Yes, I did. I packed them myself. | yes,did,packed,myself
+Would you like a window seat or an aisle seat? | Выберите место. | I would prefer a window seat, please. | window,aisle,prefer,like
+Here is your boarding pass. | Спросите, где выход на посадку и когда начнётся посадка. | Which gate is it? What time does boarding start? | gate,when,time,where,boarding
+#A2|travel|Путешествия|Asking the Way|🗺️|a local person in the street of a foreign city
+Hello! You look lost. Can I help? | Скажите, что ищете музей (вокзал, отель). | Yes, please. How can I get to the museum? | how,where,get,museum,station,hotel
+It's quite far. You can walk or take a bus. | Спросите, сколько идти пешком. | How long does it take on foot? | how long,far,minutes,walk,foot
+About half an hour. The bus is faster. | Спросите, какой автобус и где остановка. | Which bus should I take? Where is the bus stop? | which,bus,stop,where
+Take number nine. The stop is around the corner. | Уточните, где купить билет. | Where can I buy a ticket? | ticket,buy,pay,where
+You can pay the driver. Is this your first time here? | Расскажите о поездке. | Yes, it is. I arrived yesterday and I love this city. | yes,no,first,arrived,here,time
+Enjoy your stay! | Поблагодарите. | Thank you very much for your help! | thank,thanks
+#B1|university|Университет|Talking to a Professor|🎓|a university professor during office hours
+Come in, please. What can I do for you? | Объясните: вы не успеваете сдать работу. | I am afraid I can't finish my essay on time. | essay,finish,time,afraid,late,deadline
+I see. Can you tell me what happened? | Объясните причину (болезнь, другая работа). | I have been ill for a week, so I couldn't work. | because,ill,have been,couldn't,was
+I'm sorry to hear that. How much have you done so far? | Расскажите, что уже сделано. | I have written the introduction and the first part. | have,written,done,finished,part,half
+How much more time do you need? | Попросите срок и обоснуйте. | Could I have three more days? I need to check my sources. | days,week,need,could,more
+What is the main idea of your essay? | Кратко изложите тему. | It is about how social media influences young people. | about,how,main,idea,think
+That sounds promising. You can have until Friday. | Поблагодарите и пообещайте сдать вовремя. | Thank you so much. I promise I will send it by Friday. | thank,promise,will,friday
+#B1|work|Работа|A Meeting with a Colleague|💼|a colleague at work planning a project with you
+Morning! Have you got a minute to talk about the project? | Согласитесь и спросите, что обсудить. | Sure. What would you like to talk about? | sure,yes,what,course
+We are behind schedule. What do you think went wrong? | Назовите причину задержки. | I think we didn't plan enough time for testing. | think,because,didn't,time,problem
+Good point. What do you suggest? | Предложите решение. | I suggest working in two teams. We could finish faster. | suggest,could,should,we,let's
+Who should talk to the client? | Предложите себя или другого и объясните. | I can do it because I have worked with them before. | can,should,because,will
+What if they are not happy with the new date? | Ответьте на «что если». | If they are unhappy, we will offer them a discount. | if,will,would,offer
+Sounds like a plan. Anything else? | Подведите итог и договоритесь о следующей встрече. | No, that's all. Let's meet again on Thursday. | meet,let's,again,all,no
+#B2|interview|Собеседование|Job Interview|👔|a manager interviewing you for a job
+Thank you for coming. Could you tell me a little about yourself? | Опыт, образование, сильная сторона (3–4 предложения). | I have worked in sales for five years, and I have a degree in economics. | have,worked,experience,degree,years,studied
+What attracted you to this position? | Объясните мотивацию. | I have always admired your company, and I would like to develop my skills here. | because,company,like,would,skills,develop
+What would you say is your greatest weakness? | Назовите слабость и как с ней работаете. | I used to find it hard to delegate, but I have been working on it. | but,used,sometimes,working,learning,improve
+Describe a difficult situation you have dealt with at work. | История: ситуация — действие — результат. | Once we lost a key client. I analysed the reasons and we managed to win them back. | when,once,had,managed,problem,result
+Where do you see yourself in five years? | Планы на будущее. | By then I hope I will have become a team leader. | hope,will,would,team,years,lead
+Do you have any questions for us? | Задайте умный вопрос. | Yes. What would you expect me to achieve in the first six months? | what,how,could,would,team,company
+#B2|foreigners|Общение с иностранцами|Culture Talk|🌍|a curious traveller from Ireland who has just arrived in your country
+So this is my first time in your country. What should I definitely see? | Посоветуйте место и объясните почему. | You should definitely visit Samarkand because of its amazing architecture. | should,because,visit,must,see
+Sounds wonderful. What about food? What's the national dish? | Опишите блюдо: из чего и как готовят. | Our most famous dish is plov, which is made of rice, meat and carrots. | made,with,which,rice,meat,dish
+Is there anything a foreigner might do that would be considered rude? | Расскажите об обычае. | Yes, you should take off your shoes before you enter a house. | should,shouldn't,rude,before,shoes,don't
+In Ireland we complain about the weather all day. What do people here complain about? | Поделитесь наблюдением, можно с юмором. | People usually complain about prices and traffic, just like everywhere else. | complain,about,people,usually,prices
+How has life here changed since you were a child? | Сравните прошлое и настоящее. | When I was a child, there used to be fewer cars. Life has become much faster. | used,has,have,more,than,changed,was
+I'd love to stay in touch. If you came to Ireland, what would you do first? | Ответьте, используя would. | If I came to Ireland, I would go to a traditional pub and listen to music. | would,if,visit,go
