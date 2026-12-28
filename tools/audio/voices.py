@@ -41,7 +41,7 @@ def synth(d, part, total, only=None, seed=0):
         p = OUT + k + '.ogg'
         if i % total != part or (only is None and os.path.exists(p)) or (only is not None and k not in only): continue
         sid, sp, pi, ef = CAST[who]; g = s.GenerationConfig(); g.sid = sid; g.speed = sp * (.93 if seed else 1.) / 1; g.num_steps = 12 + 4 * seed; g.extra = {'lang': 'ru'}; a = t.generate(speech(text), g)
-        x = fx(np.array(a.samples), a.sample_rate, pi, ef); x = resample_poly(x, 24000, a.sample_rate); sf.write(p, x.astype(np.float32), 24000, format='OGG', subtype='VORBIS', compression_level=.72); n += 1
+        x = fx(np.array(a.samples), a.sample_rate, pi, ef); x = resample_poly(x, 24000, a.sample_rate); sf.write(p, x.astype(np.float32), 24000, format='OGG', subtype='VORBIS', compression_level=.9); n += 1
     print('синтезировано', n)
 def check(d, part, total):
     import sherpa_onnx as s

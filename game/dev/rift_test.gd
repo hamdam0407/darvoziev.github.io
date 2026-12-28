@@ -165,7 +165,7 @@ func until(c: Callable, lim: float) -> void:
 	while not c.call() and t < lim: await get_tree().process_frame; t += 1.0 / 60.0
 func press(t: String) -> bool:
 	for b: Button in buttons(get_tree().root): if b.text.contains(t): b.pressed.emit(); return true
-	printerr("  нет кнопки: ", t); return false
+	printerr("  нет кнопки: ", t, " режим ", RiftMenu.instance.mode, " есть: ", buttons(get_tree().root).map(func(b: Button) -> String: return b.text.left(14))); return false
 ## Пауза, смерть, подъём, перезапуск, возврат, выход в меню и обратно — на настоящих кнопках
 func t_flow() -> void:
 	seed(6); rich(10); done_all(8); Profile.hero = "bran"; arm("bran", 10); var M := RiftMenu.instance; R.start("king_2"); await until(func() -> bool: return RiftHud.instance.pad.visible and R.in_run and R.h() != null and not R.h().locked, 12.0); ok(R.in_run and not M.visible, "задание началось")
@@ -203,3 +203,55 @@ func t_boss() -> void:
 		e.phase = n / 3; for i in 200: if e.st in [Enemy.S.WIND, Enemy.S.RECOVER]: await T.frames(1)
 		if e.global_position.distance_to(h.global_position) > 6.0: e.global_position = R.snap(h.global_position + Vector3(0, 0, 4.0))
 		R.main.rig.yaw = atan2(h.global_position.x - e.global_position.x, h.global_position.z - e.global_position.z) + 0.5; h.auto = true; e._start(a); await T.frames(int(maxf(e._w, 0.2) * 60.0) - 6); await snap("%s/%s_%02d_%s.png" % [A[3], b, n, a]); await T.frames(12); await snap("%s/%s_%02d_%s2.png" % [A[3], b, n, a]); n += 1; e.cd = 99.0; await T.frames(20)
+## Снимки сцен: scenes <папка> <сцена,сцена...> [мир]
+func t_scenes() -> void:
+	rich(8); done_all(99); Profile.pet = "none"; var D := R.main.dlg
+	for id: String in A[3].split(","):
+		Profile.hero = "bran"; R.stop(); R._reset_run(); R.fast = true; R.world = RiftData.world(A[4] if A.size() > 4 else ("city" if id == "r_intro" else id.get_slice("_", 0))); await R.load_world(R.world.id, R.world.env[0], "start"); R.fast = false; RiftMenu.instance.close(); T.get_parent().hud.fade(0, 0); await T.frames(5)
+		R.scene(id); var n := 0
+		while D._root.visible and n < 14:
+			var l := D._text.text; await T.frames(28); await snap("%s/%s_%02d.png" % [A[2], id, n]); n += 1; D._tap = true; await T.frames(3); D._tap = true; var k := 0
+			while D._root.visible and D._text.text == l and k < 60: k += 1; await T.frames(1)
+		ok(n > 0, "сцена %s: реплик %d" % [id, n]); D.close(); await T.frames(4)
+## Нагрузка в мирах: бой с шестью врагами, взгляд по кругу
+func t_perf() -> void:
+	rich(20); done_all(); RenderingServer.render_loop_enabled = true; Settings.quality = int(A[3]) if A.size() > 3 else 1; Settings.apply()
+	for w: String in A[2].split(","):
+		R.fast = true; R.stop(); R._reset_run(); R.mission = "city_1"; R.world = RiftData.world(w); await R.load_world(w, R.world.env[0], "boss" if w != "hub" else "start"); R._decor() if w != "hub" else null; RiftMenu.instance.close(); RiftHud.instance.set_play(true); T.get_parent().hud.fade(0, 0)
+		var ids: Array = R.world.foes; for e: Foe in R.group([ids[0], ids[1], ids[2], ids[0], ids[1], ids[2]], R.h().global_position + Vector3(0, 0, 4)): e._wake()
+		R.h().mhp = 1e6; R.h().hp = 1e6; var md := 0; var mt := 0
+		for i in 8: R.main.rig.yaw = i * TAU / 8; await T.frames(3); md = maxi(md, RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)); mt = maxi(mt, RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME))
+		printerr("[OK] нагрузка %s q%d: вызовов %d, треугольников %d тыс., видеопамять %d МБ" % [w, Settings.quality, md, mt / 1000, RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_VIDEO_MEM_USED) / 1048576])
+## Ничего не вылезает за экран и не обрезает текст: fit <папка>
+func over(n: Node, sz: Vector2, o: Array) -> void:
+	if n is ScrollContainer: return
+	if n is Control and n.is_visible_in_tree() and n.size.x > 1:
+		var r: Rect2 = n.get_global_rect(); if r.position.x < -1 or r.position.y < -1 or r.end.x > sz.x + 1 or r.end.y > sz.y + 1: o.append("%s «%s» %s" % [n.get_class(), str(n.get("text")).left(24).replace("\n", " ") if n.get("text") != null else "", r])
+	for c in n.get_children(): over(c, sz, o)
+func t_fit() -> void:
+	rich(14); done_all(13); arm("bran", 14); Profile.gold = 1234567; await R.enter_hub(); await T.frames(20); var sz := get_viewport().get_visible_rect().size; var M := RiftMenu.instance; var bad := 0
+	for q: Array in [["home", ""], ["map", ""], ["heroes", ""], ["heroes", "sk"], ["heroes", "st"], ["heroes", "bond"], ["gear", ""], ["skills", ""], ["quests", ""], ["shop", ""], ["book", "ach"], ["book", "lore"], ["settings", ""]]:
+		M.sub = q[1]; M.sel = "ilmar"; M.pick = Profile.items.keys()[3]; M.open(q[0]); await T.frames(4); var o: Array = []; over(M.root, sz, o); bad += o.size(); ok(o.is_empty(), "%dx%d %s/%s помещается %s" % [sz.x, sz.y, q[0], q[1], str(o.slice(0, 3))]); if q[0] in ["home", "map", "shop", "gear", "skills", "heroes"] and q[1] == "": await snap("%s/fit_%d_%s.png" % [A[2], int(sz.x), q[0]])
+	R.fast = true; R.start("king_2"); await T.frames(60); R.mission = "king_2"; M.results({rank = "S", mission = "king_2", trial = "", gold = 1200, coin = 90, cry = 25, xp = 900, up = 2, item = Profile.items.keys()[4], first = true, kills = 20, time = 99.0, combo = 66, taken = 50, wave = 0, bond = 2, deaths = 0, found = 3, hero = "bran", lvl = 14}); await T.frames(4); var o2: Array = []; over(M.root, sz, o2); ok(o2.is_empty(), "итоги " + str(o2.slice(0, 3))); M.close(); R.busy = false; R.over = false; M.pause(); await T.frames(4); o2 = []; over(M.root, sz, o2); ok(o2.is_empty() and M.visible, "пауза " + str(o2.slice(0, 3)))
+## Всё управление настоящими касаниями: touch <папка>
+func t_touch() -> void:
+	rich(16); done_all(13); arm("bran", 16); Profile.hero = "bran"; await R.enter_hub(); await T.frames(30); var M := RiftMenu.instance
+	await T.press("Герои"); ok(M.page == "heroes", "касание: Герои"); await T.press("Кай"); ok(M.sel == "kai", "выбран Кай"); await T.press("Выбрать"); ok(Profile.hero == "kai", "Кай в отряде"); await T.press("Бран"); await T.press("Выбрать"); await T.press("‹"); ok(M.page == "home", "стрелка назад"); await T.press("Лавка"); var n := Profile.items.size(); await T.press("Открыть"); ok(Profile.items.size() == n + 1, "сундук открыт касанием"); await T.press("Забрать"); await T.press("‹"); await T.press("Миры"); await T.press("Павшее королевство"); ok(M.wsel == "king", "мир на карте"); R.fast = true; await T.press(RiftData.MISS.king_1.n); await until(func() -> bool: return R.in_run and RiftHud.instance.pad.visible and R.h() != null and not R.h().locked, 12.0); await T.frames(20); ok(R.mission == "king_1", "задание запущено касанием")
+	var h := R.h(); var P := RiftHud.instance.pad; var z := get_viewport().get_visible_rect().size; h.S.def = 9999.0; var p0 := h.global_position; var y0: float = R.main.rig.yaw
+	T.finger(0, P._home, true); await T.frames(2); T.drag(0, P._home + Vector2(0, -80), Vector2(0, -80)); await T.frames(50); ok(h.global_position.distance_to(p0) > 2.0, "джойстик: %.1f м" % h.global_position.distance_to(p0)); T.finger(1, Vector2(z.x * 0.55, z.y * 0.4), true); for i in 15: T.drag(1, Vector2(z.x * 0.55 + i * 8, z.y * 0.4), Vector2(8, 0)); await T.frames(1)
+	T.finger(1, Vector2(z.x * 0.6, z.y * 0.4), false); T.finger(0, P._home, false); await T.frames(3); ok(absf(R.main.rig.yaw - y0) > 0.15, "камера вторым пальцем"); var e := R.spawn("knight", h.global_position + h.facing() * 1.8, 16, 0, false); e.max_hp = 1e5; e.hp = 1e5; e.stun = 99.0; await T.frames(8); var hp := e.hp
+	await T.tap_at(P.btn.attack.pos); await T.frames(24); ok(e.hp < hp, "удар"); hp = e.hp; await T.frames(30); await T.tap_at(P.btn.heavy.pos); await T.frames(45); ok(e.hp < hp, "сильный удар"); await T.frames(40); T.finger(0, P.btn.block.pos, true); await T.frames(10); ok(h.blocking, "блок удержанием"); T.finger(0, P.btn.block.pos, false); await T.frames(8); ok(not h.blocking, "блок снят"); await T.tap_at(P.btn.jump.pos); await T.frames(4); ok(h.air, "прыжок"); await T.frames(60); await T.tap_at(P.btn.dodge.pos); ok(h.dodge_t < 1.0 and h.dodge_v != Vector3.ZERO, "уклонение"); await T.frames(40)
+	for i in 4: h.energy = 999.0; h.cds[i] = 0.0; h.busy = 0.0; await T.tap_at(P.btn["s%d" % i].pos); await T.frames(20); ok(h.cds[i] > 0.0, "способность %d: %s" % [i + 1, RiftData.SKILLS[h.D.skills[i]].n]); await T.frames(70)
+	await snap(A[2] + "/touch.png"); await T.tap_at(P.btn.pause.pos); await T.frames(4); ok(get_tree().paused, "пауза касанием"); await T.press("Продолжить"); ok(not get_tree().paused, "продолжить")
+## Первый запуск глазами нового игрока: вступление, сцены, обучение, бой, итоги, следующее задание — без ускорений
+func t_first() -> void:
+	seed(9); R.main.dlg.auto = A.size() > 4; Profile.seen.erase("intro"); var M := RiftMenu.instance; var D := R.main.dlg; R.fast = false; get_tree().process_frame.connect(func() -> void: if D._root.visible and Engine.get_process_frames() % 50 == 0: D._tap = true); R.main.show_menu(); await until(func() -> bool: return buttons(R.main.menu).size() > 0, 15.0); await frames(60); press("Хранители"); await until(func() -> bool: return D._root.visible, 15.0); ok(D._root.visible, "вступление идёт"); await until(func() -> bool: return M.visible and M.mode == "hub" and not D._root.visible, 90.0); ok(M.visible, "после вступления открыт Перекрёсток")
+	for m: String in ["city_1", "city_2", "city_3"]:
+		if M.mode == "hub": press("В бой")
+		else: press("Дальше")
+		await until(func() -> bool: return R.mission == m and R.in_run, 10.0); bot = true; _p = 0; var t := 0.0; every = int(A[3]) if A.size() > 3 else 0; shots = A[2] if A.size() > 2 else ""
+		while M.mode != "result" and t < 500.0:
+			t += 1.0 / 60.0; await get_tree().physics_frame
+			if M.mode == "lost": await frames(30); press("Подняться")
+			if get_tree().paused and M.mode == "": await frames(20); press("Закрыть")
+		bot = false; ok(M.mode == "result" and Profile.done(m), "%s пройдено со сценами: ранг %s, %.0f с, уровень %d, золото %d" % [m, Profile.miss.get(m, {}).get("rank", "-"), R.time, Profile.heroes.bran.lvl, Profile.gold]); await frames(20)

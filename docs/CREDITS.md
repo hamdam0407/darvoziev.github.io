@@ -11,4 +11,5 @@
 | Голоса (синтезированы компьютером) | Supertonic 3, Supertone Inc. | код MIT, модель OpenRAIL-M |
 | Шрифты EB Garamond, PT Sans | Google Fonts | OFL |
 | Шрифт DejaVu Sans | DejaVu Fonts | Bitstream Vera / свободная |
+| Модели героев, врагов, боссов и предметов Разлома | собраны генераторами проекта на той же основе | как выше |
 | Движок | Godot Engine | MIT |

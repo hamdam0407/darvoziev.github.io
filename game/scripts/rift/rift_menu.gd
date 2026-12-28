@@ -25,7 +25,7 @@ func _rebuild() -> void:
 	match mode:
 		"hub": open(page)
 		"pause": _pause_ui()
-func _clear() -> void: for c in root.get_children(): root.remove_child(c); c.queue_free()
+func _clear() -> void: for c: Control in root.get_children(): c.visible = false; c.queue_free()   # без remove_child: кнопка может ещё обрабатывать нажатие
 func close() -> void: _clear(); visible = false; mode = ""; get_tree().paused = false
 func btn(t: String, cb: Callable, size := 25, col := ACC, h := 56.0, on := false) -> Button:
 	var b := UI.button(t, cb, size, false, h); b.add_theme_font_override("font", UI.font("bold"))
@@ -46,6 +46,7 @@ func currency() -> Control:
 
 # ------------------------------------------------ Перекрёсток
 func open(p := "home") -> void:
+	RiftHud.instance.place_toasts.call_deferred()
 	_clear(); visible = true; mode = "hub"; page = p; if sel == "": sel = Profile.hero
 	var v := frame(); var top := UI.hbox(10); top.mouse_filter = Control.MOUSE_FILTER_IGNORE; v.add_child(top)
 	if p == "home": top.add_child(UI.shadow(lb("Перекрёсток", 42, UI.TXT, "title")))
@@ -171,7 +172,7 @@ func _map() -> Control:
 	var L := UI.vbox(7); v.add_child(UI.scroll(L)); var ms: Array = [wsel + "_1", wsel + "_2", wsel + "_3", "side_" + wsel, "sec_" + wsel] if wsel != "hub" else ["final"]; for m: String in ms: L.add_child(_miss(m, tsel))
 	return h
 func _miss(m: String, t: int) -> Control:
-	var M: Dictionary = RiftData.MISS[m]; var k: String = M.get("k", "main"); var op := Profile.open(m); var D: Dictionary = Profile.miss.get(m, {}); var c: Color = {main = UI.GOLD, side = Color("#8adcff"), secret = Color("#ff7ac8")}[k]; var ok := op and Profile.tier_open(m, t); var lv := int(Profile.foe_level(m) * RiftData.DIFF[t][1])
+	var M: Dictionary = RiftData.MISS[m]; var k: String = M.get("k", "main"); var op := Profile.open(m); var D: Dictionary = Profile.miss.get(m, {}); var c: Color = {main = UI.GOLD, side = Color("#8adcff"), secret = Color("#ff7ac8")}[k]; var ok := op and Profile.tier_open(m, t); var lv := Profile.foe_level(m, t)
 	var tx := "%s  %s" % [{main = "◆", side = "◇", secret = "✧"}[k], M.n if op or k != "secret" else "Тайное воспоминание"]; if D.size() > 0: tx += "   [%s]%s" % [D.rank, " ★".repeat(int(D.tier))]
 	tx += "\n" + ("Сначала пройди на сложности ниже" if op and not ok else ("Найди портал памяти в этом мире" if not op and k == "secret" else ("Закрыто" if not op else M.get("g", "Отголоски Нулевой") + " · сила %d · награда ×%s" % [lv, str(RiftData.DIFF[t][2])])))
 	var b := btn(tx, func() -> void: _try(m, t, ok), 21, c if ok else UI.DIM, 74); b.alignment = HORIZONTAL_ALIGNMENT_LEFT; return b

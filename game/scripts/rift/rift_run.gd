@@ -165,7 +165,7 @@ func next_weather() -> void: if not loc().indoor and world.env.size() > 1: _env_
 # ------------------------------------------------ задание
 func _reset_run() -> void: in_run = true; hub = false; over = false; time = 0.0; kills = 0; deaths = 0; found = 0; step = 0; wave = 0; left = 0.0; _env_i = 0; Loot.bag = {coin = 0, gem = 0}; res = {}
 func start(m: String, tr := 0) -> void:
-	stop(); active = true; _reset_run(); mission = m; trial = ""; tier = tr; var M: Dictionary = RiftData.MISS[m]; var k: String = M.get("k", "main"); world = RiftData.world(RiftData.world_of(m)); lvl = Profile.foe_level(m); var g := gen; RiftMenu.instance.close(); var first := not Profile.done(m)
+	stop(); active = true; _reset_run(); mission = m; trial = ""; tier = tr; var M: Dictionary = RiftData.MISS[m]; var k: String = M.get("k", "main"); world = RiftData.world(RiftData.world_of(m)); lvl = Profile.foe_level(m, tier); var g := gen; RiftMenu.instance.close(); var first := not Profile.done(m)
 	var ei: int = RiftData.main_list().find(m) % world.env.size() if k == "main" else randi() % world.env.size(); _env_i = maxi(0, ei); await load_world(world.id, world.env[_env_i]); if g != gen: return
 	Sound.music(world.mus); _decor(); hud().set_play(true); main.hud.fade(0.0, 0.7); hud().place(M.n, world.n + (" · " + RiftData.DIFF[tier][0] if tier > 0 else "")); goal = M.get("g", "Войди в воспоминание")
 	if k == "secret":
@@ -211,7 +211,7 @@ func _s_collect(s: Array, g: int) -> bool:
 func _nearest(L: Array) -> void:
 	var q := 1e9; for i in L.size(): if is_instance_valid(L[i]) and not L[i].is_queued_for_deletion() and not (L[i] is Foe and L[i].dead) and h() and L[i].global_position.distance_to(h().global_position) < q: q = L[i].global_position.distance_to(h().global_position); goal_pos = L[i].global_position
 func _ambush(i: int, n: int) -> void:
-	if i % 2 == 0 and i < n: var F: Array = world.foes; for e: Foe in group([F[0], F[mini(i / 2, 2)]] if tier == 0 else [F[0], F[1], F[2]], h().global_position + h().facing() * 3.0): e._wake()
+	if i % 2 == 0 and i < n: var F: Array = world.foes; for e: Foe in group([F[0], F[mini(i / 2, 2)], F[0]] if tier == 0 else [F[0], F[1], F[2]], h().global_position + h().facing() * 3.0): e._wake()
 func _s_break(s: Array, g: int) -> bool:
 	var n: int = s[1]; var got := [0]; goal = "%s: 0/%d" % [s[2], n]; var L: Array = []
 	for i in n: var b := Breakable.new(); b.prop = "generator"; b.fixed = true; b.hp = h().S.atk * 7.0 * RiftData.DIFF[tier][1]; loc().add_child(b); b.global_position = pt("gen%d" % (i + 1)); L.append(b); b.broken.connect(func() -> void: got[0] += 1; goal = "%s: %d/%d" % [s[2], got[0], n]; hud().refresh())
@@ -222,11 +222,12 @@ func _s_break(s: Array, g: int) -> bool:
 		_nearest(L); for i in n: if not sp.has(i) and is_instance_valid(L[i]) and h().global_position.distance_to(L[i].global_position) < 10.0: sp[i] = 1; for e: Foe in group([F[i % F.size()], F[0]] if tier == 0 else [F[i % F.size()], F[0], F[1]], L[i].global_position): e._wake()
 	return true
 func _s_smash(s: Array, g: int) -> bool:
-	var n: int = s[1]; var base := Profile.st("breaks"); goal = "%s: 0/%d" % [s[2], n]
+	var n: int = s[1]; var base := Profile.st("breaks"); goal = "%s: 0/%d" % [s[2], n]; var am := 0
 	while Profile.st("breaks") - base < n:
 		await get_tree().physics_frame
 		if g != gen or over: return false
-		var c := Profile.st("breaks") - base; goal = "%s: %d/%d" % [s[2], c, n]; var L := get_tree().get_nodes_in_group("breakable"); _nearest(L); if L.size() < 2: _breakables(8)
+		var c := Profile.st("breaks") - base; if c / 3 > am: am = c / 3; _ambush(2, 9)
+		goal = "%s: %d/%d" % [s[2], c, n]; var L := get_tree().get_nodes_in_group("breakable"); _nearest(L); if L.size() < 2: _breakables(8)
 	return true
 func _s_defend(s: Array, g: int) -> bool:
 	var p := pt("c"); goal = "Доберись: " + str(s[2]); _core = RiftAlly.new(); _core.kind = "core"; _core.prop = {"Костёр беженцев": "brazier", "Сигнальный костёр": "brazier", "Пульт жизнеобеспечения": "console", "Переправа": "obelisk", "Глушитель": "generator"}.get(s[2], "pillar_hub"); _core.mhp = (420.0 + lvl * 70.0) * RiftData.DIFF[tier][1]; _core.hp = _core.mhp; loc().add_child(_core); _core.global_position = p
@@ -274,6 +275,12 @@ func _secret_open(u: RiftUse) -> void: Profile.seen["gate_" + world.id] = 1; Pro
 func _secret_fight(g: int, side := false) -> void:
 	var key: String = "sec_" + world.id; var first := not Profile.done(key); await scene(key); if g != gen or over: return
 	hud().message("Отголоски Нулевой", 2.0); var a := group(["shade", world.foes[0], "shade"], h().global_position + h().facing() * 3.5, true); for e: Foe in a: e._wake()
+	# вторая волна: эхо самой Нулевой
+	while not all_dead(a):
+		await get_tree().physics_frame
+		if g != gen or over: return
+	hud().message("Эхо Нулевой", 2.0); Sound.at("roar", h(), 0.0, 1.2); var q := snap(h().global_position + h().facing() * 4.5); a = [spawn("nulla", q, lvl, 0, false, true)] + group(["shade", world.foes[1]], q)
+	for e: Foe in a: e.aggro = 40.0; e._wake()
 	if side:
 		while not all_dead(a):
 			await get_tree().physics_frame

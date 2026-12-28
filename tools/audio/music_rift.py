@@ -69,4 +69,4 @@ def boss_r():
 def r_final():
     b = 60 / 126; m = fight(b, 24, ['Dm', 'Bb', 'F', 'C', 'Dm', 'Gm', 'Bb', 'A', 'Dm', 'Bb', 'Eb', 'A'], 1500, 1., True); play(m, NT, lambda p, d, v: strings(p, d, v, 1.6, 6, .05, .25), b, 16 * b, .95, .2, .5); play(m, NT, lambda p, d, v: saw(p, d, v, 3800, .009, .25, .02), b, 64 * b, .42, -.2, .5); play(m, TH, lambda p, d, v: strings(p, d, v, 1.7, 6, .05, .25), b, 64 * b, .9, .3, .5); return m.out(2.6, 7000, .11)
 if __name__ == '__main__':
-    for k in sys.argv[1:] or T: y = T[k](); sf.write(OUT + k + '.ogg', y.astype(np.float32), SR, format='OGG', subtype='VORBIS', compression_level=.62); print(k, round(len(y) / SR, 1), 'с', 'пик', round(float(abs(y).max()), 2), 'громк', round(float(np.sqrt((y ** 2).mean())), 3))
+    for k in sys.argv[1:] or T: y = T[k](); sf.write(OUT + k + '.ogg', y.astype(np.float32), SR, format='OGG', subtype='VORBIS', compression_level=.76); print(k, round(len(y) / SR, 1), 'с', 'пик', round(float(abs(y).max()), 2), 'громк', round(float(np.sqrt((y ** 2).mean())), 3))

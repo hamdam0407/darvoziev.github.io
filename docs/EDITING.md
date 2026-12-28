@@ -44,9 +44,11 @@ python3 tools/audio/voices.py <папка модели sherpa-onnx-supertonic-3-
 - Локации собирает `game/dev/bake_world.gd` (сцена `dev/bake_world.tscn`, нужен экран: без видеовывода растительность не сохраняется). Мелочи можно править прямо в редакторе в `game/scenes/locations/*.tscn`, но новая сборка их перезапишет.
 - Внешность — `tools/characters/cast.py`, затем `build.py <имя>` (нужны данные MakeHuman) и `godot --headless --path game -s dev/bake_characters.gd`.
 
-## Собрать APK
-1. Редактор → Управление шаблонами экспорта → скачать для 4.6.2.
-2. Настройки редактора → Экспорт → Android: пути к Android SDK и JDK 17+.
-3. Проект → Экспорт → Android → в поле Release укажите свой keystore → «Экспортировать проект».
+## Хранители Разлома: числа и задания
+Всё лежит в `game/scripts/rift/rift_data.gd`: здоровье и урон героев (`HEROES`), способности (`SKILLS`), враги (`FOES`), боссы (`BOSS`), задания (`MISS`), предметы (`GEAR`), награды (`STREAK`, `DAILY`, `ACH`). Общая сложность — множители в `foe.gd`, функция `_ready`. Диалоги — `game/data/story/rift.txt`; изменённую реплику нужно озвучить заново. Музыка и звуки: `tools/audio/music_rift.py`, `tools/audio/sfx_rift.py`.
 
-Ключ подписи в репозиторий не входит. С новым ключом старую версию на телефоне нужно сначала удалить.
+## Собрать APK
+```
+KEYSTORE=путь/iney.keystore KEY_ALIAS=iney KEY_PASS=пароль tools/build_apk.sh
+```
+Нужны Godot 4.6.2 с шаблонами экспорта, Python 3 и Android SDK. Чтобы обновление встало поверх старой версии, подписывайте **тем же ключом** и увеличивайте `version/code` в `game/export_presets.cfg`.

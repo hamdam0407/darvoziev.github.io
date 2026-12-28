@@ -110,8 +110,10 @@ func flash() -> void: _hurt.modulate.a = 0.6
 func tint(c: Color, t: float) -> void: _tint.color = Color(c, 0.0); var w := _tint.create_tween(); w.tween_property(_tint, "color:a", 0.22, 0.25); w.tween_interval(maxf(0.1, t - 0.6)); w.tween_property(_tint, "color:a", 0.0, 0.35)
 func ult_banner(t: String, c: Color) -> void: _ult.text = t; _ult.add_theme_color_override("font_color", c.lightened(0.35)); var w := _ult.create_tween(); w.tween_property(_ult, "modulate:a", 1.0, 0.08); w.tween_interval(0.7); w.tween_property(_ult, "modulate:a", 0.0, 0.35)
 func place(a: String, b: String) -> void: (_place.get_child(0) as Label).text = a; (_place.get_child(1) as Label).text = b; var w := _place.create_tween(); w.tween_property(_place, "modulate:a", 1.0, 0.6); w.tween_interval(1.9); w.tween_property(_place, "modulate:a", 0.0, 0.8)
+## На Перекрёстке подсказки стоят по центру сверху, чтобы не закрывать меню
+func place_toasts() -> void: var ms := get_viewport().get_visible_rect().size; var mm := UI.safe(get_viewport()); _toasts.position = Vector2(ms.x * 0.36, mm.y + 2) if RiftMenu.instance and RiftMenu.instance.visible and RiftMenu.instance.mode == "hub" else Vector2(mm.x, mm.y + 116)
 func toast(t: String, icon: String, c: Color) -> void:
-	var ms := get_viewport().get_visible_rect().size; var mm := UI.safe(get_viewport()); _toasts.position = Vector2(ms.x * 0.36, mm.y + 2) if RiftMenu.instance and RiftMenu.instance.visible and RiftMenu.instance.mode == "hub" else Vector2(mm.x, mm.y + 116)
+	place_toasts(); _toasts.mouse_filter = Control.MOUSE_FILTER_IGNORE   # подсказка не должна перехватывать касания
 	var h := UI.panel(Color(0.02, 0.03, 0.07, 0.85), 12); (h.get_theme_stylebox("panel") as StyleBoxFlat).border_color = Color(c, 0.7); var l := UI.label(icon + "  " + t, 23, "bold", c.lightened(0.25)); h.add_child(l); h.mouse_filter = Control.MOUSE_FILTER_IGNORE; h.modulate.a = 0.0; _toasts.add_child(h)
 	while _toasts.get_child_count() > 4: _toasts.get_child(0).free()
 	var w := h.create_tween(); w.tween_property(h, "modulate:a", 1.0, 0.2); w.tween_interval(2.8); w.tween_property(h, "modulate:a", 0.0, 0.4); w.tween_callback(h.queue_free)

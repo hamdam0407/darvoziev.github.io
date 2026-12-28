@@ -188,9 +188,9 @@ func next_main() -> String:
 	for m: String in RiftData.main_list(): if not done(m): return m
 	return ""
 func tier_open(m: String, t: int) -> bool: return t == 0 or (done(m) and int(miss[m].tier) >= t - 1)
-func foe_level(m: String) -> int:
+func foe_level(m: String, tr := 0) -> int:
 	var i := RiftData.main_list().find(m); if i < 0: i = RiftData.windex(RiftData.world_of(m)) * 3 + 1
-	return 1 + int(i * 0.95)
+	return 1 + int(i * 0.95) + tr * 9   # на «Героическом» и «Кошмаре» враги ещё и выше уровнем
 
 # --- ежедневное ---
 func today() -> int: return test_day if test_day >= 0 else int((Time.get_unix_time_from_system() + Time.get_time_zone_from_system().bias * 60) / 86400.0)
