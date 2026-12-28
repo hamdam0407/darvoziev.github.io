@@ -34,6 +34,7 @@ var _env_i := 0
 var _alive: Array = []
 var _timer := false
 var _core: RiftAlly
+var _key: OmniLight3D       ## мягкий свет со стороны камеры: в тёмных мирах фигуры не сливаются с фоном
 
 func _enter_tree() -> void: instance = self
 func _ready() -> void: process_mode = Node.PROCESS_MODE_PAUSABLE
@@ -44,6 +45,7 @@ func frames(n: int) -> void: for i in n: await get_tree().physics_frame
 func wait(t: float) -> void: await get_tree().create_timer(t, false).timeout
 func _process(d: float) -> void:
 	_bark_t -= d
+	if is_instance_valid(_key) and is_instance_valid(main.rig.target): var c := get_viewport().get_camera_3d(); var t := main.rig.target.global_position; if c: var v := c.global_position - t; v.y = 0.0; _key.global_position = t + v.normalized() * 2.6 + Vector3.UP * 2.5
 	if in_run and not busy and not over: time += d; if _timer: left -= d
 
 # ------------------------------------------------ загрузка мира
@@ -58,6 +60,7 @@ func load_world(wid: String, env: String, sp := "start") -> void:
 	var l: Location = (load("res://scenes/locations/w_%s.tscn" % wid) as PackedScene).instantiate(); main.world.add_child(l); l.begin(env); var p := Hero.new(); p.hid = Profile.hero; p.cam = main.rig; var m := l.marker(sp); p.position = m.global_position + Vector3.UP * 0.05; l.player = p; l.add_child(p); main.rig.target = p; p.died.connect(_died); p.visual.rotation.y = m.global_rotation.y
 	await frames(3)
 	if g != gen: return
+	_key = OmniLight3D.new(); _key.light_color = Color("#ffe9d6"); _key.light_energy = 1.1 if Weather.P.get(env, {}).get("dark", false) or l.indoor else 0.45; _key.omni_range = 7.5; _key.omni_attenuation = 0.8; _key.light_specular = 0.25; _key.shadow_enabled = false; l.add_child(_key)
 	p.global_position = pt(sp); main.rig.end(); if wid != "hub" or in_run: _spawn_pet()
 	main.hud.loading("")
 func _spawn_pet() -> void: if Profile.pets.has(Profile.pet): pet = RiftAlly.new(); pet.kind = Profile.pet; pet.pet = true; pet.h = h(); loc().add_child(pet); pet.global_position = h().global_position - h().facing()
@@ -190,8 +193,12 @@ func _s_kill(s: Array, g: int) -> bool:
 	var ids: Array = s.slice(2); if tier >= 1: ids.append(ids[0])
 	var a := group(ids, p, tier >= 1 or step > 1); for e: Foe in a: e._wake()
 	Sound.music("battle_r"); if not await until_dead(a, g): return false
-	if mission != "city_1" or step > 1: hud().message("Подкрепление!", 1.6); a = group(ids.slice(0, 2) + [world.foes[(step + lvl) % 3]], p); for e: Foe in a: e._wake()
-	if not await until_dead(a, g): return false
+	# подкрепления: одно, а в заданиях без босса два, последнее ведёт чемпион
+	var more := 0 if mission == "city_1" and step == 1 else (1 if RiftData.MISS[mission].s[-1][0] == "boss" else 2)
+	for w in more:
+		hud().message("Подкрепление!" if w == 0 else "Последняя волна!", 1.6); a = group(ids.slice(0, 2) + [world.foes[(step + lvl + w) % 3]], p, w == 1)
+		for e: Foe in a: e._wake()
+		if not await until_dead(a, g): return false
 	Sound.music(world.mus); return true
 func _s_collect(s: Array, g: int) -> bool:
 	var n: int = s[1]; var got := [0]; var L: Array = []; goal = "%s: 0/%d" % [s[2], n]
@@ -297,7 +304,7 @@ func start_trial(kind: String, tr := 0) -> void:
 			for b: String in B:
 				wave += 1; hud().message("Босс %d из %d" % [wave, B.size()], 2.0); if not await _boss_fight(b, c, g, false): return
 				h().heal(h().mhp * 0.25)
-			if g == gen: _results(true)
+			if g == gen: _results(wave > 0)
 
 # ------------------------------------------------ итоги
 func fail(why: String) -> void:
@@ -314,9 +321,9 @@ func _results(win: bool) -> void:
 	if over and trial == "": return
 	over = true; _timer = false; hud().set_play(false); h().lock(true); var hid := h().hid; var D: Array = RiftData.DIFF[tier]; var first := false; var g := 0; var c := 0; var xp := 0; var rank := "C"; var it := ""; var P := h(); Profile.best("best_combo", P.best_hits)
 	if trial == "":
-		var M: Dictionary = RiftData.MISS[mission]; var par := 70.0
-		for s: Array in M.get("s", []): par += {"kill": 60.0, "boss": 150.0, "collect": 110.0, "break": 100.0, "defend": 80.0, "smash": 110.0}.get(s[0], 25.0)
-		var sc := 100.0 - clampf((time - par) / par * 40.0, 0.0, 35.0) - clampf(P.taken / P.mhp * 22.0, 0.0, 40.0) - deaths * 25.0 + clampf(P.best_hits * 0.5, 0.0, 15.0) + found * 2.0; rank = "S" if sc >= 88 else ("A" if sc >= 70 else ("B" if sc >= 48 else "C")); var rm: float = {S = 1.6, A = 1.3, B = 1.1, C = 0.9}[rank]; first = not Profile.done(mission); var bs: bool = M.has("s") and M.s[-1][0] == "boss"; g = int((90 + lvl * 16) * D[2] * rm * (1.6 if bs else 1.0)); xp = int((70 + lvl * 26) * D[2] * (1.5 if bs else 1.0) * (1.4 if first else 1.0)); var old: Dictionary = Profile.miss.get(mission, {rank = "", tier = -1, n = 0})
+		var M: Dictionary = RiftData.MISS[mission]; var par := 40.0
+		for s: Array in M.get("s", []): par += {"kill": 60.0, "boss": 100.0, "collect": 75.0, "break": 75.0, "defend": 65.0, "smash": 75.0}.get(s[0], 20.0)
+		var sc := 100.0 - clampf((time - par) / par * 40.0, 0.0, 35.0) - clampf(P.taken / P.mhp * 45.0, 0.0, 60.0) - deaths * 25.0 + clampf(P.best_hits * 0.25, 0.0, 8.0) + found * 2.0; rank = "S" if sc >= 90 else ("A" if sc >= 70 else ("B" if sc >= 48 else "C")); var rm: float = {S = 1.6, A = 1.3, B = 1.1, C = 0.9}[rank]; first = not Profile.done(mission); var bs: bool = M.has("s") and M.s[-1][0] == "boss"; g = int((90 + lvl * 16) * D[2] * rm * (1.6 if bs else 1.0)); xp = int((70 + lvl * 26) * D[2] * (1.5 if bs else 1.0) * (1.4 if first else 1.0)); var old: Dictionary = Profile.miss.get(mission, {rank = "", tier = -1, n = 0})
 		if first: c += 8 + (12 if bs else 0)
 		if tier > int(old.tier): c += 6 + tier * 6 if tier > 0 else 0
 		if rank == "S" and old.rank != "S": c += 5; Profile.stat("sranks")

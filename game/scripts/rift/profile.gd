@@ -115,7 +115,8 @@ func tree_open(id: String, k: String) -> bool:
 	return false
 func tree_reset(id: String) -> bool:
 	var n := 0; for k: String in heroes[id].tree: n += heroes[id].tree[k]
-	if n == 0 or not pay(150 * n): return false
+	if n == 0: note.emit("Очки ещё не вложены", "✖", UI.BLOOD); return false
+	if not pay(150 * n): return false
 	heroes[id].tree = {}; heroes[id].pts += n; save(); changed.emit(); return true
 func skill_cost(l: int) -> Array: return [int(140 * pow(2.1, l - 1)), 0 if l < 3 else (l - 2) * 15]
 func skill_up(id: String, i: int) -> bool:
@@ -156,7 +157,12 @@ func merge(u: String) -> bool:
 	for i in 3: items.erase(a[i])
 	var n := add_item(it.id, it.r + 1); note.emit("%s — %s!" % [RiftData.GEAR[items[n].id].n, RiftData.RAR[it.r + 1].to_lower()], "✦", RiftData.RCOL[it.r + 1]); Sound.sfx("level"); save(); changed.emit(); return true
 func roll_item(luck := 0.0) -> String:
-	var x := randf() * 100.0 - luck * 6.0; var r := 4 if x < 0.6 else (3 if x < 4.0 else (2 if x < 14.0 else (1 if x < 42.0 else 0))); return add_item(RiftData.GEAR.keys().pick_random(), r)
+	# удача усиливает шансы редких ступеней плавно: чем выше редкость, тем сильнее
+	var w: Array = [58.0, 28.0, 10.0, 3.4, 0.6]; var sum := 0.0
+	for i in 5: w[i] *= pow(1.0 + luck * 0.6, i); sum += w[i]
+	var x := randf() * sum; var r := 0
+	while r < 4 and x > w[r]: x -= w[r]; r += 1
+	return add_item(RiftData.GEAR.keys().pick_random(), r)
 
 ## Итоговые характеристики героя с учётом уровня, снаряжения, древа и уз
 func hero_stats(id: String) -> Dictionary:
@@ -206,7 +212,8 @@ func streak_claim() -> bool:
 	if i == 6: roll_item(1.5)
 	Sound.sfx("coins"); save(); changed.emit(); return true
 func daily_claim(i: int) -> bool:
-	var t: Dictionary = daily.tasks[i]; var q: Array = RiftData.DAILY[t.id]; if t.got or t.n < q[2]: return false
+	var t: Dictionary = daily.tasks[i]; var q: Array = RiftData.DAILY[t.id]; if t.got: return false
+	if t.n < q[2]: note.emit("Задание ещё не выполнено", "✖", UI.BLOOD); return false
 	t.got = true; earn(q[3], q[4])
 	if daily.tasks.all(func(x: Dictionary) -> bool: return x.got) and not daily.bonus: daily.bonus = true; earn(0, 12); note.emit("Все задания дня: +12 ◆", "★", UI.GOLD)
 	Sound.sfx("coins"); save(); changed.emit(); return true

@@ -14,8 +14,9 @@ var log_ := {}
 func ok(c: bool, t: String) -> void: printerr("[OK] " if c else "[FAIL] ", t); fails += 0 if c else 1
 func frames(n: int) -> void: for i in n: await get_tree().process_frame
 func snap(p: String) -> void: await T.snap(p)
-func _ready() -> void: process_mode = Node.PROCESS_MODE_ALWAYS; process_physics_priority = -10; R = RiftRun.instance; Settings.quality = 2; Settings.apply(); wipe(); await call("t_" + A[1]); printerr("ИТОГ: ошибок %d" % fails); get_tree().quit(1 if fails else 0)
-func wipe() -> void:
+func _ready() -> void: process_mode = Node.PROCESS_MODE_ALWAYS; process_physics_priority = -10; R = RiftRun.instance; Settings.quality = 2; Settings.apply(); wipe(A[1] != "camp"); await call("t_" + A[1]); printerr("ИТОГ: ошибок %d" % fails); get_tree().quit(1 if fails else 0)
+func wipe(yes := true) -> void:
+	if not yes: return
 	for e: String in ["", ".bak", ".tmp"]: DirAccess.remove_absolute(ProjectSettings.globalize_path(Profile.PATH + e))
 	Profile.fresh(); Profile.seen["intro"] = 1; Profile.roll_day()
 func rich(l := 20) -> void:
@@ -37,7 +38,7 @@ func _physics_process(d: float) -> void:
 	if e:
 		var to := e.global_position - h.global_position; to.y = 0.0; var far: float = 7.0 if h.D.near.size() > 0 and h.hid != "eon" else 1.9; if to.length() > far: go = h.nav_dir(e.global_position)
 		if e.st == Enemy.S.WIND and e.act_t > e._w - 0.16 and e.act_t < e._w and h.busy <= 0.3 and not has_meta("x%d" % e.get_instance_id()):
-			set_meta("x%d" % e.get_instance_id(), 1); get_tree().create_timer(0.5).timeout.connect(func() -> void: remove_meta("x%d" % e.get_instance_id()))
+			var mk := "x%d" % e.get_instance_id(); set_meta(mk, 1); get_tree().create_timer(0.5).timeout.connect(func() -> void: remove_meta(mk))
 			if randf() > skill: pass
 			elif e.act == "nova": h.jump()
 			elif to.length() < 3.0 and randf() < 0.4: h.want_block = true; h.blocking = true; h.block_t = 0.0
@@ -68,7 +69,8 @@ var _res := {}
 func _fin(r: Dictionary) -> void: _res = r
 func t_run() -> void:
 	seed(3); var m := A[2]; var id := A[3]; var tr := int(A[4]) if A.size() > 4 else 0; var l := int(A[5]) if A.size() > 5 else Profile.foe_level(m) if m in RiftData.MISS else 10
-	rich(l); done_all(); arm(id, l); Profile.hero = id; if A.size() > 6: shots = A[6]; every = int(A[7]) if A.size() > 7 else 90
+	rich(l); done_all(); arm(id, l); Profile.hero = id; for q: String in RiftData.BOSS: Profile.seen["b_" + q] = 1
+	if A.size() > 6: shots = A[6]; every = int(A[7]) if A.size() > 7 else 90
 	var r := await play(m, tr); ok(not r.is_empty() and not r.has("lost"), "%s %s ур.%d: %s время %.0f, урон %s/%d, серия %s, смертей %d" % [m, id, l, r.get("rank", "НЕТ"), R.time, r.get("taken", -1), R.h().mhp if R.h() else 0, r.get("combo", 0), R.deaths])
 	if shots != "": await frames(10); await snap(shots + "/result.png")
 func t_hub() -> void:
@@ -96,3 +98,108 @@ func t_moves() -> void:
 				while h.strike > 0.0: await T.frames(1)
 				await T.frames(3)
 			await snap("%s/%s_%02d_%s.png" % [A[3], id, n, w]); n += 1
+## Экономика, развитие, ежедневное: проверяется каждая операция профиля
+func t_econ() -> void:
+	seed(1); var P := Profile; ok(P.gold == 200 and P.cry == 20 and P.heroes.keys() == ["bran"], "новый профиль: 200 золота, 20 кристаллов, Бран")
+	ok(not P.pay(201) and P.gold == 200, "нельзя уйти в минус"); ok(P.pay(50, 5) and P.gold == 150 and P.cry == 15, "покупка списывает точную сумму"); P.gold = 100000; P.cry = 5000
+	var u0: String = P.heroes.bran.gear.weapon; var a := P.hero_stats("bran"); var g := P.gold; var c := P.item_cost(u0); ok(P.item_up(u0) and P.gold == g - c and P.hero_stats("bran").atk > a.atk, "улучшение оружия усиливает атаку")
+	while P.item_up(u0): pass
+	ok(P.items[u0].l == P.item_max(u0) and not P.item_up(u0), "предел улучшения %d" % P.items[u0].l); ok(not P.item_sell(u0), "надетое не продаётся")
+	var b := P.add_item("edge", 1); g = P.gold; c = P.item_price(b); ok(P.item_sell(b) and P.gold == g + c and not P.items.has(b), "продажа"); ok(not P.equip("bran", "armor", P.add_item("edge", 2)), "оружие не надевается вместо брони")
+	var m: Array = []; for i in 3: m.append(P.add_item("tear", 2))
+	var n := P.items.size(); ok(P.merge(m[0]) and P.items.size() == n - 2 and P.items.values()[-1].r == 3, "слияние трёх в более редкий"); ok(not P.merge(P.items.keys()[-1]), "слияние одного отклонено")
+	for i in 5: P.add_xp("bran", 3000)
+	ok(P.heroes.bran.lvl > 5 and P.heroes.bran.pts == P.heroes.bran.lvl - 1, "опыт: уровень %d, очков %d" % [P.heroes.bran.lvl, P.heroes.bran.pts]); a = P.hero_stats("bran")
+	ok(not P.tree_up("bran", "crush", 3) or P.tree("bran", "might") > 0, "закрытый узел не качается"); for B: Array in RiftData.TREE: for q: Array in B[2]: var z := P.tree_up("bran", q[0], q[3]); ok(z and P.tree("bran", q[0]) == 1, "древо: " + q[1])
+	ok(P.hero_stats("bran").hp > a.hp, "«Живучесть» увеличила здоровье"); var pts: int = P.heroes.bran.pts; ok(P.tree_reset("bran") and P.heroes.bran.pts == pts + 12 and P.heroes.bran.tree.is_empty(), "сброс древа вернул очки"); ok(P.skill_up("bran", 0) and P.heroes.bran.sk[0] == 2, "улучшение способности"); P.heroes.bran.lvl = 1; ok(not P.skill_up("bran", 0), "способность требует уровень"); P.heroes.bran.lvl = 60; P.heroes.bran.lvl = 49; P.add_xp("bran", 999999); ok(P.heroes.bran.lvl == 50, "потолок уровня 50")
+	for id: String in RiftData.ORDER:
+		if id == "bran": continue
+		var uu: Dictionary = RiftData.HEROES[id].unlock; P.gold = 0; P.cry = 0; ok(not P.unlock(id) or P.can_free(id), "без условий закрыт: " + id)
+		if P.heroes.has(id): continue
+		if uu.has("gold") or uu.has("cry"): P.gold = uu.get("gold", 0); P.cry = uu.get("cry", 0); ok(P.unlock(id) and P.gold + P.cry == 0, "куплен %s: %s" % [id, P.unlock_text(id)]); P.heroes.erase(id)
+		if uu.has("quest"): P.miss[uu.quest] = {rank = "A", tier = 0, n = 1}
+		if uu.has("ach"): P.stats[RiftData.ACH[uu.ach][2]] = 999
+		if uu.has("quest") or uu.has("ach"): ok(P.unlock(id), "открыт бесплатно: " + id)
+		else: P.gold = 99999; P.cry = 999; P.unlock(id)
+	P.gold = 50000; P.cry = 5000; for k in 3: var it := P.buy_chest(k); ok(it != "" and P.items.has(it) and (k < 2 or P.items[it].r >= 2), "сундук %d: редкость %d" % [k, P.items[it].r])
+	ok(P.buy_chest(0) == "", "бесплатный сундук раз в день"); for i in 4: ok(P.buy_offer(i) != "" and P.buy_offer(i) == "", "товар дня %d" % i)
+	for id: String in RiftData.PETS: ok(P.pets.has(id) or P.pet_buy(id), "питомец " + RiftData.PETS[id][0])
+	P.test_day = 100; P.streak = {}; P.roll_day(); var got: Array = []
+	for d in 9:
+		P.test_day = 100 + d; P.roll_day(); g = P.gold + P.cry * 1000; ok(P.streak_ready() and P.streak_claim() and P.gold + P.cry * 1000 > g and not P.streak_claim(), "подарок, день %d (серия %d)" % [d + 1, P.streak.n]); got.append(P.streak.n)
+	P.test_day = 120; ok(P.streak_index() == 0, "пропуск дней сбрасывает серию"); P.roll_day(); ok(not P.daily.free and P.daily.tasks.size() == 3, "новые сутки: новые задания и сундук")
+	for i in 3: var t: Dictionary = P.daily.tasks[i]; var q: Array = RiftData.DAILY[t.id]; ok(not P.daily_claim(i), "невыполненное не выдаётся: " + q[0]); P.stat(q[1], q[2]); g = P.gold; ok(P.daily_claim(i) and P.gold == g + q[3] and not P.daily_claim(i), "задание дня: " + q[0])
+	ok(P.daily.bonus, "бонус за три задания"); for x: String in RiftData.ACH: P.stats[RiftData.ACH[x][2]] = maxi(P.st(RiftData.ACH[x][2]), RiftData.ACH[x][3]); c = P.cry; ok(P.ach_claim(x) and P.cry == c + RiftData.ACH[x][4] and not P.ach_claim(x), "достижение: " + RiftData.ACH[x][0])
+	P.test_day = -1; var cnt := [0, 0, 0, 0, 0]; for i in 4000: cnt[P.items[P.roll_item(0.4)].r] += 1
+	print("золотой сундук, доли редкостей: ", cnt.map(func(x: int) -> float: return snappedf(x / 40.0, 0.1))); ok(absf((4000 - cnt[0]) / 40.0 - 50.0) < 3.0, "шанс редкой вещи совпадает с надписью")
+func t_save() -> void:
+	seed(2); rich(17); done_all(9); arm("yara", 17); Profile.hero = "yara"; Profile.lore["city1"] = 1; Profile.pets["pet_cub"] = 1; Profile.pet = "pet_cub"; Profile.trials = {surv = 7}; Profile.stat("kills", 321); var f := func() -> String: return JSON.stringify(dump(), "", true)
+	var a: String = f.call(); ok(Profile.save(), "запись"); Profile.fresh(); ok(f.call() != a, "профиль сброшен в памяти"); Profile.load_all(); ok(f.call() == a, "после загрузки всё совпадает до символа"); ok(typeof(Profile.heroes.yara.lvl) == TYPE_INT, "целые числа остались целыми"); Profile.gold += 5; Profile.save()
+	var x := FileAccess.open(Profile.PATH, FileAccess.WRITE); x.store_string("{\"gold\": 1, оборв"); x.close(); Profile.load_all(); ok(f.call() == a, "повреждённый файл: поднялась резервная копия"); Profile.save(); Profile.load_all(); ok(f.call() == a, "и снова сохраняется")
+	for e: String in ["", ".bak"]: var y := FileAccess.open(Profile.PATH + e, FileAccess.WRITE); y.store_string("мусор"); y.close()
+	Profile.load_all(); ok(Profile.gold == 200 and Profile.heroes.size() == 1, "оба файла испорчены: новый профиль без сбоя"); ok(FileAccess.file_exists("user://rift.json"), "файл на месте")
+func buttons(n: Node, o: Array = []) -> Array:
+	if n is BaseButton and n.is_visible_in_tree() and not n.is_queued_for_deletion(): o.append(n)
+	for c in n.get_children(): buttons(c, o)
+	return o
+func dump() -> Dictionary:
+	var d := {}; for k: String in Profile._fields(): d[k] = Profile.get(k)
+	return d
+func sig() -> String: var M := RiftMenu.instance; return JSON.stringify([dump(), M.mode, M.page, M.sel, M.slot, M.pick, M.wsel, M.tsel, M.sub, M.visible, R.in_run, R.mission, R.trial, R.gen, M.root.get_child_count(), Settings.quality, inst_to_dict(Settings)], "", true)
+## Нажать каждую кнопку на каждом экране Перекрёстка и убедиться, что она что-то делает
+func t_ui() -> void:
+	seed(4); rich(14); for i in 3: Profile.add_item("tear", 0)
+	done_all(int(A[3]) if A.size() > 3 else 13); Profile.gold = 90000; R.fast = true; var notes := [0]; Profile.note.connect(func(_a: String, _b: String, _c: Color) -> void: notes[0] += 1); await R.enter_hub(); await frames(5); var M := RiftMenu.instance; var tot := 0; var dead: Array = []; var base := {}; for k: String in Profile._fields(): base[k] = Profile.get(k).duplicate(true) if Profile.get(k) is Dictionary else Profile.get(k)
+	for S: Array in {home = [["home", ""]], map = [["map", ""]], heroes = [["heroes", ""], ["heroes", "sk"], ["heroes", "st"], ["heroes", "bond"]], gear = [["gear", ""]], skills = [["skills", ""]], rest = [["quests", ""], ["settings", ""], ["book", "ach"], ["book", "lore"], ["book", "best"], ["book", "stat"]], shop = [["shop", ""]]}[A[2]]:
+		var i := 0; var n := 1
+		while i < n:
+			for k: String in base: Profile.set(k, base[k].duplicate(true) if base[k] is Dictionary else base[k])
+			if not R.hub: await R.enter_hub(); await frames(3)
+			M.sel = "bran"; M.pick = Profile.items.keys()[-1] if S[0] == "gear" else ""; M.slot = "a1" if S[0] == "gear" else "weapon"; M.wsel = "city"; M.tsel = 0; M.sub = S[1]; M.open(S[0]); await frames(2); var L := buttons(M.root); n = L.size(); if i >= n: break
+			var b: Button = L[i]; var tx := b.text.replace("\n", " · "); i += 1; tot += 1; if b.disabled: continue
+			var a := sig(); var nn: int = notes[0]; b.pressed.emit(); if b.toggle_mode: b.button_pressed = not b.button_pressed
+			await frames(3); if sig() == a and notes[0] == nn: dead.append("%s/%s «%s»" % [S[0], S[1], tx])
+	ok(tot > 0, "экран %s: нажато кнопок %d" % [A[2], tot]); print("без видимого действия: ", dead)
+func until(c: Callable, lim: float) -> void:
+	var t := 0.0
+	while not c.call() and t < lim: await get_tree().process_frame; t += 1.0 / 60.0
+func press(t: String) -> bool:
+	for b: Button in buttons(get_tree().root): if b.text.contains(t): b.pressed.emit(); return true
+	printerr("  нет кнопки: ", t); return false
+## Пауза, смерть, подъём, перезапуск, возврат, выход в меню и обратно — на настоящих кнопках
+func t_flow() -> void:
+	seed(6); rich(10); done_all(8); Profile.hero = "bran"; arm("bran", 10); var M := RiftMenu.instance; R.start("king_2"); await until(func() -> bool: return RiftHud.instance.pad.visible and R.in_run and R.h() != null and not R.h().locked, 12.0); ok(R.in_run and not M.visible, "задание началось")
+	R.main._back(); await frames(3); ok(get_tree().paused and M.mode == "pause", "«Назад» ставит паузу"); var t := R.time; await frames(20); ok(R.time == t, "время стоит"); press("Настройки"); await frames(2); press("Назад"); await frames(2); press("Продолжить"); await frames(3); ok(not get_tree().paused and not M.visible, "продолжение")
+	R.h().hurt(99999.0, Vector3.FORWARD); await until(func() -> bool: return M.mode == "lost", 6.0); ok(M.mode == "lost", "поражение: окно"); if M.mode == "lost": press("Подняться"); await frames(5); ok(not R.h().dead and R.h().hp > 0.0 and R.deaths == 1 and not M.visible, "герой поднялся, здоровье %d" % R.h().hp)
+	R.fail("Проверка"); await until(func() -> bool: return M.mode == "lost", 4.0); ok(M.mode == "lost", "провал цели: окно"); var g := R.gen; press("Начать заново"); await until(func() -> bool: return R.gen != g and R.in_run and R.h() != null and not R.h().locked and RiftHud.instance.pad.visible, 12.0); ok(R.in_run and R.deaths == 0 and R.time < 3.0, "перезапуск")
+	R.main._back(); await frames(3); press("На Перекрёсток"); await until(func() -> bool: return R.hub and M.visible, 10.0); ok(M.mode == "hub", "вернулись на Перекрёсток"); press("Миры"); await frames(3); ok(M.page == "map", "карта"); R.main._back(); await frames(3); ok(M.page == "home", "«Назад» с карты"); press("Выход"); await until(func() -> bool: return R.main.menu.visible and not R.active and buttons(R.main.menu).size() > 0, 10.0); ok(R.main.menu.visible and not R.active, "главное меню"); press("Хранители"); await until(func() -> bool: return R.hub and M.visible, 10.0); ok(M.visible, "снова Перекрёсток")
+## Поход с нуля: camp <с какого> <сколько> <мастерство бота> [герой]; между заданиями тратит награды как обычный игрок
+func t_camp() -> void:
+	seed(int(A[2]) + 7); skill = float(A[4]); Profile.load_all(); Profile.seen["intro"] = 1; if A.size() > 5 and Profile.heroes.has(A[5]): Profile.hero = A[5]
+	for i in int(A[3]):
+		var m := Profile.next_main(); if m == "": break
+		var H: Dictionary = Profile.heroes[Profile.hero]; var l0: int = H.lvl; var r := await play(m, 0, 420.0); if r.is_empty() or r.has("lost"): r = await play(m, 0, 420.0)
+		ok(not r.is_empty() and not r.has("lost"), "%s %s ур.%d (враги %d) ранг %s время %.0f урон %.0f%% смертей %d → ур.%d, золото %d, ◆%d, сила %d" % [m, Profile.hero, l0, Profile.foe_level(m), r.get("rank", "-"), R.time, float(r.get("taken", 0)) / R.h().mhp * 100.0, R.deaths, H.lvl, Profile.gold, Profile.cry, Profile.power(Profile.hero)])
+		if not Profile.done(m): break
+		spend(); Profile.save()
+func spend() -> void:
+	var id := Profile.hero; var H: Dictionary = Profile.heroes[id]
+	for a: String in RiftData.ACH: Profile.ach_claim(a)
+	for q: String in ["weapon", "armor", "a1", "a2"]:
+		var b := ""; var v := -1.0
+		for u: String in Profile.items: if RiftData.GEAR[Profile.items[u].id].s == Profile.slot_type(q) and (Profile.owner_of(u) == "" or H.gear.get(q, "") == u): var x: float = RiftData.RMUL[Profile.items[u].r] * (1.0 + 0.12 * Profile.items[u].l); if x > v: v = x; b = u
+		if b != "": Profile.equip(id, q, b)
+	for k: String in ["might", "vigor", "crush", "wall", "focus", "flow"]: while Profile.tree_up(id, k, 3): pass
+	for n in 6:
+		for i in 4: if H.sk[i] < 5 and H.lvl >= H.sk[i] * 4 and Profile.gold >= Profile.skill_cost(H.sk[i])[0] and Profile.cry >= Profile.skill_cost(H.sk[i])[1]: Profile.skill_up(id, i)
+		for q: String in ["weapon", "armor"]: if H.gear.has(q) and Profile.items[H.gear[q]].l < Profile.item_max(H.gear[q]) and Profile.gold >= Profile.item_cost(H.gear[q]): Profile.item_up(H.gear[q])
+## Снимки атак босса: boss <босс> <папка>
+func t_boss() -> void:
+	seed(8); rich(20); done_all(); var b := A[2]; var B: Dictionary = RiftData.BOSS[b]; Profile.hero = {b_city = "yara", b_king = "orvin", b_root = "kai", b_zero = "vera", b_ice = "bran", b_lava = "ilmar", b_sun = "astra", b_city2 = "eon", nulla = "eon"}[b]; arm(Profile.hero, 20); R.fast = true; Loot.bag = {coin = 0, gem = 0}; R.stop(); R._reset_run(); R.mission = "city_3"; R.world = RiftData.world("hub")
+	for w: Dictionary in RiftData.WORLDS: if w.boss == b or (b == "b_city2" and w.id == "station"): R.world = w
+	await R.load_world(R.world.id, R.world.env[-1], "boss" if R.world.id != "hub" else "start"); RiftMenu.instance.close(); RiftHud.instance.set_play(true); T.get_parent().hud.fade(0, 0); var h := R.h(); h.S.def = 9999.0; h.mhp = 1e6; h.hp = 1e6
+	var e := R.spawn(b, h.global_position + Vector3(0, 0, 4.5), 20, 0, false); R.boss = e; RiftHud.instance.boss = e; e.max_hp = 1e6; e.hp = 1e6; e._wake(); await T.frames(20); var n := 0; var acts: Array = []; for f: Array in B.ph: for a: String in f: if a not in acts: acts.append(a)
+	for a: String in acts:
+		e.phase = n / 3; for i in 200: if e.st in [Enemy.S.WIND, Enemy.S.RECOVER]: await T.frames(1)
+		if e.global_position.distance_to(h.global_position) > 6.0: e.global_position = R.snap(h.global_position + Vector3(0, 0, 4.0))
+		R.main.rig.yaw = atan2(h.global_position.x - e.global_position.x, h.global_position.z - e.global_position.z) + 0.5; h.auto = true; e._start(a); await T.frames(int(maxf(e._w, 0.2) * 60.0) - 6); await snap("%s/%s_%02d_%s.png" % [A[3], b, n, a]); await T.frames(12); await snap("%s/%s_%02d_%s2.png" % [A[3], b, n, a]); n += 1; e.cd = 99.0; await T.frames(20)

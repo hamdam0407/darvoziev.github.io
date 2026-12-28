@@ -8,6 +8,7 @@ var _pool: Array[AudioStreamPlayer] = []
 var _voice: AudioStreamPlayer
 var _cache := {}
 
+var _mt: Array[Tween] = [null, null]
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	for i in 2: var p := AudioStreamPlayer.new(); p.bus = "Music"; p.volume_db = -60; add_child(p); _m.append(p)
@@ -21,10 +22,11 @@ func stream(path: String) -> AudioStream:
 func music(n: String, fade := 2.5) -> void:
 	if n == _track: return
 	_track = n; var old := _m[_cur]; _cur = 1 - _cur; var p := _m[_cur]
-	create_tween().tween_property(old, "volume_db", -60.0, fade).finished.connect(func() -> void: if old != _m[_cur]: old.stop())
+	for t: Tween in _mt: if t and t.is_valid(): t.kill()
+	_mt[0] = create_tween(); _mt[0].tween_property(old, "volume_db", -60.0, fade).finished.connect(old.stop)
 	var s := stream("res://audio/music/%s.ogg" % n) if n != "" else null
 	if s == null: return
-	(s as AudioStreamOggVorbis).loop = true; p.stream = s; p.play(); create_tween().tween_property(p, "volume_db", -5.0, fade)
+	(s as AudioStreamOggVorbis).loop = true; p.volume_db = -60.0; p.stream = s; p.play(); _mt[1] = create_tween(); _mt[1].tween_property(p, "volume_db", -5.0, fade)
 
 func ambience(layers: Dictionary) -> void:
 	for k: String in _amb.keys():

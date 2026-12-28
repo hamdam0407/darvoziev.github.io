@@ -4,11 +4,13 @@ extends Node
 static var slowed := 0.0
 static var slow_k := 0.2
 var h: Hero
-func _physics_process(d: float) -> void: slowed = maxf(0.0, slowed - d)
+signal tick   ## такт физики этого узла: вместе с узлом исчезают и ожидания
+func _physics_process(d: float) -> void: slowed = maxf(0.0, slowed - d); tick.emit()
 func _exit_tree() -> void: slowed = 0.0
 func loc() -> Location: return Location.current
 func alive() -> bool: return is_inside_tree() and is_instance_valid(h) and not h.dead and loc() != null
-func wait(t: float) -> void: await get_tree().create_timer(t, false).timeout
+## Ожидание живёт вместе с узлом: при выходе из мира приём просто обрывается
+func wait(t: float) -> void: var w := create_tween(); w.tween_interval(maxf(t, 0.001)); await w.finished
 func cast(s: Dictionary, lvl: int) -> void:
 	var k := 1.0 + 0.22 * (lvl - 1); var ult := s.has("ult"); var foe: Foe = h.foe_near(16.0); if foe: h.face_now(foe.global_position)
 	h.cur = {shot = "", l = 0.0}; h.strike = -1.0; var sp := 1.25 if ult else (1.35 if s.a != "bow" else 1.7); h.visual.play(s.a, 0.07, sp, true); var w := float(Hero.HIT.get(s.a, 0.3)) / sp / h.hasted(); h.busy = maxf(w + 0.22, h.visual.length(s.a) / sp * 0.6) if s.t not in ["dash", "blink"] else 0.3; h.inv_t = maxf(h.inv_t, 0.8 if ult else 0.2)
@@ -57,7 +59,7 @@ func dash(s: Dictionary, k: float) -> void:
 	var c: Color = RiftData.ELEM[s.el][1]; var dir := h.facing(); var iv := h._stick(); if iv.length() > 0.3 and not h.foe_near(9.0): dir = (Basis(Vector3.UP, h.cam.yaw) * Vector3(iv.x, 0, iv.y)).normalized()
 	var t := float(s.len) / 22.0; h.dodge_v = dir * 22.0; h.inv_t = t + 0.1; h.dodge_t = 9.0; h.busy = t; h.face_now(h.global_position + dir); h.visual.play("run", 0.03, 2.0); Sound.at("dodge", h, 0.0, 0.8); Sound.at(snd(s.el), h, -6.0); var seen := {}
 	while t > 0.0 and alive():
-		await get_tree().physics_frame
+		await tick
 		t -= get_physics_process_delta_time(); FX.particles(h.global_position + Vector3.UP * 0.6, "glow", c, 5, 0.5, 1.2, 0.45)
 		for e: Foe in loc().enemies(): if not seen.has(e) and e.global_position.distance_to(h.global_position) < 1.7 + e.radius: seen[e] = 1; h._deal(e, float(s.m) * k, dir, 6.0, true, s.el, s.get("fx", ""), true); RFX.slash(h.visual, c)
 		for b: Breakable in get_tree().get_nodes_in_group("breakable"): if b.global_position.distance_to(h.global_position) < 1.5: b.hurt(999, dir)
@@ -131,7 +133,7 @@ func drop(n: Node3D) -> void:
 func orbital(s: Dictionary, k: float) -> void:
 	var c: Color = RiftData.ELEM[s.el][1]; var foe: Foe = h.foe_near(20.0); var p := foe.global_position if foe else h.global_position + h.facing() * 5.0; var t := float(s.dur); var n := RFX.beam(p, p + Vector3.UP * 30.0, c, 0.75, t); var fl := RFX.quad("glow", Color(c, 0.9), Vector2.ONE * 7.0); n.add_child(fl); fl.position.y = -14.9; Sound.at("beam", h, 2.0); var tick := 0.0
 	while t > 0.0 and alive():
-		await get_tree().physics_frame
+		await tick
 		var d := get_physics_process_delta_time(); t -= d; tick -= d; foe = null; var bd := 14.0; for e: Foe in loc().enemies(): var q := e.global_position.distance_to(p); if q < bd: bd = q; foe = e
 		if foe: p = p.move_toward(foe.global_position, 6.5 * d)
 		if is_instance_valid(n): n.global_position = p + Vector3.UP * 15.0; n.scale = Vector3(1, 1, 1) * (1.0 + 0.08 * sin(t * 40.0)); n.scale.y = 1.0
@@ -141,7 +143,7 @@ func hole(s: Dictionary, k: float) -> void:
 	for i in 3: var q := RFX.quad("ring", Color(c.lightened(0.2 * i), 0.9), Vector2.ONE * (3.4 + i * 1.1)); q.rotation = Vector3(0.4 + 0.2 * i, 0, 0.3 * i); n.add_child(q); q.create_tween().set_loops().tween_property(q, "rotation:y", TAU, 0.9 + 0.4 * i).from(0.0)
 	n.scale = Vector3.ONE * 0.1; n.create_tween().tween_property(n, "scale", Vector3.ONE, 0.4); Sound.at("hole", n, 2.0); var t := float(s.dur); var tick := 0.0
 	while t > 0.0 and alive():
-		await get_tree().physics_frame
+		await tick
 		var d := get_physics_process_delta_time(); t -= d; tick -= d
 		for e: Foe in loc().enemies(): var to := n.global_position - e.global_position; to.y = 0.0; if to.length() < float(s.r) and to.length() > 0.6: e.kb = to.normalized() * (7.0 if not e.k.has("ph") else 2.2); if not e.k.has("ph"): e.stagger(0.3)
 		if tick <= 0.0: tick = 0.25; h._area(p - Vector3.UP * 1.6, 3.2, float(s.m) * 0.4 * k / (float(s.dur) / 0.25), "", s.el, 0.0, true); FX.particles(p, "glow", c, 8, 0.5, 5.0, 0.2, 0.0)

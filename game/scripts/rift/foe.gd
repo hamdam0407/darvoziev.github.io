@@ -40,8 +40,8 @@ var _last_p := Vector3.ZERO
 
 func _ready() -> void:
 	bossy = RiftData.BOSS.has(id); k = (RiftData.BOSS[id] if bossy else RiftData.FOES[id]).duplicate(); setup(k.get("vis", id)); fly = k.get("fly", 0.0); visual.scale = Vector3.ONE * float(k.sc) * (1.14 if champ else 1.0); visual.position.y = fly * 0.45 if fly > 0.0 else 0.0
-	collision_layer = 8; collision_mask = 1 | 8; add_to_group("enemy"); home = global_position; var p: float = RiftData.DIFF[tier][1]; max_hp = float(k.hp) * (1.5 if bossy else 1.25) * (1.0 + 0.15 * (lvl - 1)) * p * (2.4 if champ else 1.0) * (0.12 if clone else 1.0); hp = max_hp
-	k.d = float(k.dmg) * (1.0 + 0.085 * (lvl - 1)) * (1.0 + (p - 1.0) * 0.55) * (1.25 if champ else 1.0) * (0.45 if clone else 1.0); k.dfn = float(k.def) + lvl * 0.4; poise = max_hp * 0.17; radius = 0.6 if k.get("vis", id) == "wolf" else 0.32 * float(k.sc); cd = randf_range(0.6, 1.8); spin = [-1.0, 1.0].pick_random(); aggro = 15.0
+	collision_layer = 8; collision_mask = 1 | 8; add_to_group("enemy"); home = global_position; var p: float = RiftData.DIFF[tier][1]; max_hp = float(k.hp) * (3.4 if bossy else 1.7) * (1.0 + 0.15 * (lvl - 1)) * p * (2.4 if champ else 1.0) * (0.12 if clone else 1.0); hp = max_hp
+	k.d = float(k.dmg) * 1.3 * (1.0 + 0.105 * (lvl - 1)) * (1.0 + (p - 1.0) * 0.55) * (1.25 if champ else 1.0) * (0.45 if clone else 1.0); k.dfn = float(k.def) + lvl * 0.4; poise = max_hp * 0.17; radius = 0.6 if k.get("vis", id) == "wolf" else 0.32 * float(k.sc); cd = randf_range(0.6, 1.8); spin = [-1.0, 1.0].pick_random(); aggro = 15.0
 	if visual.is_wolf: (get_child(1) as CollisionShape3D).position.y = 0.86
 	elif float(k.sc) > 1.2: ((get_child(1) as CollisionShape3D).shape as CapsuleShape3D).radius = 0.42
 	if k.has("wpn"): visual.attach("weapon", k.wpn, "hand_r", Vector3(-0.02, -0.08, 0.05), Vector3(180, 0, 60) if not str(k.wpn).begins_with("w_staff") else Vector3(0, 0, 80), 1.15)
@@ -246,9 +246,9 @@ func _release(pl: Hero, to: Vector3, dist: float) -> void:
 func _aim(o: Vector3, pl: Hero) -> Vector3: return (aim_at().global_position + Vector3.UP * 1.1 + pl.velocity * 0.12 - o).normalized()
 func _shot(o: Vector3, dir: Vector3, m: float) -> void: RiftShot.fire(self, o + dir * 0.5, dir * (12.0 if not bossy else 14.0), {dmg = float(k.d) * m, col = col(), home = 0.7, kind = "orb", life = 3.0, fx = "chill" if k.has("chill") else "", size = 1.3}); Sound.at("orb", self, -7.0)
 func _fall(p: Vector3) -> void:
-	p = Location.current.ground(p); RFX.warn(p, 1.7, 0.85); await get_tree().create_timer(0.55, false).timeout
+	p = Location.current.ground(p); RFX.warn(p, 1.7, 0.85); await _wait(0.55)
 	if not is_inside_tree() or dead: return
-	RFX.beam(p, p + Vector3.UP * 14.0, col(), 0.35, 0.22); await get_tree().create_timer(0.3, false).timeout
+	RFX.beam(p, p + Vector3.UP * 14.0, col(), 0.35, 0.22); await _wait(0.3)
 	if not is_inside_tree() or dead: return
 	_hit_circle(p, 1.7, 0.95, true); RFX.boom(p + Vector3.UP * 0.3, 1.6, col()); Sound.at("boom", self, -9.0, 1.2)
 func _spikes(p: Vector3, dir: Vector3) -> void:
@@ -321,3 +321,5 @@ func _die() -> void:
 	else: visual.play("death", 0.08, 1.6, true)
 	if fly > 0.0: create_tween().tween_property(visual, "position:y", -0.6, 0.5).set_ease(Tween.EASE_IN)
 	var tw := create_tween(); tw.tween_interval(0.9); tw.tween_callback(func() -> void: FX.particles(global_position + Vector3.UP * 0.4, "glow", c, 20, 0.9, 1.4, 0.2, 2.0)); tw.tween_property(visual, "scale", Vector3.ONE * 0.02, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN); tw.tween_callback(queue_free)
+## Ожидание, привязанное к узлу: если противник исчез, продолжения просто не будет
+func _wait(t: float) -> void: var w := create_tween(); w.tween_interval(t); await w.finished

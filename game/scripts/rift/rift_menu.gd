@@ -192,7 +192,7 @@ func _quests() -> Control:
 # ------------------------------------------------ лавка
 func _shop() -> Control:
 	var h := UI.hbox(14); var a := panel(); h.add_child(grow(a)); var v := UI.vbox(8); a.add_child(v); v.add_child(lb("Сундуки", 28, UI.GOLD, "title"))
-	for q: Array in [[0, "Сундук путника", "Раз в день бесплатно", "Открыть" if not Profile.daily.free else "Завтра", "#8affb0"], [1, "Сундук кузнеца", "Шанс редкой вещи или лучше: 44%", "350 ●", "#ffd27a"], [2, "Сундук Разлома", "Всегда эпическая вещь или лучше", "45 ◆", "#c08aff"]]: var r := UI.hbox(8); v.add_child(r); var t := grow(UI.vbox(0)); r.add_child(t); t.add_child(lb(q[1], 23, Color(q[4]), "bold")); t.add_child(lb(q[2], 18, UI.DIM)); var b := btn(q[3], func() -> void: _opened(Profile.buy_chest(q[0])), 22, Color(q[4]), 56, true); b.custom_minimum_size.x = 150; r.add_child(b)
+	for q: Array in [[0, "Сундук путника", "Раз в день бесплатно", "Открыть" if not Profile.daily.free else "Завтра", "#8affb0"], [1, "Сундук кузнеца", "Шанс редкой вещи или лучше: 50%", "350 ●", "#ffd27a"], [2, "Сундук Разлома", "Всегда эпическая вещь или лучше", "45 ◆", "#c08aff"]]: var r := UI.hbox(8); v.add_child(r); var t := grow(UI.vbox(0)); r.add_child(t); t.add_child(lb(q[1], 23, Color(q[4]), "bold")); t.add_child(lb(q[2], 18, UI.DIM)); var b := btn(q[3], func() -> void: _opened(Profile.buy_chest(q[0])), 22, Color(q[4]), 56, true); b.custom_minimum_size.x = 150; r.add_child(b)
 	v.add_child(lb("Товары дня", 28, UI.GOLD, "title")); var g := GridContainer.new(); g.columns = 2; g.add_theme_constant_override("h_separation", 8); g.add_theme_constant_override("v_separation", 8); v.add_child(g)
 	for i in 4: var o: Dictionary = Profile.shop.off[i]; var pr := Profile.offer_price(o); var G: Dictionary = RiftData.GEAR[o.id]; var b := btn("%s %s\n%s · %s" % [RiftData.GLYPH[G.s], G.n, RiftData.RAR[o.r], "продано" if o.sold else ("%d ●" % pr[0] if pr[0] > 0 else "%d ◆" % pr[1])], func() -> void: _opened(Profile.buy_offer(i)), 20, RiftData.RCOL[o.r] if not o.sold else UI.DIM, 74); b.disabled = o.sold; g.add_child(grow(b))
 	v.add_child(lb("Валюту дают задания, победы, испытания и подарки. Платных покупок в игре нет.", 18, UI.DIM, "ital", true)); var p := panel(); h.add_child(grow(p)); var w := UI.vbox(8); p.add_child(w); w.add_child(lb("Питомцы", 28, UI.GOLD, "title"))
@@ -224,7 +224,7 @@ func _settings() -> Control: var p := panel(); p.add_child(main.menu._settings(f
 # ------------------------------------------------ пауза, поражение, итоги
 func pause() -> void:
 	var r := RiftRun.instance; if visible or not r.in_run or r.busy or r.over or h_dead(): return
-	get_tree().paused = true; Sound.hush(); _pause_ui()
+	get_tree().paused = true; Sound.hush(); sub = ""; _pause_ui()
 func h_dead() -> bool: return RiftRun.instance.h() == null or RiftRun.instance.h().dead
 func _center(w: float, bc := ACC) -> VBoxContainer:
 	_clear(); visible = true; var bg := ColorRect.new(); bg.color = Color(0.01, 0.012, 0.035, 0.72); UI.full(bg); root.add_child(bg); var c := CenterContainer.new(); UI.full(c); root.add_child(c); var p := panel(Color(0.025, 0.03, 0.07, 0.96), 28, Color(bc, 0.6)); p.custom_minimum_size.x = w; c.add_child(p); var v := UI.vbox(10); p.add_child(v); return v
@@ -265,4 +265,5 @@ func back() -> void:
 		"pause":
 			if sub == "set": sub = ""; _pause_ui()
 			else: close()
+		"result", "lost": close(); RiftRun.instance.enter_hub()
 		"": pause()
