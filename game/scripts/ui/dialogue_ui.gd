@@ -1,7 +1,8 @@
 class_name DialogueUI
 extends CanvasLayer
 ## Реплики с озвучкой, выбор ответа, пропуск сцены до следующего выбора.
-const COL := {vera = Color("#bfe0f2"), think = Color("#9fb6c6"), ilmar = Color("#a9b8f0"), dan = Color("#e0a56c"), rita = Color("#e8a08a"), severin = Color("#c9d6e8"), kassia = Color("#e06a72"), agata = Color("#c8b48a"), mistress = Color("#7fd0e8"), tihon = Color("#b8b8a0"), gromov = Color("#93a8c0"), pavel = Color("#d9b77c")}
+const COL := {vera = Color("#bfe0f2"), think = Color("#9fb6c6"), ilmar = Color("#a9b8f0"), dan = Color("#e0a56c"), rita = Color("#e8a08a"), severin = Color("#c9d6e8"), kassia = Color("#e06a72"), agata = Color("#c8b48a"), mistress = Color("#7fd0e8"), tihon = Color("#b8b8a0"), gromov = Color("#93a8c0"), pavel = Color("#d9b77c"),
+	neira = Color("#8ad0ff"), nulla = Color("#ff7ac8"), proc = Color("#ff7a8a"), king = Color("#9affc8"), root = Color("#9affa0"), zero = Color("#ff8ae0"), icel = Color("#a8e8ff"), laval = Color("#ffa04a"), sun = Color("#ffd86a"), bran = Color("#e8c08a"), yara = Color("#9ae0b0"), kai = Color("#c0a0ff"), orvin = Color("#ffb07a"), astra = Color("#8ab0ff"), eon = Color("#d0a0ff")}
 var auto := false
 var skipping := false
 var _root: Control

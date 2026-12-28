@@ -16,6 +16,8 @@ var _t := 0.0
 var _cur := ""
 var _meshes: Array[MeshInstance3D] = []
 var _attach := {}
+var rate := 1.0            ## общий темп анимаций (замедление времени, ускорение)
+var _sp := 1.0
 
 static func make(char_id: String) -> CharacterVisual:
 	var v := CharacterVisual.new(); v.id = char_id; v.name = "Visual"; return v
@@ -33,9 +35,11 @@ func _ready() -> void:
 
 func play(a: String, blend := 0.22, speed := 1.0, restart := false) -> void:
 	if not anim.has_animation(a): a = "idle"
-	if a == _cur and not restart: anim.speed_scale = speed; return
-	_cur = a; anim.speed_scale = speed; if restart: anim.stop(true)
+	_sp = speed
+	if a == _cur and not restart: anim.speed_scale = speed * rate; return
+	_cur = a; anim.speed_scale = speed * rate; if restart: anim.stop(true)
 	anim.play(a, blend)
+func set_rate(r: float) -> void: if not is_equal_approx(r, rate): rate = r; anim.speed_scale = _sp * r
 func current() -> String: return _cur
 func length(a: String) -> float: return anim.get_animation(a).length if anim.has_animation(a) else 0.5
 func emotion(e: String) -> void: _emo = EMO.get(e, {})

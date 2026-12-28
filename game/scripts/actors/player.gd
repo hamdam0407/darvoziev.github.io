@@ -43,13 +43,7 @@ func _physics_process(d: float) -> void:
 	if dead: apply_move(Vector3.ZERO, d); return
 	if combat_t <= 0.0 and Game.hp < Game.max_hp(): Game.hp = minf(Game.max_hp(), Game.hp + d * 4.0); Game.hp_changed.emit()
 	stamina = minf(100.0, stamina + d * (34.0 if Game.has_skill("agile") else 24.0) * (1.0 if busy <= 0.0 else 0.25))
-	if locked:
-		if move_to != Vector3.INF:
-			var flat := move_to - global_position; flat.y = 0.0
-			if flat.length() < 0.3: move_to = Vector3.INF
-			else: var dr := nav_dir(move_to); face_dir(dr, d); apply_move(dr * speed, d); locomotion(speed); footsteps(d, speed)
-			return
-		apply_move(Vector3.ZERO, d); return
+	if locked: _physics_process_locked(d); return
 	var foe := loc.nearest_enemy(global_position, 13.0) if loc else null
 	if foe: combat_t = maxf(combat_t, 2.5)
 	visual.look.target = foe
@@ -163,3 +157,11 @@ func _unhandled_input(e: InputEvent) -> void:
 	elif e.is_action_pressed("dodge"): dodge()
 	elif e.is_action_pressed("light"): light()
 	elif e.is_action_pressed("interact"): interact()
+## Управление отключено: герой стоит или идёт туда, куда ведёт сцена
+func _physics_process_locked(d: float) -> void:
+	if move_to != Vector3.INF:
+		var flat := move_to - global_position; flat.y = 0.0
+		if flat.length() < 0.3: move_to = Vector3.INF
+		else: var dr := nav_dir(move_to); face_dir(dr, d); apply_move(dr * speed, d); locomotion(speed); footsteps(d, speed)
+		return
+	apply_move(Vector3.ZERO, d); return

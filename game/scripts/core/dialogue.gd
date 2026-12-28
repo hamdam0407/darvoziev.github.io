@@ -4,7 +4,7 @@ static var _scenes := {}
 
 static func scenes() -> Dictionary:
 	if _scenes.is_empty():
-		for f in ["ch1", "ch2", "ch3", "ch4", "ch5", "side"]: _parse(FileAccess.get_file_as_string("res://data/story/%s.txt" % f), f)
+		for f in ["ch1", "ch2", "ch3", "ch4", "ch5", "side", "rift"]: _parse(FileAccess.get_file_as_string("res://data/story/%s.txt" % f), f)
 	return _scenes
 
 static func _parse(src: String, file: String) -> void:

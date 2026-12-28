@@ -7,6 +7,7 @@ var yaw := 0.0
 var pitch := -0.18
 var dist := 3.4
 var cine := false
+var far := 0.0          ## дополнительное удаление (бой с боссом)
 var _d := 3.4
 var _shake := 0.0
 var _focus := Vector3.ZERO
@@ -30,7 +31,7 @@ func _process(d: float) -> void:
 	if not is_instance_valid(target): return
 	_idle += d
 	var loc := Location.current; var foe := loc.nearest_enemy(target.global_position, 13.0) if loc else null
-	var want := (2.5 if loc and loc.indoor else 3.5) + (1.1 if foe else 0.0)
+	var want := (2.5 if loc and loc.indoor else 3.5) + (1.1 if foe else 0.0) + far
 	dist = lerpf(dist, want, 1.0 - exp(-2.5 * d)); var spd := Vector2(target.velocity.x, target.velocity.z)
 	if _idle > 1.4 and spd.length() > 1.5 and not foe: yaw = lerp_angle(yaw, atan2(spd.x, spd.y) + PI, (1.0 - exp(-0.9 * d)) * clampf(1.0 - absf(cos((atan2(spd.x, spd.y) - yaw) * 0.5)) * 0.0, 0, 1) * (0.0 if absf(wrapf(atan2(spd.x, spd.y) + PI - yaw, -PI, PI)) > 2.3 else 1.0))
 	var f := target.global_position + Vector3.UP * 1.45

@@ -8,7 +8,9 @@ var A: PackedStringArray
 var fails := 0
 func ok(c: bool, t: String) -> void:
 	printerr("[OK] " if c else "[FAIL] ", t); if not c: fails += 1
-func _ready() -> void: process_mode = Node.PROCESS_MODE_ALWAYS; RenderingServer.render_loop_enabled = false; A = OS.get_cmdline_user_args(); A = A.slice(A.find("--test") + 1); await get_tree().process_frame; if A.size() > 0: await call("t_" + A[0]); print("ИТОГ: ошибок ", fails); get_tree().quit(1 if fails else 0)
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS; RenderingServer.render_loop_enabled = false; A = OS.get_cmdline_user_args(); A = A.slice(A.find("--test") + 1); await get_tree().process_frame; if A.size() > 0 and A[0] == "rift": var rt: Node = (load("res://dev/rift_test.gd") as GDScript).new(); rt.A = A; rt.T = self; add_child(rt); return
+	if A.size() > 0: await call("t_" + A[0]); print("ИТОГ: ошибок ", fails); get_tree().quit(1 if fails else 0)
 func frames(n: int) -> void: for i in n: await get_tree().process_frame
 # отрисовка включается только на последние кадры перед снимком; требует --fixed-fps 60 (уберите, если появятся GPU-частицы)
 func snap(p: String) -> void: RenderingServer.render_loop_enabled = true; await frames(4); await RenderingServer.frame_post_draw; get_viewport().get_texture().get_image().save_png(p); RenderingServer.render_loop_enabled = false

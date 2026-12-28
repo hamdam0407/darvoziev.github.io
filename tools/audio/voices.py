@@ -8,7 +8,9 @@ import numpy as np, soundfile as sf
 ROOT = os.path.dirname(os.path.abspath(__file__)) + '/../../game/'; OUT = ROOT + 'audio/voice/'
 # кто: (голос, скорость, высота, эффект)
 CAST = dict(vera=(3, 1.02, 1.0, ''), think=(3, .98, 1.0, 'mind'), rita=(1, 1.08, 1.0, ''), kassia=(0, .98, .97, ''), agata=(4, .92, .88, ''), mistress=(2, .85, .93, 'ghost'), townf=(0, 1.05, 1.08, ''), note=(2, .96, 1.0, ''),
-            ilmar=(7, .94, 1.0, ''), dan=(8, 1.06, 1.0, ''), severin=(6, .90, .96, 'hall'), tihon=(9, .95, .92, ''), gromov=(5, 1.05, .88, ''), pavel=(5, 1.06, 1.0, ''), townm=(8, 1.0, .92, ''))
+            ilmar=(7, .94, 1.0, ''), dan=(8, 1.06, 1.0, ''), severin=(6, .90, .96, 'hall'), tihon=(9, .95, .92, ''), gromov=(5, 1.05, .88, ''), pavel=(5, 1.06, 1.0, ''), townm=(8, 1.0, .92, ''),
+            neira=(4, 1.06, 1.05, ''), nulla=(2, .9, .9, 'ghost'), proc=(6, 1.0, .84, 'robot'), king=(9, .86, .84, 'hall'), root=(5, .84, .74, 'hall'), zero=(8, .9, .80, 'ghost'), icel=(7, .82, .76, 'hall'), laval=(5, .86, .70, 'hall'), sun=(6, .92, .88, 'ghost'),
+            bran=(5, 1.02, .90, ''), yara=(1, 1.02, .98, ''), kai=(8, 1.12, 1.04, ''), orvin=(9, 1.0, .94, ''), astra=(0, 1.04, 1.02, 'robot'), eon=(7, .9, .90, 'hall'))
 SAY = [('в 1612-м', 'в тысяча шестьсот двенадцатом'), ('чумной год 1612', 'чумной год тысяча шестьсот двенадцатый'), ('чума 1612 года', 'чума тысяча шестьсот двенадцатого года'), ('Могилы 1612 года', 'Могилы тысяча шестьсот двенадцатого года'), ('год — 1612', 'год, тысяча шестьсот двенадцатый'), ('Чума, 1612', 'Чума, тысяча шестьсот двенадцатый год'), ('с 1897 года', 'с тысяча восемьсот девяносто седьмого года'), ('1897 год,', 'тысяча восемьсот девяносто седьмой год,'), ('В 1897-м', 'В тысяча восемьсот девяносто седьмом'), ('в 1931-м', 'в тысяча девятьсот тридцать первом'), ('в 1896-м', 'в тысяча восемьсот девяносто шестом'), ('в 1900-м', 'в тысяча девятисотом'), ('1961', 'тысяча девятьсот шестьдесят первый'), ('И.»', 'И.»')]
 def lines():
     out = {}
@@ -26,6 +28,7 @@ def fx(x, sr, pitch, kind):
     def verb(x, t, w, lp):
         r = np.random.default_rng(1); n = int(sr * t); h = r.normal(size=n) * np.exp(-np.linspace(0, 6, n)); h = sosfilt(butter(2, lp, fs=sr, output='sos'), h); h /= np.sqrt((h ** 2).sum()); y = np.concatenate([x, np.zeros(n)]); return y + w * fftconvolve(y, h)[:len(y)]
     if kind == 'mind': x = verb(sosfilt(butter(1, [180, 6500], 'band', fs=sr, output='sos'), x), .7, .30, 4000)
+    if kind == 'robot': t = np.arange(len(x)) / sr; x = verb(.72 * x + .42 * x * np.sin(2 * np.pi * 62 * t) + .22 * np.roll(x, int(.011 * sr)), .35, .16, 6000)
     if kind == 'hall': x = verb(x, 1.1, .22, 3500)
     if kind == 'ghost': y = resample(x, int(len(x) / .84)); y = np.interp(np.linspace(0, len(y) - 1, len(x)), np.arange(len(y)), y); x = verb(x + .5 * np.roll(y, int(.03 * sr)), 1.8, .6, 5000)
     i = np.where(abs(x) > .012 * abs(x).max() + 1e-6)[0]; x = x[max(0, i[0] - 400):i[-1] + int(.12 * sr)]; g = x * (.085 / (np.sqrt((x[abs(x) > .02 * abs(x).max()] ** 2).mean()) + 1e-9)); return np.tanh(g * 1.1) * .92

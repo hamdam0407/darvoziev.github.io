@@ -30,9 +30,10 @@ func _margin() -> MarginContainer:
 func open_main(page := "") -> void:
 	_clear(); root.visible = true; mode = "main"; tab = page; var g := TextureRect.new(); var gt := GradientTexture2D.new(); var gr := Gradient.new(); gr.set_color(0, Color(0.01, 0.015, 0.025, 0.93)); gr.set_color(1, Color(0.01, 0.015, 0.025, 0.05)); gt.gradient = gr; gt.fill_to = Vector2(0.8, 0); g.texture = gt; g.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; UI.full(g); root.add_child(g)
 	var h := UI.hbox(60); _margin().add_child(h); var v := UI.vbox(9); v.custom_minimum_size.x = 430; v.alignment = BoxContainer.ALIGNMENT_CENTER; h.add_child(v)
-	v.add_child(UI.shadow(UI.label("Иней и пепел", 76, "title", UI.TXT))); v.add_child(UI.label("Мглинск не отпускает тех, кого ждал", 25, "ital", UI.ICE)); var sp := Control.new(); sp.custom_minimum_size.y = 10; v.add_child(sp)
-	var last := Game.latest_slot(); if last >= 0: v.add_child(UI.button("Продолжить", func() -> void: close(); Director.resume(last), 29, true, 60))
-	v.add_child(UI.button("Новая игра", func() -> void: _ask("Начать новую игру? Автосохранение будет перезаписано, ручные сохранения останутся.", _new) if last >= 0 else _new(), 29, true, 60))
+	v.add_child(UI.shadow(UI.label("Иней и пепел", 76, "title", UI.TXT))); v.add_child(UI.label("Две кампании: история и восемь миров", 25, "ital", UI.ICE)); var sp := Control.new(); sp.custom_minimum_size.y = 10; v.add_child(sp)
+	v.add_child(UI.button("✦  Хранители Разлома", func() -> void: close(); RiftRun.instance.enter_hub(), 31, true, 68)); (v.get_child(-1) as Button).add_theme_stylebox_override("normal", UI.box(Color(0.17, 0.12, 0.33, 0.95), Color("#a08aff"), 6, 18, 2))
+	var last := Game.latest_slot(); if last >= 0: v.add_child(UI.button("Продолжить историю", func() -> void: close(); Director.resume(last), 29, true, 60))
+	v.add_child(UI.button("Иней и пепел: новая история", func() -> void: _ask("Начать новую игру? Автосохранение будет перезаписано, ручные сохранения останутся.", _new) if last >= 0 else _new(), 29, true, 60))
 	for q: Array in [["load", "Загрузить"], ["settings", "Настройки"], ["endings", "Концовки"], ["about", "Об игре"]]: v.add_child(UI.button(q[1], func() -> void: open_main(q[0] if tab != q[0] else ""), 27, true, 56))
 	v.add_child(UI.button("Выйти", func() -> void: get_tree().quit(), 27, true, 56))
 	body = UI.panel(Color(0.035, 0.05, 0.075, 0.9), 28) if page != "" else Control.new(); body.size_flags_horizontal = Control.SIZE_EXPAND_FILL; body.mouse_filter = Control.MOUSE_FILTER_PASS; h.add_child(body)
@@ -65,7 +66,9 @@ func _row(t: String, c: Control) -> HBoxContainer: var h := UI.hbox(16); var l :
 func _opts(names: Array, cur: int, cb: Callable) -> HBoxContainer:
 	var h := UI.hbox(8); for i in names.size(): var b := UI.button(names[i], func() -> void: cb.call(i); Settings.apply(); Settings.save(); _refresh_settings(), 24, false, 56); b.size_flags_horizontal = Control.SIZE_EXPAND_FILL; h.add_child(b); if i == cur: b.add_theme_stylebox_override("normal", UI.box(Color(0.20, 0.18, 0.13, 0.95), Color(UI.GOLD, 0.9))); b.add_theme_color_override("font_color", UI.GOLD)
 	return h
+var _set_cb := Callable()   ## кто перерисовывает настройки (экраны Разлома)
 func _refresh_settings() -> void:
+	if _set_cb.is_valid(): _set_cb.call(); return
 	if mode == "main": open_main("settings")
 	else: _show_pause("settings")
 func _slider(v: float, lo: float, hi: float, cb: Callable) -> HSlider:
@@ -73,8 +76,8 @@ func _slider(v: float, lo: float, hi: float, cb: Callable) -> HSlider:
 	for x in 36: for y in 36: im.set_pixel(x, y, Color(0.93, 0.96, 1.0, clampf(17.0 - Vector2(x - 17.5, y - 17.5).length(), 0, 1)))
 	var tx := ImageTexture.create_from_image(im); for k in ["grabber", "grabber_highlight", "grabber_disabled"]: s.add_theme_icon_override(k, tx)
 	s.value_changed.connect(func(x: float) -> void: cb.call(x); Settings.apply()); s.drag_ended.connect(func(_c: bool) -> void: Settings.save()); return s
-func _settings() -> Control:
-	var v := UI.vbox(8); v.add_child(UI.label("Настройки", 40, "title", UI.GOLD))
+func _settings(cb := Callable()) -> Control:
+	_set_cb = cb; var v := UI.vbox(8); v.add_child(UI.label("Настройки", 40, "title", UI.GOLD))
 	v.add_child(_row("Графика", _opts(Settings.QUALITY_NAMES, Settings.quality, func(i: int) -> void: Settings.quality = i))); v.add_child(_row("Частота кадров", _opts(["30", "60"], 0 if Settings.fps == 30 else 1, func(i: int) -> void: Settings.fps = [30, 60][i])))
 	v.add_child(_row("Музыка", _slider(Settings.music, 0, 1, func(x: float) -> void: Settings.music = x))); v.add_child(_row("Звуки", _slider(Settings.sfx, 0, 1, func(x: float) -> void: Settings.sfx = x))); v.add_child(_row("Голоса", _slider(Settings.voice, 0, 1, func(x: float) -> void: Settings.voice = x))); v.add_child(_row("Скорость камеры", _slider(Settings.sens, 0.3, 2.5, func(x: float) -> void: Settings.sens = x)))
 	v.add_child(_row("Вертикаль камеры", _opts(["Обычная", "Обратная"], int(Settings.invert_y), func(i: int) -> void: Settings.invert_y = i == 1))); v.add_child(_row("Субтитры", _opts(["Обычные", "Крупные"], int(Settings.subtitles_big), func(i: int) -> void: Settings.subtitles_big = i == 1))); v.add_child(_row("Вибрация", _opts(["Выкл.", "Вкл."], int(Settings.vibration), func(i: int) -> void: Settings.vibration = i == 1)))
