@@ -3,7 +3,7 @@ extends RefCounted
 ## «Кино-свет» локации: мокрые улицы и зеркальные полы, ореолы и лучи ламп, цветокоррекция.
 const FLOOR := {w_city = 0.0, w_station = 0.0, w_lab = 0.0, w_hub = 0.0}
 ## Цвет кадра: контраст, насыщенность, оттенок теней, оттенок светов
-const GRADE := {w_city = [1.10, 1.02, "#0c2226", "#fff0d2"], w_station = [1.14, 1.0, "#0a1826", "#fff0dc", 0.66], w_lab = [1.14, 1.0, "#08201c", "#fff8e8", 0.72], w_king = [1.10, 1.02, "#1c1420", "#ffeccc"], w_wood = [1.10, 0.86, "#0e1626", "#fff2cc"], w_ice = [1.12, 1.02, "#0e1c30", "#fff4e4", 0.86], w_lava = [1.12, 0.94, "#1a1014", "#ffe6c0"], w_temple = [1.12, 0.84, "#141c30", "#fff8ee"], w_hub = [1.10, 1.0, "#14122a", "#fff0dc"]}
+const GRADE := {w_city = [1.10, 1.02, "#0c2226", "#fff0d2"], w_station = [1.14, 1.0, "#0a1826", "#fff0dc", 0.66], w_lab = [1.14, 1.0, "#08201c", "#fff8e8", 0.72], w_king = [1.10, 1.02, "#1c1420", "#ffeccc"], w_wood = [1.10, 0.86, "#0e1626", "#fff2cc"], w_ice = [1.12, 1.02, "#0e1c30", "#fff4e4", 0.86], w_lava = [1.12, 0.94, "#1a1014", "#ffe6c0"], w_temple = [1.14, 0.88, "#141c30", "#fff6e8", 0.80], w_hub = [1.10, 1.0, "#14122a", "#fff0dc"]}
 static func run(l: Location) -> void:
 	if l.has_meta("looks") or not Batcher.on: return
 	l.set_meta("looks", true); lamps(l); floors(l)
@@ -35,7 +35,7 @@ static func floors(l: Location) -> void:
 	var mr := FloorMirror.new(); var T := "res://art/textures/"
 	if l.id == "w_city":
 		var m := ShaderMaterial.new(); m.shader = load("res://shaders/street.gdshader")
-		for k: Array in [["road_tex", "asphalt"], ["road_n", "asphalt_n"], ["walk_tex", "slab"], ["walk_n", "blocks_n"], ["noise", "noise"]]: m.set_shader_parameter(k[0], load(T + k[1] + ".png"))
+		for k: Array in [["road_tex", "asphalt"], ["road_n", "asphalt_n"], ["walk_tex", "pave"], ["walk_n", "pave_n"], ["noise", "noise"]]: m.set_shader_parameter(k[0], load(T + k[1] + ".png"))
 		mr.mats.append(m)
 		for x: MeshInstance3D in l.find_children("Ter*", "MeshInstance3D", true, false): x.material_override = m; x.layers = FloorMirror.SKIP
 	else:

@@ -270,6 +270,13 @@ func t_auto() -> void:
 	ok(Settings.step == 0, "остыл: качество вернулось"); Settings.fps = 30; for i in 20: P.feed(30.0, 1.5)
 	ok(Settings.step == 0, "предел 30 кадров не считается просадкой")
 	Settings.fps = 60; R.fast = true; R.start("city_1"); await frames(30); var l := Location.current; var a := l.weather.sun.directional_shadow_max_distance; Settings.set_step(3); ok(l.weather.sun.directional_shadow_max_distance < a and get_viewport().scaling_3d_scale < 0.6, "ступень действует сразу, без перезагрузки"); Settings.auto = false; Settings.apply(); ok(Settings.step == 0 and is_equal_approx(l.weather.sun.directional_shadow_max_distance, a), "выключено — полное качество")
+## Сюжетные локации, два вида на каждую: old <папка> <локация,...>
+func t_old() -> void:
+	RenderingServer.render_loop_enabled = true; Settings.quality = 1; Settings.auto = false; Settings.show_fps = false; Settings.apply(); R.fast = true; R.stop(); R._reset_run(); R.mission = "city_1"; R.world = RiftData.world("hub"); await R.load_world("hub", R.world.env[0], "start"); RiftMenu.instance.close(); RiftHud.instance.visible = false; T.get_parent().hud.fade(0, 0); R.main.rig.set_process(false); R.main.rig.set_physics_process(false); var cam: Camera3D = R.main.rig.cam
+	for w: String in A[3].split(","):
+		Location.current.free(); var l: Location = load("res://scenes/locations/%s.tscn" % w).instantiate(); R.main.world.add_child(l); l.begin(A[4] if A.size() > 4 else "dusk"); await frames(5); var M := l.get_node("Markers").get_children(); var ims: Array = []
+		for k in 2: var m: Marker3D = M[k * (M.size() - 1)]; cam.global_transform = Transform3D(Basis(Vector3.UP, m.global_rotation.y + PI), m.global_position + Vector3.UP * 1.7); await frames(4); ims.append(get_viewport().get_texture().get_image())
+		var z: Vector2i = ims[0].get_size(); var o := Image.create(z.x * 2, z.y, false, ims[0].get_format()); o.blit_rect(ims[0], Rect2i(Vector2i.ZERO, z), Vector2i.ZERO); o.blit_rect(ims[1], Rect2i(Vector2i.ZERO, z), Vector2i(z.x, 0)); o.save_png("%s/old_%s.png" % [A[2], w]); ok(true, w)
 ## Сравнение «до и после» облегчения: opt <папка> <миры> — те же ракурсы, счёт отрисовок и разница картинок
 func t_opt() -> void:
 	RenderingServer.render_loop_enabled = true; Settings.quality = 1; Settings.auto = false; Settings.apply(); var cam: Camera3D = R.main.rig.cam; var vp := get_viewport()

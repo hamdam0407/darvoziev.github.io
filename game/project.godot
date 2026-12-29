@@ -4,7 +4,7 @@ config_version=5
 [application]
 
 config/name="Иней и пепел"
-config/version="2.1.0"
+config/version="2.2.0"
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 boot_splash/bg_color=Color(0.03, 0.04, 0.06, 1)
