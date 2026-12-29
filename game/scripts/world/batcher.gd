@@ -27,7 +27,7 @@ static func _mat_ok(m: Material) -> bool: # вода, листва и лава (
 static func size_of(b: AABB) -> int: var s := b.get_longest_axis_size(); return 0 if s < SMALL else (1 if s < MID else 2)
 
 static func join(l: Location) -> void:
-	var inv := l.global_transform.affine_inverse(); var G := {}; var W := {}; var used := {}; var was := 0
+	var inv := l.global_transform.affine_inverse(); var G := {}; var W := {}; var used := {}; var was := 0; var R := {}; var refl := Looks.FLOOR.has(l.id)
 	for m: MeshInstance3D in l.find_children("*", "MeshInstance3D", true, false):
 		if not m.mesh is ArrayMesh or not m.visible or m.skin or m.get_script() or m.get_child_count() > 0 or m.mesh.get_blend_shape_count() > 0 or not _fixed(m, l): continue
 		var x := inv * m.global_transform; var b := x * m.mesh.get_aabb()
@@ -40,6 +40,11 @@ static func join(l: Location) -> void:
 			var k := [m.get_active_material(i), cell, z, m.cast_shadow, (m.mesh as ArrayMesh).surface_get_format(i) & 0xFF, cs]; was += 1
 			if not G.has(k): G[k] = []
 			G[k].append([m.mesh, i, x])
+			var lit: bool = k[0].shading_mode == BaseMaterial3D.SHADING_MODE_UNSHADED or k[0].emission_enabled
+			if refl and (z == 2 or lit) and k[0].transparency != BaseMaterial3D.TRANSPARENCY_ALPHA: # копия для отражения: только большое и светящееся
+				var rk := [k[0], Vector2i(floori(c.x / 64.0 + 0.5), floori(c.z / 64.0 + 0.5)), k[4]]
+				if not R.has(rk): R[rk] = []
+				R[rk].append([m.mesh, i, x])
 			if m.cast_shadow and k[0].transparency != BaseMaterial3D.TRANSPARENCY_ALPHA:
 				var w := Vector2i(floori(c.x / CELL), floori(c.z / CELL))
 				if not W.has(w): W[w] = []
@@ -48,6 +53,7 @@ static func join(l: Location) -> void:
 	for k: Array in G:
 		var o := Vector3((k[1].x + 0.5) * k[5], 0, (k[1].y + 0.5) * k[5]); var st := _glue(G[k], Transform3D(Basis(), -o))
 		st.set_material(k[0]); var mi := MeshInstance3D.new(); mi.mesh = st.commit(); mi.position = o; mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; mi.set_meta("size", k[2]); root.add_child(mi)
+	for k: Array in R: var st := _glue(R[k], Transform3D()); st.set_material(k[0]); var mi := MeshInstance3D.new(); mi.mesh = st.commit(); mi.layers = FloorMirror.ONLY; mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; mi.set_meta("size", 2); root.add_child(mi)
 	var sh := Node3D.new(); sh.name = "BatchedShadows"; l.add_child(sh)
 	for w: Vector2i in W: var o := Vector3((w.x + 0.5) * CELL, 0, (w.y + 0.5) * CELL); var mi := _caster(_glue(W[w], Transform3D(Basis(), -o)).commit()); mi.position = o; sh.add_child(mi)
 	for m: MeshInstance3D in used: m.free()

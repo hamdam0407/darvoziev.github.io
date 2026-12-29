@@ -61,11 +61,12 @@ static func dress(v: CharacterVisual, id: String, fight: bool) -> void:
 	var w: String = D_.weapon[1 if wr >= 2 else 0]
 	if id in ["yara"]: v.attach("weapon", w, "hand_l", Vector3(0.02, -0.08, 0.04), Vector3(0, 90, 90), 1.0)
 	elif id == "eon": v.attach("weapon", w, "hand_r", Vector3(-0.05, -0.22, 0.06), Vector3.ZERO, 1.0)
-	else: v.attach("weapon", w, "hand_r", Vector3(-0.02, -0.08, 0.05), Vector3(180, 0, 60) if id != "orvin" else Vector3(0, 0, 80), 1.0 + 0.06 * wr)
+	elif id == "orvin": v.staff(w, Vector3(0, 0, 80), 1.0 + 0.06 * wr)
+	else: v.attach("weapon", w, "hand_r", Vector3(-0.02, -0.08, 0.05), Vector3(180, 0, 60), 1.0 + 0.06 * wr)
 	if D_.off == "w_shield": v.shield("w_shield2" if wr >= 2 else "w_shield")
 	elif D_.off == "copy": v.attach("off", w, "hand_l", Vector3(0.02, -0.08, 0.05), Vector3(180, 0, -60), 1.0)
 	if not fight and id == "yara": pass
-	var tint: Color = [Color(1, 1, 1), Color(0.62, 0.82, 1.15), Color(0.95, 0.66, 1.25), Color(1.35, 0.98, 0.42), Color(1.35, 0.5, 0.62)][ar]; var glow: float = [0.0, 0.0, 0.12, 0.25, 0.45][ar]
+	var tint: Color = [Color(1, 1, 1), Color(0.62, 0.82, 1.15), Color(0.95, 0.66, 1.25), Color(1.12, 0.92, 0.6), Color(1.2, 0.55, 0.62)][ar]; var glow: float = [0.0, 0.0, 0.05, 0.06, 0.16][ar]
 	for m in v._meshes:
 		for i in m.mesh.get_surface_count():
 			var b := m.mesh.surface_get_material(i); if m.get_surface_override_material(i): b = m.get_surface_override_material(i)

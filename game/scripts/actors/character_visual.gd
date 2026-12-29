@@ -28,7 +28,7 @@ func _ready() -> void:
 	for m in n.find_children("*", "MeshInstance3D", true, false):
 		_meshes.append(m)
 		if m.name == "Head": head = m
-		(m as MeshInstance3D).extra_cull_margin = 0.5
+		(m as MeshInstance3D).extra_cull_margin = 0.5; m.layers |= FloorMirror.ONLY
 	if not is_wolf: look = LookModifier.new(); skeleton.add_child(look)
 	if head: for i in head.mesh.get_blend_shape_count(): _shape[str(head.mesh.get_blend_shape_name(i))] = 0.0
 	play("idle", 0.0); anim.seek(randf() * anim.current_animation_length)
@@ -47,7 +47,7 @@ func bone_pos(b: String) -> Vector3: return skeleton.global_transform * skeleton
 func eye_pos() -> Vector3: return bone_pos("b_Head_05") if is_wolf else bone_pos("head") + Vector3.UP * 0.06
 
 func _process(d: float) -> void:
-	_t += d
+	_t += d; if _staff: _hold(d)
 	if head == null: return
 	_blink -= d
 	var target := {}
@@ -69,7 +69,17 @@ func attach(slot: String, prop: String, bone := "hand_r", pos := Vector3.ZERO, r
 	detach(slot)
 	if prop == "": return
 	var b := BoneAttachment3D.new(); b.bone_name = bone; skeleton.add_child(b)
-	var m := MeshInstance3D.new(); m.mesh = load("res://art/meshes/%s.res" % prop); m.position = pos; m.rotation_degrees = rot; m.scale = Vector3.ONE * scale_; b.add_child(m); _attach[slot] = b
+	var m := MeshInstance3D.new(); m.mesh = load("res://art/meshes/%s.res" % prop); m.position = pos; m.rotation_degrees = rot; m.scale = Vector3.ONE * scale_; m.layers |= FloorMirror.ONLY; b.add_child(m); _attach[slot] = b
+## Посох: в покое и на ходу стоит вертикально рядом с рукой (иначе лежит поперёк и режет одежду), в приёмах следует за кистью
+var _staff: MeshInstance3D
+var _sq := Quaternion()
+var _sk := 1.0
+func staff(prop: String, rot: Vector3, scale_: float) -> void:
+	attach("weapon", prop, "hand_r", Vector3(-0.02, -0.08, 0.05), rot, scale_); _staff = _attach.weapon.get_child(0); _sq = _staff.quaternion
+func _hold(d: float) -> void:
+	if not is_instance_valid(_staff): _staff = null; return
+	_sk = move_toward(_sk, 1.0 if String(anim.current_animation).get_slice("/", String(anim.current_animation).get_slice_count("/") - 1) in ["idle", "walk", "walk_m", "run", "guard", "sneak", "sad_walk", "talk1", "talk2", "crossed", "hover"] else 0.0, d * 7.0); var sc := _staff.scale
+	var up := Quaternion((_staff.get_parent() as Node3D).global_basis.orthonormalized().inverse() * (global_basis.orthonormalized() * Basis.from_euler(Vector3(0.10, 0, 0.12)))); _staff.basis = Basis(_sq.slerp(up, _sk)).scaled_local(sc)
 ## Щит на внешней стороне предплечья: место считается по костям, поэтому подходит любому телосложению
 func shield(prop := "w_shield") -> void:
 	var a := skeleton.find_bone("lowerarm_l"); var b := skeleton.find_bone("hand_l")

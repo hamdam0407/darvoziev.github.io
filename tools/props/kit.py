@@ -60,7 +60,7 @@ class M:
     def tris(s): return sum(sum(len(i) for i in g[3]) for g in s.g.values())
     def save(s, name, out):
         # однотонные и светящиеся детали — в общий материал с цветом вершин (меньше вызовов отрисовки)
-        for k in [k for k in s.g if k.startswith(('color_', 'emis_'))]:
+        for k in [k for k in s.g if k.startswith(('color_', 'emis_', 'paint_'))]:
             v = s.g.pop(k); h = k.split('_')[1]; c = (np.array([int(h[i:i + 2], 16) for i in (0, 2, 4)]) / 255.) ** 2.2; t = s.g.setdefault(k.split('_')[0], [[], [], [], [], [], 0])
             for P, N, U, I, C in zip(*v[:5]): t[3].append(I - 0); t[0].append(P); t[1].append(N); t[2].append(U); t[4].append(C * np.r_[c, 1])
             pass

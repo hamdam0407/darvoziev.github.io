@@ -2,8 +2,8 @@
 
 [ext_resource type="ArrayMesh" path="res://art/meshes/generator.res" id="1_jplae"]
 
-[node name="generator" type="StaticBody3D" unique_id=869716766]
+[node name="generator" type="StaticBody3D" unique_id=1264401854]
 collision_mask = 0
 
-[node name="Mesh" type="MeshInstance3D" parent="." unique_id=257304309]
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=285944155]
 mesh = ExtResource("1_jplae")

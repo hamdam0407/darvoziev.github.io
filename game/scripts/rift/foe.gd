@@ -44,7 +44,8 @@ func _ready() -> void:
 	k.d = float(k.dmg) * 1.3 * (1.0 + 0.105 * (lvl - 1)) * (1.0 + (p - 1.0) * 0.55) * (1.25 if champ else 1.0) * (0.45 if clone else 1.0); k.dfn = float(k.def) + lvl * 0.4; poise = max_hp * 0.17; radius = 0.6 if k.get("vis", id) == "wolf" else 0.32 * float(k.sc); cd = randf_range(0.6, 1.8); spin = [-1.0, 1.0].pick_random(); aggro = 15.0
 	if visual.is_wolf: (get_child(1) as CollisionShape3D).position.y = 0.86
 	elif float(k.sc) > 1.2: ((get_child(1) as CollisionShape3D).shape as CapsuleShape3D).radius = 0.42
-	if k.has("wpn"): visual.attach("weapon", k.wpn, "hand_r", Vector3(-0.02, -0.08, 0.05), Vector3(180, 0, 60) if not str(k.wpn).begins_with("w_staff") else Vector3(0, 0, 80), 1.15)
+	if k.has("wpn") and str(k.wpn).begins_with("w_staff"): visual.staff(k.wpn, Vector3(0, 0, 80), 1.15)
+	elif k.has("wpn"): visual.attach("weapon", k.wpn, "hand_r", Vector3(-0.02, -0.08, 0.05), Vector3(180, 0, 60), 1.15)
 	if k.has("shield"): visual.shield()
 	if champ or bossy: Hero.aura(visual, Color(k.col), 2 if bossy else 1)
 	if clone: visual.ghost(0.45)

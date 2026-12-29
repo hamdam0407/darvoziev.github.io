@@ -2,8 +2,8 @@
 
 [ext_resource type="ArrayMesh" path="res://art/meshes/pet_owl.res" id="1_f080w"]
 
-[node name="pet_owl" type="StaticBody3D" unique_id=1738613098]
+[node name="pet_owl" type="StaticBody3D" unique_id=1181112770]
 collision_mask = 0
 
-[node name="Mesh" type="MeshInstance3D" parent="." unique_id=962744795]
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=330307498]
 mesh = ExtResource("1_f080w")

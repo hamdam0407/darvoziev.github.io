@@ -2,8 +2,8 @@
 
 [ext_resource type="ArrayMesh" path="res://art/meshes/bpot.res" id="1_d8ghw"]
 
-[node name="bpot" type="StaticBody3D" unique_id=1993156763]
+[node name="bpot" type="StaticBody3D" unique_id=1656968576]
 collision_mask = 0
 
-[node name="Mesh" type="MeshInstance3D" parent="." unique_id=574179867]
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=55626962]
 mesh = ExtResource("1_d8ghw")

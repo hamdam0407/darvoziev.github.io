@@ -5,17 +5,17 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_tv1c7"]
 size = Vector3(0.35, 5, 0.35)
 
-[node name="streetneon" type="StaticBody3D" unique_id=1945951222]
+[node name="streetneon" type="StaticBody3D" unique_id=486015710]
 collision_mask = 0
 
-[node name="Mesh" type="MeshInstance3D" parent="." unique_id=39077298]
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1195093419]
 mesh = ExtResource("1_wtgpp")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2049873760]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1007716673]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
 shape = SubResource("BoxShape3D_tv1c7")
 
-[node name="Light" type="OmniLight3D" parent="." unique_id=1639729963]
+[node name="Light" type="OmniLight3D" parent="." unique_id=1900048136]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 1)
 light_color = Color(1, 0.74509805, 0.47058824, 1)
 light_energy = 2.2

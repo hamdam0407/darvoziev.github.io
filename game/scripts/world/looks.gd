@@ -3,7 +3,7 @@ extends RefCounted
 ## «Кино-свет» локации: мокрые улицы и зеркальные полы, ореолы и лучи ламп, цветокоррекция.
 const FLOOR := {w_city = 0.0, w_station = 0.0, w_lab = 0.0, w_hub = 0.0}
 ## Цвет кадра: контраст, насыщенность, оттенок теней, оттенок светов
-const GRADE := {w_city = [1.10, 1.02, "#0c2226", "#fff0d2"], w_station = [1.14, 1.0, "#0a1826", "#fff0dc", 0.66], w_lab = [1.14, 1.0, "#08201c", "#fff8e8", 0.72], w_king = [1.10, 1.02, "#1c1420", "#ffeccc"], w_wood = [1.10, 0.86, "#0e1626", "#fff2cc"], w_ice = [1.12, 1.02, "#0e1c30", "#fff4e4", 0.86], w_lava = [1.12, 0.94, "#1a1014", "#ffe6c0"], w_temple = [1.10, 1.0, "#181a2a", "#fff0cc"], w_hub = [1.10, 1.0, "#14122a", "#fff0dc"]}
+const GRADE := {w_city = [1.10, 1.02, "#0c2226", "#fff0d2"], w_station = [1.14, 1.0, "#0a1826", "#fff0dc", 0.66], w_lab = [1.14, 1.0, "#08201c", "#fff8e8", 0.72], w_king = [1.10, 1.02, "#1c1420", "#ffeccc"], w_wood = [1.10, 0.86, "#0e1626", "#fff2cc"], w_ice = [1.12, 1.02, "#0e1c30", "#fff4e4", 0.86], w_lava = [1.12, 0.94, "#1a1014", "#ffe6c0"], w_temple = [1.12, 0.84, "#141c30", "#fff8ee"], w_hub = [1.10, 1.0, "#14122a", "#fff0dc"]}
 static func run(l: Location) -> void:
 	if l.has_meta("looks") or not Batcher.on: return
 	l.set_meta("looks", true); lamps(l); floors(l)
@@ -18,7 +18,7 @@ static func grade(l: Location) -> void:
 static func lamps(l: Location) -> void:
 	var H: Array = []; var B: Array = []; var inv := l.global_transform.affine_inverse()
 	for o: OmniLight3D in l.find_children("Light*", "OmniLight3D", true, false):
-		var p := inv * o.global_position; var c := o.light_color; H.append([p, clampf(o.omni_range * 0.3, 1.0, 3.6), Color(c.r, c.g, c.b) * clampf(o.light_energy * 0.4, 0.2, 0.9)])
+		o.layers |= FloorMirror.ONLY; var p := inv * o.global_position; var c := o.light_color; H.append([p, clampf(o.omni_range * 0.3, 1.0, 3.6), Color(c.r, c.g, c.b) * clampf(o.light_energy * 0.4, 0.2, 0.9)])
 		if o.get_parent().scene_file_path.contains("streetneon") or o.get_parent().scene_file_path.contains("streetlamp"): B.append([p + Vector3.UP * 0.4, Color(c.r, c.g, c.b)])
 	if H.size() > 0:
 		var q := QuadMesh.new(); q.size = Vector2.ONE; _many(l, "Halos", q, "halo", H.map(func(x: Array) -> Array: return [Transform3D(Basis.from_scale(Vector3.ONE * x[1]), x[0]), x[2]]))
@@ -28,7 +28,7 @@ static func _many(l: Location, n: String, mesh: Mesh, sh: String, L: Array) -> v
 	var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.use_colors = true; mm.mesh = mesh; mm.instance_count = L.size()
 	for i in L.size(): mm.set_instance_transform(i, L[i][0]); mm.set_instance_color(i, L[i][1])
 	var m := ShaderMaterial.new(); m.shader = load("res://shaders/%s.gdshader" % sh); if sh == "beam": m.set_shader_parameter("noise", load("res://art/textures/noise.png"))
-	var mi := MultiMeshInstance3D.new(); mi.name = n; mi.multimesh = mm; mi.material_override = m; mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; mi.set_meta("glow", true); l.add_child(mi)
+	var mi := MultiMeshInstance3D.new(); mi.name = n; mi.multimesh = mm; mi.material_override = m; mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; mi.set_meta("glow", true); mi.layers |= FloorMirror.ONLY; l.add_child(mi)
 
 static func floors(l: Location) -> void:
 	if not FLOOR.has(l.id): return

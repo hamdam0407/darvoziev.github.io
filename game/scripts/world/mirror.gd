@@ -3,6 +3,7 @@ extends SubViewport
 ## Отражение в мокром асфальте и гладком полу: вторая камера смотрит на мир «из-под пола» в маленький кадр.
 ## Рисуется без теней, сглаживания и свечения; на низком качестве и при нехватке кадров выключается.
 const SKIP := 1 << 18      ## слой «не отражать»: сам пол
+const ONLY := 1 << 16     ## слой, который видит только отражение: крупная склейка мира, лампы, персонажи
 const SUN := 1 << 17       ## слой солнца: отражению не нужны его тени
 var y := 0.0
 var mats: Array[ShaderMaterial] = []
@@ -10,7 +11,7 @@ var _cam: Camera3D
 func _init() -> void: name = "Mirror"; process_priority = 1000
 func setup(loc: Location, height: float) -> void:
 	y = height; positional_shadow_atlas_size = 0; msaa_3d = Viewport.MSAA_DISABLED; mesh_lod_threshold = 8.0; use_occlusion_culling = false; render_target_update_mode = SubViewport.UPDATE_ALWAYS; loc.add_child(self)
-	_cam = Camera3D.new(); add_child(_cam); _cam.cull_mask = 0xFFFFF & ~SKIP & ~SUN; _cam.current = true
+	_cam = Camera3D.new(); add_child(_cam); _cam.cull_mask = ONLY; _cam.current = true
 	if loc.weather and loc.weather.env.environment: var e: Environment = loc.weather.env.environment.duplicate(); e.glow_enabled = false; e.adjustment_enabled = false; e.tonemap_mode = Environment.TONE_MAPPER_LINEAR; _cam.environment = e
 	for m in mats: m.set_shader_parameter("mirror", get_texture())
 	apply()

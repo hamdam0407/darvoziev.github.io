@@ -2,8 +2,8 @@
 
 [ext_resource type="ArrayMesh" path="res://art/meshes/glowflower.res" id="1_3n1tr"]
 
-[node name="glowflower" type="StaticBody3D" unique_id=1522797943]
+[node name="glowflower" type="StaticBody3D" unique_id=247108180]
 collision_mask = 0
 
-[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1947383203]
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1864087241]
 mesh = ExtResource("1_3n1tr")

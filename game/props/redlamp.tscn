@@ -2,13 +2,13 @@
 
 [ext_resource type="ArrayMesh" path="res://art/meshes/redlamp.res" id="1_o4ijh"]
 
-[node name="redlamp" type="StaticBody3D" unique_id=507824746]
+[node name="redlamp" type="StaticBody3D" unique_id=1593752388]
 collision_mask = 0
 
-[node name="Mesh" type="MeshInstance3D" parent="." unique_id=428476113]
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1997697154]
 mesh = ExtResource("1_o4ijh")
 
-[node name="Light" type="OmniLight3D" parent="." unique_id=1396508277]
+[node name="Light" type="OmniLight3D" parent="." unique_id=1395953328]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 light_color = Color(1, 0.3529412, 0.28235295, 1)
 light_energy = 1.8

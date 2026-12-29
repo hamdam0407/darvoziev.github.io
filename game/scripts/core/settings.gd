@@ -66,7 +66,7 @@ func density() -> float: return [0.4, 0.7, 1.0][quality]
 func far() -> float: return [70.0, 110.0, 170.0][quality] * [1.0, 0.9, 0.75, 0.6, 0.5][step]
 func shadow_dist() -> float: return [22.0, 34.0, 55.0][quality] * [1.0, 0.85, 0.65, 0.5, 0.4][step]
 func glow() -> bool: return quality - step > 0
-func mirror() -> bool: return quality > 0 and step < 3 and get_viewport().get_visible_rect().size.x > 0
+func mirror() -> bool: return quality > 0 and step < 2
 func set_step(n: int) -> void: step = clampi(n, 0, STEPS); apply(); save()
 func buzz(ms: int) -> void:
 	if vibration and OS.has_feature("mobile"): Input.vibrate_handheld(ms)

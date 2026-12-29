@@ -2,13 +2,13 @@
 
 [ext_resource type="ArrayMesh" path="res://art/meshes/ceillamp.res" id="1_j5oox"]
 
-[node name="ceillamp" type="StaticBody3D" unique_id=693593273]
+[node name="ceillamp" type="StaticBody3D" unique_id=573792217]
 collision_mask = 0
 
-[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1907919887]
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1278820342]
 mesh = ExtResource("1_j5oox")
 
-[node name="Light" type="OmniLight3D" parent="." unique_id=329325667]
+[node name="Light" type="OmniLight3D" parent="." unique_id=16128026]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6, 0)
 light_color = Color(0.84705883, 0.9411765, 1, 1)
 light_energy = 2.2

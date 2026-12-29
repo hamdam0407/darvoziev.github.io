@@ -26,7 +26,7 @@ func mat(n: String) -> Material:
 		"mirror": s.albedo_color = Color("#9fb4c4"); s.metallic = 1.; s.roughness = .05; s.emission_enabled = true; s.emission = Color("#2c4a60")
 		"crystal": s.albedo_color = Color("#7fd4ff"); s.roughness = .05; s.metallic_specular = .9; s.emission_enabled = true; s.emission = Color("#3fa8e0"); s.emission_energy_multiplier = 1.6; s.rim_enabled = true
 		"gold": s.albedo_color = Color("#a57e38"); s.metallic = .75; s.roughness = .35
-		"paint": s.albedo_color = Color("#" + p[1]); s.roughness = .22; s.metallic = .3; s.metallic_specular = .6
+		"paint": s.albedo_color = Color("#" + p[1]) if p.size() > 1 else Color(1.7, 1.7, 1.7); s.vertex_color_use_as_albedo = p.size() == 1; s.roughness = .22; s.metallic = .3; s.metallic_specular = .6
 		"sign": s.albedo_texture = load(T + n + ".png"); s.roughness = .7
 		_:
 			s.albedo_texture = load(T + p[0] + ".png"); s.vertex_color_use_as_albedo = true

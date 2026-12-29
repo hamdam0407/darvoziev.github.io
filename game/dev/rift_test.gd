@@ -90,9 +90,12 @@ func t_view() -> void:
 	o.save_png("%s/view_%s.png" % [A[2], w]); ok(true, "виды %s" % w)
 ## Крупно: оружие и щит в разных позах с четырёх сторон: look <герой> <папка> [уровень]
 func t_look() -> void:
-	RenderingServer.render_loop_enabled = true; Settings.auto = false; Settings.show_fps = false; Settings.apply(); var l := int(A[4]) if A.size() > 4 else 20; rich(l); done_all(); var id := A[2]; arm(id, l); Profile.hero = id; R.fast = true; Profile.pet = "none"; R.stop(); R._reset_run(); R.world = RiftData.world("temple"); await R.load_world("temple", R.world.env[0], "boss"); RiftMenu.instance.close(); RiftHud.instance.set_play(true); RiftHud.instance.root.visible = false; T.get_parent().hud.fade(0, 0)
-	var h := R.h(); h.auto = true; var c := h.global_position; var cam := R.main.rig; cam.begin(); var ims: Array = []
-	for a: String in ["idle", "walk", "run", "block", "slash1", "slash2", "smash", "hit"]:
+	RenderingServer.render_loop_enabled = true; Settings.auto = false; Settings.show_fps = false; Settings.apply(); var l := int(A[4]) if A.size() > 4 else 20; rich(l); done_all(); var id := A[2]; if not RiftData.FOES.has(id): arm(id, l); Profile.hero = id
+	R.fast = true; Profile.pet = "none"; R.stop(); R._reset_run(); R.world = RiftData.world("temple"); await R.load_world("temple", R.world.env[0], "boss"); RiftMenu.instance.close(); RiftHud.instance.set_play(true); RiftHud.instance.root.visible = false; T.get_parent().hud.fade(0, 0)
+	var h: Actor = R.h(); if RiftData.FOES.has(id): h.visible = false; h = R.group([id], h.global_position)[0]; h.set_process(false)
+	if h == R.h(): h.auto = true
+	var c := h.global_position; var cam := R.main.rig; cam.begin(); var ims: Array = []
+	for a: String in ["idle", "walk", "run", "block", "attack1", "attack2", "smash", "hit"]:
 		if not h.visual.anim.has_animation(a): printerr("нет ", a); continue
 		h.set_physics_process(false); h.global_position = c; h.face_now(c + Vector3(0, 0, 3))
 		for k in 4:
@@ -245,6 +248,7 @@ func t_parts() -> void:
 	var best := 0; var by := 0.0
 	for i in 8: R.main.rig.global_rotation.y = i * TAU / 8; await T.frames(3); if cnt.call() > best: best = cnt.call(); by = i * TAU / 8
 	R.main.rig.global_rotation.y = by; await T.frames(3); var last: int = cnt.call(); printerr("[OK] всего ", last)
+	if l.has_node("Mirror"): l.get_node("Mirror").render_target_update_mode = SubViewport.UPDATE_DISABLED; await T.frames(3); printerr("[OK]   отражение: ", last - cnt.call()); last = cnt.call()
 	var G := {"тени солнца": [l.weather.sun], "бьющееся": get_tree().get_nodes_in_group("breakable"), "сундуки и порталы": l.get_children().filter(func(n: Node) -> bool: return n is RiftUse), "враги": l.enemies(), "герой": [R.h()], "показатели боя": [RiftHud.instance, T.get_parent().hud], "склеенное": [l.get_node("Batched")], "растительность": l.find_children("*", "MultiMeshInstance3D", true, false), "лампы": l.find_children("*", "OmniLight3D", true, false)}
 	for k: String in G:
 		for n in G[k]:

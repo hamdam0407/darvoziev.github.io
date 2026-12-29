@@ -2,8 +2,8 @@
 
 [ext_resource type="ArrayMesh" path="res://art/meshes/gcrystal.res" id="1_37w1b"]
 
-[node name="gcrystal" type="StaticBody3D" unique_id=1486066777]
+[node name="gcrystal" type="StaticBody3D" unique_id=1874417074]
 collision_mask = 0
 
-[node name="Mesh" type="MeshInstance3D" parent="." unique_id=572540893]
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=635745078]
 mesh = ExtResource("1_37w1b")

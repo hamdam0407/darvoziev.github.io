@@ -2,8 +2,8 @@
 
 [ext_resource type="ArrayMesh" path="res://art/meshes/urn.res" id="1_agt42"]
 
-[node name="urn" type="StaticBody3D" unique_id=167273444]
+[node name="urn" type="StaticBody3D" unique_id=476860270]
 collision_mask = 0
 
-[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1329438208]
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=704700964]
 mesh = ExtResource("1_agt42")

@@ -17,7 +17,7 @@ var _drift := Vector3.ZERO
 var _cine_t := 0.0
 
 func _ready() -> void:
-	cam = Camera3D.new(); cam.fov = 58; cam.near = 0.08; add_child(cam); cam.current = true; top_level = true
+	cam = Camera3D.new(); cam.fov = 58; cam.near = 0.08; cam.cull_mask = 0xFFFFF & ~FloorMirror.ONLY; add_child(cam); cam.current = true; top_level = true
 func snap() -> void:
 	_focus = target.global_position + Vector3.UP * 1.45; yaw = target.visual.global_rotation.y + PI; pitch = -0.14; _d = dist
 func drag(v: Vector2) -> void:
