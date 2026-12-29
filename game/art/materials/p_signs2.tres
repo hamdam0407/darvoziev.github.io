@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/signs2.png" id="1_2rwht"]
+
+[resource]
+shading_mode = 0
+albedo_color = Color(1.25, 1.25, 1.25, 1)
+albedo_texture = ExtResource("1_2rwht")

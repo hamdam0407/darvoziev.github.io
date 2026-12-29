@@ -70,6 +70,12 @@ func attach(slot: String, prop: String, bone := "hand_r", pos := Vector3.ZERO, r
 	if prop == "": return
 	var b := BoneAttachment3D.new(); b.bone_name = bone; skeleton.add_child(b)
 	var m := MeshInstance3D.new(); m.mesh = load("res://art/meshes/%s.res" % prop); m.position = pos; m.rotation_degrees = rot; m.scale = Vector3.ONE * scale_; b.add_child(m); _attach[slot] = b
+## Щит на внешней стороне предплечья: место считается по костям, поэтому подходит любому телосложению
+func shield(prop := "w_shield") -> void:
+	var a := skeleton.find_bone("lowerarm_l"); var b := skeleton.find_bone("hand_l")
+	if a < 0 or b < 0: return
+	var ra := skeleton.get_bone_global_rest(a); var arm := ra.affine_inverse() * skeleton.get_bone_global_rest(b).origin; var y := -arm.normalized(); var out := ra.basis.inverse() * Vector3.RIGHT; out = (out - y * out.dot(y)).normalized()
+	attach("off", prop, "lowerarm_l", arm * 0.78 + out * 0.105, Basis(y.cross(out), y, out).get_euler() * 180.0 / PI)
 func detach(slot: String) -> void:
 	if _attach.has(slot): _attach[slot].queue_free(); _attach.erase(slot)
 

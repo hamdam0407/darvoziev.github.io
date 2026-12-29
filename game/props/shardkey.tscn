@@ -2,8 +2,8 @@
 
 [ext_resource type="ArrayMesh" path="res://art/meshes/shardkey.res" id="1_t6aqu"]
 
-[node name="shardkey" type="StaticBody3D" unique_id=677564941]
+[node name="shardkey" type="StaticBody3D" unique_id=1533485634]
 collision_mask = 0
 
-[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1252393580]
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=140702024]
 mesh = ExtResource("1_t6aqu")

@@ -10,6 +10,8 @@ func mat(n: String) -> Material:
 	match p[0]:
 		"tower": s.albedo_texture = load(T + "tower.png"); s.emission_enabled = true; s.emission_texture = load(T + "tower_e.png"); s.emission_energy_multiplier = 1.5; s.roughness = .35; s.metallic = .2
 		"neon": s.albedo_texture = load(T + n + ".png"); s.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; s.albedo_color = Color(1.5, 1.5, 1.5)
+		"shop", "signs2": s.albedo_texture = load(T + n + ".png"); s.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; s.albedo_color = Color(1.25, 1.25, 1.25)
+		"bone": s.albedo_texture = load(T + "plaster.png"); s.albedo_color = Color("#b8a684"); s.vertex_color_use_as_albedo = true; s.normal_enabled = true; s.normal_texture = load(T + "bark_n.png"); s.normal_scale = .5; s.roughness = .75
 		"glowwin": s.albedo_color = Color("#7affc8") * .8; s.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		"runeglow": s.albedo_texture = load(T + "rune.png"); s.albedo_color = Color("#7affd8"); s.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; s.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; s.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
 		"mwing": s.albedo_texture = load(T + "glow.png"); s.albedo_color = Color("#9affd8"); s.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; s.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; s.blend_mode = BaseMaterial3D.BLEND_MODE_ADD

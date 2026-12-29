@@ -5,12 +5,12 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_gvlhd"]
 size = Vector3(0.2, 3, 0.2)
 
-[node name="banner" type="StaticBody3D" unique_id=215370462]
+[node name="banner" type="StaticBody3D" unique_id=1363790974]
 collision_mask = 0
 
-[node name="Mesh" type="MeshInstance3D" parent="." unique_id=233225360]
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=94759220]
 mesh = ExtResource("1_2h2sg")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1443473948]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1970641298]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 shape = SubResource("BoxShape3D_gvlhd")

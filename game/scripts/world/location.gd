@@ -25,7 +25,7 @@ func begin(env: String) -> void:
 	if weather: weather.free()
 	weather = Weather.new(); add_child(weather); weather.setup(env_name, indoor)
 	if indoor: weather.env.environment = Weather.indoor_env(ambient, ambient_energy, fog, fog_density)
-	Batcher.run(self); _ranges()
+	Batcher.run(self); Looks.run(self); Looks.grade(self); _ranges()
 	if not Settings.changed.is_connected(_requality): Settings.changed.connect(_requality)
 	var budget := 0
 	for l in find_children("Light*", "OmniLight3D", true, false):
@@ -38,10 +38,13 @@ func begin(env: String) -> void:
 	Sound.ambience(_amb())
 func _ranges() -> void:
 	var far := Settings.far()
-	for n in find_children("*", "MultiMeshInstance3D", true, false): var mm: MultiMesh = n.multimesh; mm.visible_instance_count = int(mm.instance_count * (Settings.density() if n.has_meta("thin") else 1.0)); n.visibility_range_end = (far if not n.has_meta("thin") else far * 0.38)
+	for n in find_children("*", "MultiMeshInstance3D", true, false):
+		if n.has_meta("glow"): continue
+		var mm: MultiMesh = n.multimesh; mm.visible_instance_count = int(mm.instance_count * (Settings.density() if n.has_meta("thin") else 1.0)); n.visibility_range_end = (far if not n.has_meta("thin") else far * 0.38)
 func _requality() -> void:
 	_ranges(); if has_node("Batched"): Batcher.ranges(self)
 	if weather: weather.requality()
+	if has_node("Mirror"): get_node("Mirror").apply()
 func is_dark() -> bool: return id in ["sanctum", "forest", "camp", "town", "manor"] and Weather.P.get(env_name, {}).get("dark", false) or id == "sanctum" or (id.begins_with("w_") and Weather.P.get(env_name, {}).get("dark", false))
 func _amb() -> Dictionary:
 	var e: Dictionary = Weather.P.get(env_name, {}); var r: float = e.get("rain", 0.0); var a := {}

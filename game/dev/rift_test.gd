@@ -78,6 +78,29 @@ func t_hub() -> void:
 	await R.enter_hub(); await T.frames(40); for p: String in (A[3].split(",") if A.size() > 3 else PackedStringArray(["home", "map", "heroes", "gear", "skills", "quests", "shop", "book", "settings"])):
 		RiftMenu.instance.open(p); if p == "gear": RiftMenu.instance.pick = Profile.items.keys()[5]; RiftMenu.instance.open(p)
 		await T.frames(30); await snap("%s/ui_%s.png" % [d, p])
+## Виды мира глазами игрока: view <папка> <мир> [качество] [погода]
+func t_view() -> void:
+	RenderingServer.render_loop_enabled = false; Settings.auto = false; Settings.show_fps = false; Settings.quality = int(A[4]) if A.size() > 4 else 1; Settings.apply(); rich(14); done_all(); arm("bran", 14); Profile.pet = "none"; var w := A[3]; R.fast = true; R.stop(); R._reset_run(); R.mission = "city_1"; R.world = RiftData.world(w); await R.load_world(w, A[5] if A.size() > 5 else R.world.env[0], "start"); if w != "hub": R._decor()
+	RiftMenu.instance.close(); RiftHud.instance.set_play(true); RiftHud.instance.root.visible = false; T.get_parent().hud.fade(0, 0); var h := R.h(); h.auto = true; var cam := R.main.rig; var ims: Array = []; var K: Array = [["start", "a"], ["a", "b"], ["b", "c"], ["c", "boss"]]; cam.begin(); var ms := 0.0
+	for q: Array in K:
+		if not Location.current.has_marker(q[0]): continue
+		var p: Vector3 = Location.current.marker(q[0]).global_position; var t: Vector3 = Location.current.marker(q[1]).global_position if Location.current.has_marker(q[1]) else Vector3.ZERO; var d := t - p; d.y = 0; if d.length() < 1.0: d = Vector3.BACK
+		d = d.normalized(); h.global_position = p; h.face_now(p + d * 5.0); cam.shot(p - d * 4.2 + Vector3(0.7, 2.1, 0), p + d * 6.0 + Vector3.UP * 1.3, 60.0); await T.frames(50); RenderingServer.render_loop_enabled = true; await T.frames(4); ims.append(get_viewport().get_texture().get_image()); RenderingServer.render_loop_enabled = false   # лишние кадры не рисуем: снимки идут с --fixed-fps
+	var sz: Vector2i = ims[0].get_size(); var o := Image.create(sz.x * 2, sz.y * ceili(ims.size() / 2.0), false, ims[0].get_format()); for i in ims.size(): o.blit_rect(ims[i], Rect2i(Vector2i.ZERO, sz), Vector2i(i % 2, i / 2) * sz)
+	o.save_png("%s/view_%s.png" % [A[2], w]); ok(true, "виды %s" % w)
+## Крупно: оружие и щит в разных позах с четырёх сторон: look <герой> <папка> [уровень]
+func t_look() -> void:
+	RenderingServer.render_loop_enabled = true; Settings.auto = false; Settings.show_fps = false; Settings.apply(); var l := int(A[4]) if A.size() > 4 else 20; rich(l); done_all(); var id := A[2]; arm(id, l); Profile.hero = id; R.fast = true; Profile.pet = "none"; R.stop(); R._reset_run(); R.world = RiftData.world("temple"); await R.load_world("temple", R.world.env[0], "boss"); RiftMenu.instance.close(); RiftHud.instance.set_play(true); RiftHud.instance.root.visible = false; T.get_parent().hud.fade(0, 0)
+	var h := R.h(); h.auto = true; var c := h.global_position; var cam := R.main.rig; cam.begin(); var ims: Array = []
+	for a: String in ["idle", "walk", "run", "block", "slash1", "slash2", "smash", "hit"]:
+		if not h.visual.anim.has_animation(a): printerr("нет ", a); continue
+		h.set_physics_process(false); h.global_position = c; h.face_now(c + Vector3(0, 0, 3))
+		for k in 4:
+			h.visual.play(a, 0.0, 1.0, true); h.visual.anim.seek(h.visual.length(a) * (0.45 if a not in ["idle", "block"] else 0.8), true); h.visual.anim.speed_scale = 0.0
+			var d := Vector3(0, 0, 2.5).rotated(Vector3.UP, [0.5, 1.6, 3.4, -1.3][k]); cam.shot(c + d + Vector3(0, 1.4, 0), c + Vector3(0, 1.05, 0), 46.0); await T.frames(4); var im := get_viewport().get_texture().get_image(); ims.append(im.get_region(Rect2i(im.get_width() / 2 - im.get_height() / 2, 0, im.get_height(), im.get_height())))
+	var w: int = ims[0].get_width(); var o := Image.create(w * 8, w * ceili(ims.size() / 8.0), false, ims[0].get_format())
+	for i in ims.size(): o.blit_rect(ims[i], Rect2i(0, 0, w, w), Vector2i(i % 8, i / 8) * w)
+	o.save_png("%s/look_%s.png" % [A[3], id]); ok(true, "снято %d" % ims.size())
 ## Снимки приёмов героя сбоку: moves <герой> <папка>
 func t_moves() -> void:
 	seed(5); rich(20); done_all(); var id := A[2]; arm(id, 20); Profile.hero = id; R.fast = true; Profile.pet = "none"; Loot.bag = {coin = 0, gem = 0}; R.stop(); R._reset_run(); R.world = RiftData.world(A[4] if A.size() > 4 else "temple"); await R.load_world(R.world.id, R.world.env[0], "boss"); RiftMenu.instance.close(); RiftHud.instance.set_play(true); RiftHud.instance.root.visible = false; T.get_parent().hud.fade(0, 0)

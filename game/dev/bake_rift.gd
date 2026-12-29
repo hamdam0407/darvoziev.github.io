@@ -62,6 +62,19 @@ func b_w_city() -> void:
 	for q: Array in [["a", 95, 20], ["a", 270, 80], ["b", 120, 10], ["b", 300, 70], ["c", 60, 100], ["c", 250, -20], ["start", 40, 30], ["boss", 90, 0], ["boss", 270, 180]]: zp("hovercar", q[0], q[1], float(Z[q[0]][2]) * 0.8, q[2])
 	for q: Array in [["a", 120], ["a", 200], ["b", 60], ["b", 250], ["c", 130], ["c", 310], ["boss", 20], ["boss", 160], ["boss", 200], ["boss", 340]]: zp("barrier", q[0], q[1], float(Z[q[0]][2]) * 0.55, q[1] + 90)
 	for q: Array in [["a", 300], ["b", 170], ["c", 170], ["start", 200], ["sec", 90]]: zp("vend", q[0], q[1], float(Z[q[0]][2]) * 0.9, q[1] + 180)
+	# улица из деталей: фонари вдоль тротуаров, провода поперёк, машины у бордюра, ларьки, урны, кадки
+	var clear := func(x: float, z: float, r: float) -> bool: return used.all(func(u: Vector2) -> bool: return absf(u.x - x) > 7.2 + r or absf(u.y - z) > 6.7 + r)
+	for i2 in 9: var z := 46.0 - i2 * 10.5; for s: float in [-1.0, 1.0]: if absf(z + 1) > 8.5 and clear.call(s * 7.9, z + s * 2.6, 0.2): p("streetneon", s * 7.9, z + s * 2.6, -90 * s)
+	for i2 in 7: var x := -46.0 + i2 * 15.0; for s: float in [-1.0, 1.0]: if absf(x) > 9.5 and clear.call(x + s * 3, -1 + s * 6.9, 0.2): p("streetneon", x + s * 3, -1 + s * 6.9, 180 if s > 0 else 0)
+	for q: Array in [[36, 0], [33, 1], [25, 0], [20, 1], [11, 0], [-11, 1], [-19, 0], [-40, 1]]: p(["wires_b", "wires_a"][q[1]], 0, q[0], 0, 0.0)
+	for q: Array in [[-33, 0], [-17, 1], [18, 0], [32, 1]]: p(["wires_b", "wires_a"][q[1]], q[0], -1, 90, 0.0)
+	p("trafficlight", 7.7, 6.4, 0); p("trafficlight", -7.7, -8.2, 180)
+	var cars := ["car_a", "car_b", "car_c", "car_d"]
+	for q: Array in [[5.9, 36.5, 0], [-5.9, 33, 180], [-5.9, 47, 180], [5.9, 47.5, 0], [-30, 3.9, 90], [-40, -5.9, -90], [36, 3.9, 90], [30, -5.9, -90], [40, -5.9, -90], [-19.5, 3.9, 90]]: p(cars[(i + int(q[1])) % 4 if q[1] > 0 else (i + 2) % 4], q[0], q[1], q[2]); i += 1
+	for q: Array in [[9.3, 23, -90], [-9.4, 9, 90], [-23, 7.6, 180], [28, -9.6, 0]]: if clear.call(q[0], q[1], 0.8): p("stall", q[0], q[1], q[2])
+	for q: Array in [[8.6, 31], [-8.6, 21], [8.8, 12], [-34, 6.6], [22, 6.8], [-15, -8.2], [9, -17], [-9, -40]]: if clear.call(q[0], q[1], 0.5): p("bin", q[0], q[1], i * 47); i += 1
+	for q: Array in [[-8.7, 27.5, 90], [8.7, 17, 90], [-27, 7, 0], [30, 7, 0], [-22, -8.4, 0], [8.7, -21, 90]]: if clear.call(q[0], q[1], 0.9): p("planter", q[0], q[1], q[2])
+	for s: float in [-1.0, 1.0]: for k in 4: p("bollard", s * 7.6, 7.4 + k * 1.5 if s < 0 else -9.0 - k * 1.5)
 	marks()
 func b_w_king() -> void:
 	loc("w_king", "Павшее королевство", false, "grass", "r_king"); zones(Vector3(0, 14, 12), Vector3(-28, 0, 10), Vector3(27, -2, 10), Vector3(0, -26, 15), Vector3(0, 42, 7), Vector3(-44, -20, 5)); hills(7.0)

@@ -5,17 +5,17 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_0s6hi"]
 size = Vector3(1.2, 1.2, 2.4)
 
-[node name="cryo" type="StaticBody3D" unique_id=752322390]
+[node name="cryo" type="StaticBody3D" unique_id=228593436]
 collision_mask = 0
 
-[node name="Mesh" type="MeshInstance3D" parent="." unique_id=39836548]
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1588344730]
 mesh = ExtResource("1_kdbgm")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=753352675]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=350224360]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 shape = SubResource("BoxShape3D_0s6hi")
 
-[node name="Light" type="OmniLight3D" parent="." unique_id=101286526]
+[node name="Light" type="OmniLight3D" parent="." unique_id=1995104881]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0.3)
 light_color = Color(0.62352943, 0.8627451, 1, 1)
 light_energy = 0.9

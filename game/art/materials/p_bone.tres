@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/plaster.png" id="1_cuygm"]
+[ext_resource type="Texture2D" path="res://art/textures/bark_n.png" id="2_4xj3j"]
+
+[resource]
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.72156864, 0.6509804, 0.5176471, 1)
+albedo_texture = ExtResource("1_cuygm")
+metallic_specular = 0.25
+roughness = 0.75
+normal_enabled = true
+normal_scale = 0.5
+normal_texture = ExtResource("2_4xj3j")

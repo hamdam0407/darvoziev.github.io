@@ -13,11 +13,31 @@ def ring(m, mat, r, w, d, p=(0, 0, 0), rr=(0, 0, 0), n=32, a0=0, a1=360):
         for i in range(n): t = np.radians(a0 + (i + .5) / n * (a1 - a0)); m.box(mat, (2 * np.pi * r * (a1 - a0) / 360 / n * 1.08, w, d), (r * np.cos(t), r * np.sin(t), 0), (0, 0, np.degrees(t) - 90), base=False)
 def shard(m, mat, r, h, p=(0, 0, 0), rr=(0, 0, 0), n=6, seed=0): m.loft(mat, [(-.1, r * .8), (h * .55, r), (h, .01)], n, p, rr, smooth=False, rough=.12, seed=seed)
 # ---------- город ----------
+def shopq(m, k, w, h, p, r=0): # витрина k из картинки shop.png
+    u, v = k % 4 / 4, k // 4 % 2 / 2
+    with m.at(p, (0, r, 0)): m.quad('shop', [-w / 2, 0, 0], [w / 2, 0, 0], [w / 2, h, 0], [-w / 2, h, 0], uv=[[u + .002, v + .498], [u + .248, v + .498], [u + .248, v + .002], [u + .002, v + .002]])
+def signv(m, k, h, p, r=0): # вывеска-лопатка на кронштейне, читается с двух сторон
+    w = h / 7.2
+    with m.at(p, (0, r, 0)):
+        m.box('color_14181c', (w + .08, h + .08, .12), (w / 2 + .25, -.04, 0)); [m.box('metal', (.3, .05, .05), (.12, y, 0)) for y in (h * .15, h * .85)]
+        for s in (1, -1): U = [[k / 8, 1], [(k + 1) / 8, 1], [(k + 1) / 8, 0], [k / 8, 0]]; x = w / 2 + .25; m.quad('signs2', [x - s * w / 2, 0, s * .065], [x + s * w / 2, 0, s * .065], [x + s * w / 2, h, s * .065], [x - s * w / 2, h, s * .065], uv=U)
+def facade(m, w, d, seed): # первый этаж: ряд магазинов, пилоны, навесы, кондиционеры, трубы
+    r = np.random.default_rng(seed); m.box('panel', (w, 3.6, d)); m.box('panel', (w + .5, .35, d + .5), (0, 3.4, 0)); m.box('color_3a3f42', (w + .5, .18, d + .5))
+    for a, L, D in ((0, w, d), (90, d, w), (180, w, d), (270, d, w)):
+        with m.at((0, 0, 0), (0, a, 0)):
+            n = max(2, int(L / 3.4)); b = L / n; z = D / 2
+            for i in range(n):
+                x = (i + .5) * b - L / 2; k = int(r.integers(0, 8)); c = ['8a3a2a', '2a5a50', '7a6a3a', '3a4a6a', '6a2a4a'][r.integers(0, 5)]; shopq(m, k, b - .35, 3.1, (x, .18, z + .06))
+                if r.random() < .6: m.quad('color_' + c, [x - b * .43, 2.3, z + 1.15], [x + b * .43, 2.3, z + 1.15], [x + b * .43, 2.62, z + .05], [x - b * .43, 2.62, z + .05], two=True); m.box('color_' + c, (b * .86, .2, .03), (x, 2.12, z + 1.15))
+                if r.random() < .45: m.box('color_9aa0a0', (.8, .6, .4), (x + r.uniform(-.6, .6), 4.1 + r.uniform(0, 1.6), z + .2), bev=.04); m.cyl('metal', .03, 1.2, (x + .6, 3.6, z + .08), n=5)
+                if r.random() < .4: signv(m, int(r.integers(0, 8)), 2.9, (x - b / 2, 3.9, z), -90)
+            for i in range(n + 1): m.box('panel', (.34, 3.5, .3), (i * b - L / 2, 0, z + .1))
+            m.cyl('metal', .07, 9, (L / 2 - .5, 0, z + .16), n=6)
 def tower(m, w, d, H, neon, col, steps=2):
     y = 0
     for i in range(steps):
         k = 1 - i * .22; h = H * (.62 if i == 0 else .38 / max(1, steps - 1)); m.box('tower', (w * k, h, d * k), (0, y, 0)); [m.box('panel', (.3, h, .3), (x * w * k / 2, y, z * d * k / 2)) for x in (-1, 1) for z in (-1, 1)]; y += h; m.box('panel', (w * k + .5, .4, d * k + .5), (0, y - .2, 0)); m.box('emis_' + col, (w * k + .56, .1, d * k + .56), (0, y - .05, 0))
-    m.cyl('metal', .12, H * .18, (w * .1, y, 0), n=6); m.box('emis_ff3a3a', (.2, .2, .2), (w * .1, y + H * .18, 0)); m.box('panel', (w + .3, 3.2, d + .3)); m.box('glasslit', (w * .5, 2., .1), (-w * .1, .5, d / 2 + .16)); m.box('emis_' + col, (w * .56, .08, .14), (-w * .1, 2.6, d / 2 + .18)); panelq(m, neon, w * .7, w * .7 / 4, (0, 3.5, d / 2 + .25)); m.cbox((w + .3, 14, d + .3))
+    m.cyl('metal', .12, H * .18, (w * .1, y, 0), n=6); m.box('emis_ff3a3a', (.2, .2, .2), (w * .1, y + H * .18, 0)); facade(m, w, d, int(H)); m.box('emis_' + col, (w + .54, .06, d + .54), (0, 3.72, 0)); panelq(m, neon, w * .7, w * .7 / 4, (0, 3.5, d / 2 + .25)); m.cbox((w + .3, 14, d + .3))
     if H > 26: panelq(m, neon, 1.7 * 4, 1.7, (w / 2 + .3, H * .3, 0), (0, 90, 90))
 reg('tower_a', tower, 11, 11, 34, 'neon_1', 'ff4a9a'); reg('tower_b', tower, 13, 10, 24, 'neon_2', 'ffb04a', 3); reg('tower_c', tower, 9, 9, 42, 'neon_3', '4ad8ff', 3); reg('tower_d', tower, 14, 12, 18, 'neon_4', '8affc0')
 @prop
@@ -27,7 +47,7 @@ def barrier(m): m.box('panel', (2.4, .9, .45), bev=.08); m.box('emis_ffb04a', (2
 @prop
 def vend(m): m.box('panel', (1.1, 2.1, .8), bev=.05); panelq(m, 'glasslit', .75, 1.3, (-.1, .6, .41)); m.box('emis_ff4a9a', (1., .14, .04), (0, 1.95, .41)); m.box('emis_4ad8ff', (.12, .4, .03), (.42, 1.1, .41)); m.cbox((1.1, 2.1, .8)); m.light((0, 1.3, 1.1), '#ff8ac0', 1.3, 5)
 @prop
-def streetneon(m): m.loft('metal', [(0, .18), (.3, .09), (5.2, .07)], 8); m.box('metal', (.1, .1, 1.7), (0, 5.15, .75)); m.box('emis_9fdcff', (.22, .06, 1.1), (0, 5.08, 1.)); m.box('emis_ff4a9a', (.05, 2.2, .05), (.1, 1., 0)); m.cbox((.35, 5, .35)); m.light((0, 4.5, 1.), '#9fd8ff', 2.2, 11)
+def streetneon(m): m.loft('metal', [(0, .18), (.3, .09), (5.2, .07)], 8); m.box('metal', (.1, .1, 1.7), (0, 5.15, .75)); m.box('emis_ffd8a0', (.22, .06, 1.1), (0, 5.08, 1.)); m.box('emis_ff4a9a', (.05, 2.2, .05), (.1, 1., 0)); m.cbox((.35, 5, .35)); m.light((0, 4.5, 1.), '#ffbe78', 2.2, 11)
 @prop
 def neongate(m): [m.box('panel', (1.2, 6.5, 1.2), (x * 5, 0, 0), bev=.12, col=True) for x in (-1, 1)]; m.box('panel', (11.4, 1.3, 1.3), (0, 6, 0), bev=.1); panelq(m, 'neon_3', 6.6, 1.65, (0, 5.95, .72)); panelq(m, 'neon_3', 6.6, 1.65, (0, 5.95, -.72), (0, 180, 0)); [m.box('emis_4ad8ff', (.08, 5.6, .08), (x * 4.36, .3, z)) for x in (-1, 1) for z in (-.6, .6)]; m.light((0, 4.5, 0), '#4ad8ff', 2., 12)
 @prop
@@ -66,7 +86,7 @@ def bigtree(m, seed, h=11):
     for i in range(6): a = r.uniform(0, 6.28); y = r.uniform(.8, 3.5); m.loft('emis_5ae0c0', [(0, .02), (.05, .22), (.1, .02)], 8, (.95 * np.sin(a), y, .95 * np.cos(a)))
     m.cbox((1.9, 6, 1.9))
 reg('mtree_a', bigtree, 1); reg('mtree_b', bigtree, 5, 14)
-def shroom(m, k, c1, c2): m.loft('birch', [(0, .22 * k), (.6 * k, .13 * k), (1.5 * k, .12 * k)], 9, bend=lambda y: (.12 * y * y / k, 0, 0)); x = .12 * 2.25 * k; m.loft('color_' + c1, [(1.35 * k, .82 * k), (1.5 * k, .85 * k), (1.75 * k, .6 * k), (1.95 * k, .2 * k), (1.98 * k, .01)], 16, (x, 0, 0)); m.loft('emis_' + c2, [(1.34 * k, .8 * k), (1.38 * k, .2 * k)], 16, (x, 0, 0), cap=False); [m.loft('emis_' + c2, [(0, .07 * k), (.03 * k, .05 * k), (.04 * k, .01)], 7, (x + .55 * k * np.sin(a), 1.76 * k, .55 * k * np.cos(a)), (np.cos(a) * 40, 0, -np.sin(a) * 40)) for a in (0, 1.4, 2.6, 4, 5.2)]
+def shroom(m, k, c1, c2): m.loft('bone', [(0, .22 * k), (.6 * k, .13 * k), (1.5 * k, .12 * k)], 9, bend=lambda y: (.12 * y * y / k, 0, 0)); x = .12 * 2.25 * k; m.loft('color_' + c1, [(1.35 * k, .82 * k), (1.5 * k, .85 * k), (1.75 * k, .6 * k), (1.95 * k, .2 * k), (1.98 * k, .01)], 16, (x, 0, 0)); m.loft('emis_' + c2, [(1.34 * k, .8 * k), (1.38 * k, .2 * k)], 16, (x, 0, 0), cap=False); [m.loft('emis_' + c2, [(0, .07 * k), (.03 * k, .05 * k), (.04 * k, .01)], 7, (x + .55 * k * np.sin(a), 1.76 * k, .55 * k * np.cos(a)), (np.cos(a) * 40, 0, -np.sin(a) * 40)) for a in (0, 1.4, 2.6, 4, 5.2)]
 reg('shroom_a', shroom, 1.6, '5a2a7a', 'ff8af0'); reg('shroom_b', shroom, .55, '2a5a7a', '6af0ff')
 @prop
 def runestone(m): m.loft('rock', [(0, .75), (1.4, .62), (2.6, .42), (3., .1)], 6, sc=(1, .5), smooth=False, rough=.08); panelq(m, 'runeglow', .9, .9, (0, 1.05, .36), (-4, 0, 0)); [m.box('emis_7affd0', (.05, .26, .03), (x, .45, .40)) for x in (-.2, 0, .2)]; m.cbox((1.3, 3, .8)); m.light((0, 1.5, .9), '#7affd0', 1.4, 6)
@@ -127,8 +147,8 @@ def bas(m, seed, n, h):
 reg('basalt_a', bas, 1, 14, 4.5); reg('basalt_b', bas, 2, 9, 2.2)
 @prop
 def ribs(m):
-    for i in range(6): [m.loft('birch', [(0, .17), (1.6, .2), (3., .12), (4., .02)], 7, (x * .4, .1, -4 + i * 1.6), (0, 0, x * -48), bend=(lambda y, x=x: (-x * .16 * y * y * .8, 0, 0))) for x in (-1, 1)]
-    [m.loft('birch', [(-.4, .3), (0, .36), (.5, .26)], 8, (0, .3, -5 + i * .95), (90, 0, 0)) for i in range(12)]; m.loft('birch', [(0, .5), (.8, .75), (1.6, .5), (2.6, .28)], 9, (0, .5, 6.2), (90, 0, 0), sc=(1, .75)); [m.loft('birch', [(0, .16), (1.4, .02)], 6, (x * .4, 1., 6.3), (-55, 0, -x * 25)) for x in (-1, 1)]; [m.loft('color_100804', [(0, .14), (.05, .1)], 8, (x * .38, .85, 7.4), (30, x * 40, 0)) for x in (-1, 1)]; m.cbox((1.6, 1, 11))
+    for i in range(6): [m.loft('bone', [(0, .17), (1.6, .2), (3., .12), (4., .02)], 7, (x * .4, .1, -4 + i * 1.6), (0, 0, x * -48), bend=(lambda y, x=x: (-x * .16 * y * y * .8, 0, 0))) for x in (-1, 1)]
+    [m.loft('bone', [(-.4, .3), (0, .36), (.5, .26)], 8, (0, .3, -5 + i * .95), (90, 0, 0)) for i in range(12)]; m.loft('bone', [(0, .5), (.8, .75), (1.6, .5), (2.6, .28)], 9, (0, .5, 6.2), (90, 0, 0), sc=(1, .75)); [m.loft('birch', [(0, .16), (1.4, .02)], 6, (x * .4, 1., 6.3), (-55, 0, -x * 25)) for x in (-1, 1)]; [m.loft('color_100804', [(0, .14), (.05, .1)], 8, (x * .38, .85, 7.4), (30, x * 40, 0)) for x in (-1, 1)]; m.cbox((1.6, 1, 11))
 @prop
 def forge(m): m.box('basalt', (3, 1.1, 1.8), bev=.12); m.box('lavaglow', (2.2, .06, 1.1), (0, 1.09, 0)); m.box('basalt', (3, 2.6, .5), (0, 1, -.9)); m.box('metal', (.5, .5, .5), (2.6, 0, .4)); m.box('metal', (.95, .25, .4), (2.6, .5, .4), bev=.05); m.cbox((3, 1.6, 1.8)); m.cbox((1, .8, .6), (2.6, 0, .4)); m.light((0, 1.8, .4), '#ff8a3a', 2.8, 9)
 @prop
@@ -162,6 +182,36 @@ def portalring(m): ring(m, 'stonewall', 2.3, .5, .55, (0, 2.5, 0), n=22); ring(m
 def pedestal(m): m.loft('slab', [(0, 1.5), (.12, 1.5), (.14, 1.35), (.26, 1.3)], 28); m.loft('emis_7ad8ff', [(.255, 1.18), (.27, 1.18)], 28); m.loft('slab', [(.26, 1.12), (.285, 1.12)], 28); m.cbox((2.6, .28, 2.6))
 @prop
 def pillar_hub(m): m.box('slab', (1.4, .5, 1.4), bev=.08); m.loft('slab', [(.5, .5), (7, .42)], 14); [m.loft('gold', [(y, .56), (y + .1, .54)], 14) for y in (.5, 3.6, 6.9)]; m.box('slab', (1.4, .5, 1.4), (0, 7, 0), bev=.08); m.loft('crystal', [(7.6, .05), (8.1, .3), (9., .01)], 6, smooth=False); m.cbox((1.2, 7, 1.2))
+def wire(m, L, h, sag, n=14, lamps=0, cols=('ffc878',)): # провод через улицу, с лампочками
+    P = [((i / n - .5) * L, h - sag * (1 - (2 * i / n - 1) ** 2), 0) for i in range(n + 1)]
+    for a, b in zip(P[:-1], P[1:]): l = np.hypot(b[0] - a[0], b[1] - a[1]); m.box('color_0c0e10', (l * 1.02, .03, .03), ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 0), (0, 0, np.degrees(np.arctan2(b[1] - a[1], b[0] - a[0]))), base=False)
+    for i in range(1, lamps + 1): q = P[i * n // (lamps + 1)]; m.loft('emis_' + cols[i % len(cols)], [(-.2, .03), (-.12, .1), (-.03, .07), (0, .02)], 6, (q[0], q[1], 0))
+@prop
+def wires_a(m): [wire(m, 21, 8.6 + i * .35, 1.1 + .25 * i) for i in range(3)]
+@prop
+def wires_b(m): wire(m, 21, 6.6, 1.3, 16, 7, ('ffc878', 'ff8a5a')); m.light((0, 5.1, 0), '#ffb878', 1.5, 9)
+@prop
+def trafficlight(m): m.cyl('metal', .08, 5.4, n=8); m.box('metal', (3.6, .1, .1), (-1.8, 5.2, 0)); [(m.box('color_14181a', (.34, .95, .26), (x, 4.75, 0), bev=.04), m.box('emis_ff3a2a', (.2, .2, .02), (x, 5.38, .14)), m.box('color_3a3014', (.2, .2, .02), (x, 5.12, .14)), m.box('emis_28ff9a' if x > -1 else 'color_103a24', (.2, .2, .02), (x, 4.86, .14))) for x in (0, -3.3)]; m.cbox((.3, 5, .3)); m.light((-3.3, 5.1, .7), '#ff5a48', .9, 5)
+@prop
+def stall(m): # ларёк с лапшой
+    m.box('planks_7a5a40', (2.6, 1., 1.), bev=.03); m.box('color_c8b48a', (2.8, .06, 1.2), (0, 1., 0)); [m.box('planks_5a4030', (.08, 2.5, .08), (x * 1.3, 0, z * .5)) for x in (-1, 1) for z in (-1, 1)]; m.quad('color_9a3028', [-1.6, 2.35, 1.2], [1.6, 2.35, 1.2], [1.6, 2.75, 0], [-1.6, 2.75, 0], two=True); m.quad('color_9a3028', [1.6, 2.35, -1.], [-1.6, 2.35, -1.], [-1.6, 2.75, 0], [1.6, 2.75, 0], two=True)
+    for i in range(5): m.box('color_e8dcc0' if i % 2 else 'color_9a3028', (.58, .42, .02), (-1.2 + i * .6, 1.93, 1.18))
+    [m.loft('emis_ff7a3a', [(-.22, .06), (-.12, .17), (.08, .17), (.2, .06)], 10, (x, 1.75, 1.25)) for x in (-1.45, 1.45)]; [m.cyl('metal', .2, .26, (x, 1.06, -.1), n=12) for x in (-.8, -.2)]; [m.cyl('color_e0d8c8', .09, .07, (.4 + i * .22, 1.06, .2), n=8) for i in range(3)]; [m.cyl('color_6a3a24', .17, .06, (x, .55, 1.25), n=10) or m.cyl('metal', .03, .55, (x, 0, 1.25), n=6) for x in (-.8, 0, .8)]; panelq(m, 'neon_2', 2., .5, (0, 2.62, .42)); m.cbox((2.7, 2.2, 1.2)); m.light((0, 1.9, 1.5), '#ff9a50', 1.7, 7)
+def car(m, c, taxi=False): # обычная машина у тротуара, вдоль z
+    m.loft('paint_' + c, [(.0, .84), (.2, .92), (.46, .9), (.58, .8)], 18, (0, .32, 0), sc=(1., 2.35)); m.loft('glass', [(0, .78), (.3, .66), (.48, .56)], 16, (0, .86, -.15), sc=(1., 1.55)); m.loft('paint_' + c, [(0, .57), (.05, .5)], 16, (0, 1.33, -.15), sc=(1., 1.5))
+    for x in (-1, 1):
+        for z in (-1.3, 1.3): m.loft('color_0e1012', [(-.12, .28), (-.09, .33), (.09, .33), (.12, .28)], 14, (x * .78, .33, z), (0, 0, 90)); m.loft('metal', [(0, .2), (.02, .17)], 10, (x * .9, .33, z), (0, 0, -90 * x))
+        m.box('emis_fff0c8', (.3, .13, .06), (x * .5, .62, 1.98)); m.box('emis_ff2a20', (.34, .1, .06), (x * .5, .68, -2.02)); m.box('color_14181a', (.16, .12, .1), (x * .93, .95, .75))
+    m.box('color_14181a', (1., .16, .06), (0, .42, 2.08))
+    if taxi: m.box('emis_ffd040', (.5, .16, .16), (0, 1.38, -.15))
+    m.cbox((1.8, 1.4, 4.2))
+reg('car_a', car, '6a1c1c'); reg('car_b', car, '1c2c3c'); reg('car_c', car, 'b08420', True); reg('car_d', car, 'a8aca8')
+@prop
+def bin(m): m.loft('color_2a4038', [(0, .3), (.95, .36), (1., .38), (1.06, .3), (1.12, .05)], 12); m.box('color_101412', (.36, .12, .04), (0, .82, .34)); [m.loft('color_16181a', [(0, .2), (.2, .3), (.4, .2), (.5, .05)], 8, (x, 0, z), rough=.12, seed=i) for i, (x, z) in enumerate([(.62, .1), (.55, -.45)])]; m.cbox((.8, 1.1, .8))
+@prop
+def bollard(m): m.cyl('metal', .08, .85, n=8); m.box('emis_ffb04a', (.17, .05, .17), (0, .72, 0))
+@prop
+def planter(m): m.box('panel', (1.8, .5, .6), bev=.04); [m.card('leaves', .9, .9, (x, .4, 0), (0, a, 0)) for x in (-.5, 0, .5) for a in (20, 110)]; m.cbox((1.8, 1., .6))
 @prop
 def coin(m): m.loft('gold', [(-.02, .1), (-.016, .13), (.016, .13), (.02, .1)], 14, rr=None or (0, 0, 0)) if False else m.loft('gold', [(-.02, .1), (-.016, .13), (.016, .13), (.02, .1)], 14)
 @prop
@@ -176,8 +226,23 @@ def blade(m, mat, l, w, t, y=.12, tip=.16, x=0): # ромбическое сеч
 def w_sword(m): grip(m, .22); m.box('gold', (.24, .035, .05), (0, .1, 0), bev=.01); blade(m, 'metal', .86, .036, .010); m.box('gold', (.012, .5, .022), (0, .13, 0))
 @prop
 def w_sword2(m): grip(m, .26); [m.loft('gold', [(0, .03), (.2, .008)], 6, (0, .11, 0), (0, 0, x * 74)) for x in (-1, 1)]; blade(m, 'metal', 1.08, .062, .014, tip=.26); m.box('emis_ffb04a', (.014, .74, .030), (0, .15, 0)); m.loft('emis_ffb04a', [(-.03, .01), (0, .035), (.03, .01)], 6, (0, .12, .02))
+def shield(m, fine): # круглый щит: доски, обод, умбон; +z — наружу, сзади ремень и рукоять
+    R = .37; W = .082; n = 9; F = 'gold' if fine else 'metal'; m.loft('metal' if fine else 'planks', [(-.014, .362), (.001, .362)], 36, r=(90, 0, 0))
+    for i in range(n):
+        x = (i - (n - 1) / 2) * W; L = 2 * np.sqrt(max(.004, (R - .012) ** 2 - (abs(x) + W * .32) ** 2)); m.box('planks' if not fine else 'metal', (W * .97, L, .018), (x, -L / 2, 0), bev=.004)
+    m.loft(F, [(-.02, .345), (-.02, .382), (0, .39), (.02, .382), (.024, .345)], 36, r=(90, 0, 0), cap=False); m.loft(F, [(.024, .345), (.012, .343), (-.02, .345)], 36, r=(90, 0, 0), cap=False)
+    m.loft('metal', [(.008, .15), (.02, .145), (.024, .11), (.055, .095), (.085, .06), (.098, .02), (.1, .002)], 24, r=(90, 0, 0), cap=False)
+    for a in range(0, 360, 90):
+        c, q = np.cos(np.radians(a)), np.sin(np.radians(a)); m.box(F, (.036, .215, .012), (-.245 * q, .245 * c, .014), (0, 0, a), bev=.003, base=False)
+        for t in (.17, .32): m.loft(F, [(0, .013), (.008, .01), (.012, .002)], 8, (-t * q, t * c, .019), (90, 0, 0))
+    for a in range(0, 360, 30): c, q = np.cos(np.radians(a + 15)), np.sin(np.radians(a + 15)); m.loft(F, [(0, .012), (.007, .009), (.01, .002)], 7, (-.365 * q, .365 * c, .02), (90, 0, 0))
+    if fine: ring(m, 'emis_ffb04a', .235, .01, .026, (0, 0, .0), n=40)
+    m.box('leather_2a1a10', (.055, .16, .01), (0, .13, -.085), bev=.003, base=False); [m.box('leather_2a1a10', (.055, .01, .085), (0, .13 + y, -.05), base=False) for y in (-.08, .08)]
+    m.cyl('leather_2a1a10', .014, .13, (-.065, -.07, -.07), (0, 0, -90), n=8); [m.box('metal', (.014, .02, .07), (x, -.07, -.04), base=False) for x in (-.06, .06)]
 @prop
-def w_shield(m): m.loft('metal', [(-.02, .34), (.01, .34), (.05, .2), (.065, .05)], 20, (0, 0, 0), (90, 0, 0)); m.loft('gold', [(-.03, .35), (0, .37), (.02, .35)], 20, (0, 0, 0), (90, 0, 0), cap=False); m.loft('gold', [(.05, .1), (.09, .05), (.1, .01)], 12, (0, 0, 0), (90, 0, 0))
+def w_shield(m): shield(m, False)
+@prop
+def w_shield2(m): shield(m, True)
 @prop
 def w_dagger(m): grip(m, .13); m.box('metal', (.1, .02, .03), (0, .06, 0)); blade(m, 'metal', .34, .024, .007, .07, .12)
 @prop

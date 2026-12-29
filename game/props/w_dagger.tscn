@@ -2,8 +2,8 @@
 
 [ext_resource type="ArrayMesh" path="res://art/meshes/w_dagger.res" id="1_x4xca"]
 
-[node name="w_dagger" type="StaticBody3D" unique_id=325892913]
+[node name="w_dagger" type="StaticBody3D" unique_id=1913043027]
 collision_mask = 0
 
-[node name="Mesh" type="MeshInstance3D" parent="." unique_id=579681395]
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1219881717]
 mesh = ExtResource("1_x4xca")

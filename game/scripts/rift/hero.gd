@@ -62,7 +62,7 @@ static func dress(v: CharacterVisual, id: String, fight: bool) -> void:
 	if id in ["yara"]: v.attach("weapon", w, "hand_l", Vector3(0.02, -0.08, 0.04), Vector3(0, 90, 90), 1.0)
 	elif id == "eon": v.attach("weapon", w, "hand_r", Vector3(-0.05, -0.22, 0.06), Vector3.ZERO, 1.0)
 	else: v.attach("weapon", w, "hand_r", Vector3(-0.02, -0.08, 0.05), Vector3(180, 0, 60) if id != "orvin" else Vector3(0, 0, 80), 1.0 + 0.06 * wr)
-	if D_.off == "w_shield": v.attach("off", "w_shield", "lowerarm_l", Vector3(0.05, -0.14, 0.03), Vector3(0, 90, 0), 1.0)
+	if D_.off == "w_shield": v.shield("w_shield2" if wr >= 2 else "w_shield")
 	elif D_.off == "copy": v.attach("off", w, "hand_l", Vector3(0.02, -0.08, 0.05), Vector3(180, 0, -60), 1.0)
 	if not fight and id == "yara": pass
 	var tint: Color = [Color(1, 1, 1), Color(0.62, 0.82, 1.15), Color(0.95, 0.66, 1.25), Color(1.35, 0.98, 0.42), Color(1.35, 0.5, 0.62)][ar]; var glow: float = [0.0, 0.0, 0.12, 0.25, 0.45][ar]

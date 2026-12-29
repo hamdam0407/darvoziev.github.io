@@ -45,7 +45,7 @@ func _ready() -> void:
 	if visual.is_wolf: (get_child(1) as CollisionShape3D).position.y = 0.86
 	elif float(k.sc) > 1.2: ((get_child(1) as CollisionShape3D).shape as CapsuleShape3D).radius = 0.42
 	if k.has("wpn"): visual.attach("weapon", k.wpn, "hand_r", Vector3(-0.02, -0.08, 0.05), Vector3(180, 0, 60) if not str(k.wpn).begins_with("w_staff") else Vector3(0, 0, 80), 1.15)
-	if k.has("shield"): visual.attach("off", "w_shield", "lowerarm_l", Vector3(0.05, -0.14, 0.03), Vector3(0, 90, 0), 1.0)
+	if k.has("shield"): visual.shield()
 	if champ or bossy: Hero.aura(visual, Color(k.col), 2 if bossy else 1)
 	if clone: visual.ghost(0.45)
 	RFX.wave(global_position, 1.6, Color(k.col), 0.5); FX.particles(global_position + Vector3.UP, "glow", Color(k.col), 18, 0.7, 2.0, 0.22, 1.5); visual.scale *= 0.05; create_tween().tween_property(visual, "scale", Vector3.ONE * float(k.sc) * (1.14 if champ else 1.0), 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
