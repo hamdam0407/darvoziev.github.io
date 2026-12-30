@@ -46,8 +46,8 @@ fun TopicScreen(id: String, back: () -> Unit, go: (String) -> Unit) {
             m.state.finished -> { ResultPanel(m.state.score, "Урок пройден", "Верных ответов: ${m.state.right} из ${m.state.items.size}. Теперь сдайте тест: он закрепит тему."); Button({ go("quiz/topic/$id") }, Modifier.fillMaxWidth().height(52.dp)) { Text("Перейти к тесту") }; OutlinedButton(back, Modifier.fillMaxWidth()) { Text("Позже") } }
             practice -> { H("Упражнения"); Quiz(m.state) { i, g, ok -> scope.launch { c.repo.answer(i.skill, "exercise", i.topicId, i.q, g, ok) } } }
             else -> {
-                Text(t.titleRu, style = MaterialTheme.typography.headlineSmall); t.explanation.forEach { Text(it, style = MaterialTheme.typography.bodyLarge) }
-                H("Правила"); Panel(color = MaterialTheme.colorScheme.surfaceContainer) { t.rules.forEach { Text("• $it", style = MaterialTheme.typography.bodyLarge) } }
+                Text(t.titleRu, style = MaterialTheme.typography.headlineSmall); t.explanation.forEach { Text(ipa(it), style = MaterialTheme.typography.bodyLarge) }
+                H("Правила"); Panel(color = MaterialTheme.colorScheme.surfaceContainer) { t.rules.forEach { Text(ipa("• $it"), style = MaterialTheme.typography.bodyLarge) } }
                 H("Примеры"); t.examples.forEach { e -> Panel { Row(verticalAlignment = Alignment.CenterVertically) { Column(Modifier.weight(1f)) { TapText(e.en); Muted(e.ru) }; SpeakButton(e.en) } } }
                 SpeakerError()
                 Button({ practice = true }, Modifier.fillMaxWidth().height(52.dp)) { Text("К упражнениям") }
@@ -84,7 +84,8 @@ suspend fun quizItems(c: Container, kind: String, ref: String): List<QuizItem> =
     "topic" -> c.content.topic(ref)!!.test.shuffled().map { QuizItem(it, Skill.GRAMMAR, ref) }
     "mistakes" -> {
         val all = c.content.grammar.flatMap { t -> (t.exercises + t.test).map { QuizItem(it, Skill.GRAMMAR, t.id) } }.associateBy { it.q.id } + c.content.reading.flatMap { it.questions }.map { QuizItem(it, Skill.READING, null) }.associateBy { it.q.id } + c.content.listening.flatMap { it.questions }.map { QuizItem(it, Skill.LISTENING, null) }.associateBy { it.q.id }
-        c.repo.dao.mistakes(100).distinctBy { it.questionId }.mapNotNull { a -> all[a.questionId]?.takeIf { it.skill == Skill.GRAMMAR }
+        c.repo.dao.mistakes(100).distinctBy { it.questionId }.mapNotNull { a -> all[a.questionId]
+            ?: if (a.questionId.startsWith("path:")) QuizItem(Question(a.questionId, a.prompt, "input", emptyList(), listOf(a.expected), a.explanation), a.skill, a.topicId) else null
             ?: if (a.expected.isNotBlank() && a.skill in setOf(Skill.WRITING, Skill.SPEAKING)) QuizItem(Question(a.questionId, a.prompt, "input", emptyList(), listOf(a.expected), a.explanation), a.skill, a.topicId)
             else if (a.questionId.startsWith("wq_")) c.content.word(a.questionId.removePrefix("wq_").replace(Regex("_\\d$"), ""))?.let { QuizItem(WordQuiz.make(it, c.content.words, a.questionId.last().digitToInt(), Random.Default).copy(id = a.questionId), Skill.VOCABULARY, null) } else null }.take(15)
     }

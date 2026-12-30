@@ -19,13 +19,13 @@ fun dateRu(day: Long, pattern: String = "d MMMM"): String = LocalDate.ofEpochDay
 val TaskKind.emoji get() = skill?.icon ?: when (this) { TaskKind.MISTAKES -> "🩹"; TaskKind.CHECKPOINT -> "📋"; else -> "🧭" }
 
 @Composable
-fun HomeScreen(s: Settings, go: (String) -> Unit) {
+fun HomeScreen(s: Settings, back: () -> Unit, go: (String) -> Unit) {
     val c = LocalContainer.current; val r = c.repo
     val plan by r.dao.plan().collectAsStateWithLifecycle(null); val act by r.dao.activity().collectAsStateWithLifecycle(emptyList())
     val reports by r.reports.collectAsStateWithLifecycle(emptyList()); val words by r.dao.words().collectAsStateWithLifecycle(emptyList()); val mistakes by r.dao.mistakeCount().collectAsStateWithLifecycle(0)
     val today = r.today; val tasks = plan?.filter { it.day == today }.orEmpty(); val done = tasks.count { it.done }; val rep = reports.lastOrNull()
     val xp = act.sumOf { it.xp }; val lv = Xp.level(xp); val streak = Streak.current(r.activeDays(act), today)
-    Screen(if (s.name.isBlank()) "Здравствуйте!" else "Здравствуйте, ${s.name}!") {
+    Screen(if (s.name.isBlank()) "Здравствуйте!" else "Здравствуйте, ${s.name}!", back) {
         Panel(color = MaterialTheme.colorScheme.surfaceContainer) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(18.dp)) {
                 Ring(if (tasks.isEmpty()) 0f else done / tasks.size.toFloat()) { Column(horizontalAlignment = Alignment.CenterHorizontally) { Text("$done/${tasks.size}", style = MaterialTheme.typography.titleLarge); Muted("сегодня") } }

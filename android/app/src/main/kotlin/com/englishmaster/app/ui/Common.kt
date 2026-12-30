@@ -76,7 +76,7 @@ fun Panel(modifier: Modifier = Modifier, onClick: (() -> Unit)? = null, color: C
 }
 
 @Composable fun H(text: String, modifier: Modifier = Modifier) = Text(text, modifier.padding(top = 8.dp).semantics { heading() }, style = MaterialTheme.typography.titleMedium)
-@Composable fun Muted(text: String, modifier: Modifier = Modifier) = Text(text, modifier, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+@Composable fun Muted(text: String, modifier: Modifier = Modifier) = Text(ipa(text), modifier, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
 
 @Composable
 fun LevelChip(level: Level?, modifier: Modifier = Modifier) = Surface(modifier, shape = MaterialTheme.shapes.small, color = MaterialTheme.colorScheme.primaryContainer) {
@@ -180,7 +180,7 @@ class QuizState(val items: List<QuizItem>) {
 @Composable
 fun QuestionView(q: Question, options: List<String>, given: String, onGiven: (String) -> Unit, checked: Boolean? = null, onSubmit: () -> Unit = {}) {
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Text(q.prompt, style = MaterialTheme.typography.titleLarge)
+        Text(ipa(q.prompt), style = MaterialTheme.typography.titleLarge)
         if (q.isChoice) options.forEach { o ->
             val right = checked != null && o in q.answers; val wrong = checked == false && o == given; val sel = o == given
             val cs = MaterialTheme.colorScheme
@@ -189,7 +189,7 @@ fun QuestionView(q: Question, options: List<String>, given: String, onGiven: (St
                 color = when { right -> cs.tertiaryContainer; wrong -> cs.errorContainer; sel -> cs.primaryContainer; else -> cs.surfaceContainerLow },
                 contentColor = when { right -> cs.onTertiaryContainer; wrong -> cs.onErrorContainer; sel -> cs.onPrimaryContainer; else -> cs.onSurface },
                 border = BorderStroke(if (sel || right) 2.dp else 1.dp, when { right -> cs.tertiary; wrong -> cs.error; sel -> cs.primary; else -> cs.outlineVariant }),
-            ) { Row(Modifier.padding(16.dp, 14.dp), verticalAlignment = Alignment.CenterVertically) { Text(o, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge); if (right) Icon(Icons.Default.Check, "Верно"); if (wrong) Icon(Icons.Default.Close, "Неверно") } }
+            ) { Row(Modifier.padding(16.dp, 14.dp), verticalAlignment = Alignment.CenterVertically) { Text(ipa(o), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge); if (right) Icon(Icons.Default.Check, "Верно"); if (wrong) Icon(Icons.Default.Close, "Неверно") } }
         } else OutlinedTextField(
             given, onGiven, Modifier.fillMaxWidth(), readOnly = checked != null, singleLine = true, label = { Text("Ваш ответ") }, isError = checked == false,
             keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false, keyboardType = KeyboardType.Text, imeAction = ImeAction.Done), keyboardActions = KeyboardActions(onDone = { if (given.isNotBlank()) onSubmit() }),
@@ -212,7 +212,7 @@ fun Quiz(s: QuizState, onAnswer: (QuizItem, String, Boolean) -> Unit) {
         Panel(color = if (ck == true) MaterialTheme.colorScheme.tertiaryContainer else MaterialTheme.colorScheme.errorContainer) {
             val cc = if (ck == true) MaterialTheme.colorScheme.onTertiaryContainer else MaterialTheme.colorScheme.onErrorContainer
             Text(if (ck == true) "Верно" else "Правильный ответ: ${it.q.answers.first()}", style = MaterialTheme.typography.titleMedium, color = cc)
-            Text(it.q.explanation, style = MaterialTheme.typography.bodyMedium, color = cc)
+            Text(ipa(it.q.explanation), style = MaterialTheme.typography.bodyMedium, color = cc)
         }
     }
     if (ck == null) Button(::submit, Modifier.fillMaxWidth().height(52.dp), enabled = s.given.isNotBlank()) { Text("Проверить") }

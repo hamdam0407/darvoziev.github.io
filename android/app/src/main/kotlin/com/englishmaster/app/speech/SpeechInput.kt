@@ -43,7 +43,8 @@ class SpeechInput(private val ctx: Context, private val ai: AiClient, private va
     @Synchronized private fun loadModel(): Model {
         model?.let { return it }
         val dir = File(ctx.noBackupFilesDir, "vosk-${BuildConfig.VERSION_CODE}"); val ready = File(dir, "ready")
-        if (!ready.exists()) { dir.deleteRecursively(); copyAsset("model-en", dir); ready.createNewFile() }
+        if (!ready.exists()) { ctx.noBackupFilesDir.listFiles { f -> f.name.startsWith("vosk-") }?.forEach { it.deleteRecursively() } // и копия прошлой версии
+            copyAsset("model-en", dir); ready.createNewFile() }
         return Model(dir.path).also { model = it }
     }
 

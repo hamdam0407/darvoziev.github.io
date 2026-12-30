@@ -5,6 +5,7 @@ import kotlin.math.sqrt
 object Xp {
     const val CORRECT = 5
     const val WORD_REVIEW = 2
+    const val LESSON = 10
     const val TASK_DONE = 20
     const val DAY_DONE = 50
     const val DIAGNOSTIC = 100
@@ -34,6 +35,7 @@ data class Stats(
     val xp: Int = 0, val bestStreak: Int = 0, val wordsLearned: Int = 0, val tasksDone: Int = 0, val topicsPassed: Int = 0,
     val textsRead: Int = 0, val audiosDone: Int = 0, val speakingDone: Int = 0, val writingsDone: Int = 0, val diagnostics: Int = 0,
     val correct: Int = 0, val answered: Int = 0, val skillsImproved: Int = 0,
+    val lessons: Int = 0, val perfectLessons: Int = 0,
 )
 
 data class Achievement(val id: String, val icon: String, val title: String, val description: String, val target: Int, val value: (Stats) -> Int) {
@@ -47,6 +49,10 @@ object Achievements {
         Achievement("streak3", "🔥", "Разгон", "Заниматься 3 дня подряд", 3) { it.bestStreak },
         Achievement("streak7", "🔥", "Неделя без пропусков", "Заниматься 7 дней подряд", 7) { it.bestStreak },
         Achievement("streak30", "🏆", "Железная привычка", "Заниматься 30 дней подряд", 30) { it.bestStreak },
+        Achievement("path1", "🐾", "Первый шаг", "Пройти первый урок на дорожке", 1) { it.lessons },
+        Achievement("path25", "🥾", "В пути", "Пройти 25 уроков", 25) { it.lessons },
+        Achievement("path100", "🗺️", "Путешественник", "Пройти 100 уроков", 100) { it.lessons },
+        Achievement("perfect10", "💎", "Без единой ошибки", "Пройти 10 уроков без ошибок", 10) { it.perfectLessons },
         Achievement("words50", "📗", "Первые 50 слов", "Выучить 50 слов", 50) { it.wordsLearned },
         Achievement("words300", "📚", "Словарный запас", "Выучить 300 слов", 300) { it.wordsLearned },
         Achievement("words1000", "🎓", "Тысяча слов", "Выучить 1000 слов", 1000) { it.wordsLearned },

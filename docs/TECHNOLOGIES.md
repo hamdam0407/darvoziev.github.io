@@ -32,6 +32,8 @@
 | Синонимы, примеры | WordNet 3.0 | WordNet License |
 | Транскрипция | CMU Pronouncing Dictionary | BSD |
 | Уровни и частотность слов | cefrpy, wordfreq | MIT, Apache 2.0 / CC BY-SA 4.0 |
+| Шрифты Nunito, Noto Sans | Google Fonts | SIL Open Font License 1.1 |
+| Персонаж, звуки ответов | Созданы для этого приложения | Лицензия проекта |
 | Голос диктора | Piper, набор LJ Speech | Общественное достояние |
 | Голоса диалогов | Piper, набор LibriTTS-R | CC BY 4.0 |
 

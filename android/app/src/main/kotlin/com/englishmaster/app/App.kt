@@ -25,6 +25,9 @@ class Container(ctx: Context, dbOverride: StudyDb? = null) {
     val ai = AiClient()
     val mic = SpeechInput(ctx, ai, settings)
     val speaker = Speaker(ctx, ai, settings, scope)
+    val sounds by lazy { Sounds(ctx) }
+    val path by lazy { LearningPath(content) }
+    val lessons by lazy { LessonBuilder(content) }
     val checker by lazy { GrammarChecker(content.lexicon) }
     val writing by lazy { WritingEvaluator(content.lexicon, checker) }
     val speaking by lazy { SpeakingEvaluator(content.lexicon, writing) }

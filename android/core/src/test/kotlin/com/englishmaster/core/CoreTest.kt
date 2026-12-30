@@ -192,3 +192,52 @@ class TutorTest {
         assertEquals(local.grammar, bad.grammar); assertEquals(local.corrected, bad.corrected); assertEquals("goes", bad.issues[0].suggestion)
     }
 }
+
+class LessonTest {
+    private val path = LearningPath(content); private val builder = LessonBuilder(content)
+
+    @Test fun pathCoversTheCourse() {
+        assertEquals(content.grammar.size, path.units.size)
+        assertEquals(content.words.count { it.curated }, path.units.flatMap { u -> u.nodes.flatMap { it.words } }.distinct().size)
+        path.units.forEach { u -> assertTrue(u.nodes.size in 4..9, u.topic.id); assertEquals(NodeKind.TEST, u.nodes.last().kind) }
+        println("уроков на дорожке: ${path.units.sumOf { it.nodes.size }}")
+    }
+
+    @Test fun everyLessonCanBeCompleted() {
+        val kinds = HashSet<String>()
+        for (u in path.units) for (n in u.nodes) repeat(3) { seed ->
+            val l = builder.lesson(n, rnd = Random(seed)); assertTrue(l.count { it.graded } >= if (n.kind == NodeKind.TEST) 4 else 5, "${n.id}: ${l.size}"); assertTrue(l.size <= 22, "${n.id}: ${l.size}")
+            for (e in l) { kinds += e::class.simpleName!!
+                when (e) {
+                    is Exercise.Build -> { val left = e.bank.map { it.lowercase() }.toMutableList(); for (t in Sentences.tokens(e.en)) assertTrue(left.remove(t.lowercase()), "$t: $e"); assertTrue(Sentences.same(Sentences.tokens(e.en).joinToString(" "), e.en)); assertTrue(left.size in 1..3, "$e"); assertTrue(e.ru.isNotBlank()) }
+                    is Exercise.Match -> { assertEquals(5, e.pairs.size, n.id); assertEquals(5, e.right.toSet().size) }
+                    is Exercise.Dictate -> assertTrue(Sentences.same(e.en.lowercase().trimEnd('.', '?', '!'), e.en))
+                    is Exercise.Choice -> assertTrue(!e.q.isChoice || e.options.any { it in e.q.answers })
+                    else -> {}
+                } }
+        }
+        assertEquals(setOf("Learn", "Choice", "Build", "Match", "Dictate", "Speak"), kinds)
+        assertTrue("what" in builder.build(Pair2("What is your name?", "Как вас зовут?"), listOf("She is here."), false, Random(1)).bank); assertTrue("Monday" in builder.build(Pair2("Monday is fine.", "Понедельник подойдёт."), listOf("She is here."), false, Random(1)).bank)
+        // все предложения уроков: какие первые слова остались с заглавной
+        println("с заглавной: " + (content.grammar.flatMap { it.examples } + content.words.filter { it.curated }.map { Pair2(it.example, it.exampleRu) }).filter { Sentences.tokens(it.en).size > 1 }.mapNotNull { e -> val f = Sentences.tokens(e.en).first(); f.takeIf { it in builder.build(e, emptyList(), false, Random(1)).bank } }.toSortedSet())
+        println(builder.build(Pair2("Anna lives in London.", "Анна живёт в Лондоне."), listOf("She has two cats."), false, Random(1)).bank)
+    }
+
+    @Test fun lessonsOpenOneByOne() {
+        val first = path.units[0].nodes
+        val a = path.statuses(emptySet(), emptySet(), Level.A0); assertEquals(1, a.values.count { it != NodeStatus.LOCKED }); assertEquals(NodeStatus.CURRENT, a[first[0].id])
+        val b = path.statuses(setOf(first[0].id), emptySet(), null); assertEquals(NodeStatus.CURRENT, b[first[1].id])
+        val c = path.statuses(emptySet(), emptySet(), Level.A2); val cur = c.entries.single { it.value == NodeStatus.CURRENT }.key; assertEquals(Level.B1, path.units.first { u -> u.nodes.any { it.id == cur } }.topic.level); assertEquals(NodeStatus.OPEN, c[first[0].id])
+        val d = path.statuses(emptySet(), setOf(path.units[0].topic.id), Level.A0); assertEquals(NodeStatus.CURRENT, d[path.units[1].nodes[0].id])
+    }
+
+    @Test fun mistakesComeBackAndCountOnce() {
+        val e = builder.lesson(path.units[3].nodes.first { it.kind == NodeKind.RULE }, rnd = Random(1)); var s = LessonState(e, true); val bad = s.current
+        s = s.next(false).next(true).next(true); assertEquals(2, s.combo); assertEquals(bad, s.queue.last()); assertEquals(2, s.done)
+        s = s.next(false); while (!s.finished) s = s.next(true)
+        assertEquals((e.size - 2) * 100 / e.size, s.score); assertEquals(1f, s.progress)
+        val quiet = LessonState(builder.lesson(path.units[20].nodes.first { it.kind == NodeKind.PHRASES }, rnd = Random(2)), true).without { it.needsSound || it is Exercise.Speak }
+        assertTrue(quiet.queue.none { it.needsSound }); assertEquals(quiet.queue.size, quiet.total)
+        var t = LessonState(builder.lesson(path.units[0].nodes.last()), false); while (!t.finished) t = t.next(false); assertEquals(0, t.score)
+    }
+}

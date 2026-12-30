@@ -30,6 +30,7 @@ class Repository(private val db: StudyDb, val settings: SettingsStore, val conte
             textsRead = comp.filter { it.skill == Skill.READING }.map { it.refId }.distinct().size, audiosDone = comp.filter { it.skill == Skill.LISTENING }.map { it.refId }.distinct().size,
             speakingDone = comp.count { it.skill == Skill.SPEAKING }, writingsDone = comp.count { it.skill == Skill.WRITING }, diagnostics = reps.size,
             correct = correct, answered = answered,
+            lessons = comp.filter { it.refId.startsWith("path:") }.map { it.refId }.distinct().size, perfectLessons = comp.count { it.refId.startsWith("path:") && it.score == 100 },
             skillsImproved = if (first == null || last == null || reps.size < 2) 0 else Skill.entries.count { s -> val a = first.level(s); val b = last.level(s); a != null && b != null && b > a },
         )
     }
@@ -98,6 +99,22 @@ class Repository(private val db: StudyDb, val settings: SettingsStore, val conte
         dao.save(t.copy(bestScore = maxOf(t.bestScore, score), attempts = t.attempts + 1, lastDay = today, passed = t.passed || passed, lessonDone = t.lessonDone && passed))
         if (!passed) replan()
         return passed
+    }
+
+    // ---------- дорожка ----------
+    /** Записывает итог урока. Возвращает true, если шаг пройден (для проверки нужно 75 %). */
+    suspend fun lessonFinished(n: PathNode, score: Int, wrongWords: Set<String>): Boolean {
+        val passed = n.kind != NodeKind.TEST || testDone(n.topicId, score)
+        if (!passed) return false
+        complete(n.id, Skill.GRAMMAR, score); addXp(Xp.LESSON)
+        when (n.kind) {
+            // новые слова сразу попадают в интервальное повторение; уже знакомые живут по своему расписанию
+            NodeKind.WORDS -> n.words.mapNotNull { id -> (dao.word(id) ?: WordProgress(id)).takeIf { !it.active }?.let { card(it) } }.forEach { review(it, if (it.id in wrongWords) Grade.AGAIN else Grade.GOOD) }
+            NodeKind.RULE -> { lessonDone(n.topicId); taskDone(TaskKind.GRAMMAR_LESSON, n.topicId) }
+            NodeKind.TEST -> taskDone(TaskKind.GRAMMAR_TEST, n.topicId)
+            else -> {}
+        }
+        return true
     }
 
     // ---------- диагностика ----------

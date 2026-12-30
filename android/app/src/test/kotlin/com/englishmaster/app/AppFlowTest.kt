@@ -65,9 +65,9 @@ class AppFlowTest {
         wait("Результаты диагностики"); wait("Навыки"); shot("07_report")
         val rep = runBlocking { c.repo.latest()!! }
         assertNull(rep.level(Skill.SPEAKING)); assertEquals(Level.A2, rep.level(Skill.GRAMMAR)); assertEquals(Level.A0, rep.level(Skill.VOCABULARY)); assertEquals(Level.A0, rep.level(Skill.LISTENING)); assertNotNull(rep.level(Skill.WRITING)); assertTrue(rep.level(Skill.READING)!! <= Level.A1)
-        tap("Перейти к программе"); wait("Задания на сегодня"); wait("Здравствуйте, Анна!"); ui.waitUntil(10_000) { runBlocking { c.repo.dao.planDay(c.repo.today).isNotEmpty() } }; ui.waitForIdle(); shot("08_home")
+        tap("Перейти к программе"); wait("План на сегодня"); shot("08_path"); tap("План на сегодня"); wait("Задания на сегодня"); wait("Здравствуйте, Анна!"); ui.waitUntil(10_000) { runBlocking { c.repo.dao.planDay(c.repo.today).isNotEmpty() } }; ui.waitForIdle(); shot("08_home")
         // 7. программа на пять сроков
-        tap("Вся программа"); wait("Цели на", true); listOf("30 дней", "3 месяца", "6 месяцев", "12 месяцев").forEach { tap(it) }; wait("Показать ещё", true); shot("09_plan"); back()
+        tap("Вся программа"); wait("Цели на", true); listOf("30 дней", "3 месяца", "6 месяцев", "12 месяцев").forEach { tap(it) }; wait("Показать ещё", true); shot("09_plan"); back(); back()
         sections()
     }
 
@@ -92,9 +92,9 @@ class AppFlowTest {
         tap("Учитель"); wait("не подключена", true); shot("26_teacher"); tap("Объясни Present Simple"); wait("Офлайн-помощник"); shot("27_teacher_answer"); tap("Экзаменатор", true); tap("Проверь мои знания"); wait("Проверить"); shot("28_examiner"); tap("Переводчик", true); tap("borrow"); wait("Офлайн-помощник"); tap("Аналитик", true); tap("Разбери мой прогресс"); wait("Офлайн-помощник"); shot("29_analyst")
         // прогресс и настройки
         tap("Прогресс"); wait("Календарь"); shot("30_progress"); tap("Настройки"); wait("ИИ-модель"); shot("31_settings"); tap("О приложении"); wait("Источники и лицензии"); back()
-        runBlocking { c.settings.update { it.copy(theme = ThemeMode.DARK) } }; ui.waitForIdle(); tap("Главная"); wait("Задания на сегодня"); shot("32_dark_home"); tap("Прогресс"); wait("Календарь"); shot("33_dark_progress")
+        runBlocking { c.settings.update { it.copy(theme = ThemeMode.DARK) } }; ui.waitForIdle(); tap("Уроки"); wait("План на сегодня"); shot("32_dark_home"); tap("Прогресс"); wait("Календарь"); shot("33_dark_progress")
         // 8. прогресс сохраняется после пересоздания экрана
-        ui.activityRule.scenario.recreate(); tap("Главная"); wait("Здравствуйте, Анна!")
+        ui.activityRule.scenario.recreate(); tap("Уроки"); tap("План на сегодня"); wait("Здравствуйте, Анна!")
     }
 
     private fun answer(q: Question, right: Boolean) { wait(q.prompt); if (q.isChoice) tap(if (right) q.answers.first() else q.options.first { it !in q.answers }) else ui.onNode(hasSetTextAction()).performTextInput(if (right) q.answers.first() else "zzz"); tap("Проверить") }

@@ -17,7 +17,7 @@ import com.englishmaster.core.*
 import kotlinx.coroutines.flow.map
 
 private data class Tab(val route: String, val title: String, val icon: ImageVector)
-private val tabs = listOf(Tab("home", "Главная", Icons.Default.Home), Tab("teacher", "Учитель", Icons.Default.AutoAwesome), Tab("skills", "Навыки", Icons.Default.School), Tab("progress", "Прогресс", Icons.Default.Insights), Tab("settings", "Настройки", Icons.Default.Settings))
+private val tabs = listOf(Tab("home", "Уроки", Icons.Default.Home), Tab("teacher", "Учитель", Icons.Default.AutoAwesome), Tab("skills", "Навыки", Icons.Default.School), Tab("progress", "Прогресс", Icons.Default.Insights), Tab("settings", "Настройки", Icons.Default.Settings))
 
 fun PlanTask.route() = taskRoute(kind, refId)
 fun taskRoute(kind: TaskKind, ref: String): String = when (kind) {
@@ -48,7 +48,9 @@ fun AppRoot(settings: Settings) {
                 DiagnosticScreen(e.arguments?.getString("skill")?.let { Skill.valueOf(it) }, onExit = if (hasReport == true) back else null) { nav.navigate("report") { popUpTo(nav.graph.id) { inclusive = true } } }
             }
             composable("report") { ReportScreen(go) { nav.navigate("home") { popUpTo(nav.graph.id) { inclusive = true } } } }
-            composable("home") { HomeScreen(settings, go) }
+            composable("home") { PathScreen(go) }
+            composable("today") { HomeScreen(settings, back, go) }
+            composable("lesson/{id}") { LessonScreen(it.arg("id"), settings, back) }
             composable("plan") { PlanScreen(back, go) }
             composable("teacher") { TeacherScreen(go) }
             composable("skills") { SkillsScreen(go) }
