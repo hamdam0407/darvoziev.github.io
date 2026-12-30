@@ -102,10 +102,10 @@ class LessonBuilder(private val content: Content) {
         return Exercise.Match(p, p.map { it.en }.shuffled(rnd), p.map { it.ru }.shuffled(rnd))
     }
 
-    /** Пропуск в предложении текста. Слова-обманки той же части речи и уровня, в самом тексте их нет. */
-    private fun gaps(p: Passage, count: Int, audio: Boolean, rnd: Random): List<Exercise.Choice> {
+    /** Пропуск в предложении текста. Фразы [last] уже есть в уроке, они берутся, только если других не хватает. Слова-обманки той же части речи и уровня, в самом тексте их нет. */
+    private fun gaps(p: Passage, count: Int, audio: Boolean, rnd: Random, last: Set<String> = emptySet()): List<Exercise.Choice> {
         val inText = p.lines.flatMap { Sentences.tokens(it.text) }.map { it.lowercase() }.toSet(); val used = HashSet<String>()
-        return p.lines.flatMapIndexed { i, l -> if (audio) Sentences.clips(l).map { Triple(i, it, it.text) } else l.text.split(Regex("(?<=[.!?])\\s+")).map { Triple(i, l, it) } }.shuffled(rnd).let { it + it.shuffled(rnd) + it.shuffled(rnd) }.mapNotNull { (i, l, s) ->
+        return p.lines.flatMapIndexed { i, l -> if (audio) Sentences.clips(l).map { Triple(i, it, it.text) } else l.text.split(Regex("(?<=[.!?])\\s+")).map { Triple(i, l, it) } }.shuffled(rnd).let { it + it.shuffled(rnd) + it.shuffled(rnd) }.sortedBy { it.third in last }.mapNotNull { (i, l, s) ->
             if (Sentences.tokens(s).size < 4) return@mapNotNull null
             val m = Regex("\\b[a-z]{4,}\\b(?!['’-])").findAll(s).filter { m -> m.value !in used && content.word(m.value)?.pos in setOf("n", "v", "adj", "adv") }.toList().shuffled(rnd).maxByOrNull { minOf(content.word(it.value)!!.level, p.level) } ?: return@mapNotNull null
             val w = content.word(m.value)!!
@@ -133,7 +133,7 @@ class LessonBuilder(private val content: Content) {
     private fun audio(t: ListeningItem, rnd: Random): List<Exercise> {
         val p = Passage(t.id, t.level, t.kind, t.title, t.titleRu, t.lines, emptyList()); val all = t.lines.map { it.text }
         val short = t.lines.flatMap(Sentences::clips).filter { Sentences.tokens(it.text).size in 3..10 }.shuffled(rnd).take(2).map { l -> if (t.level <= Level.A2 || l.text.any { it.isDigit() }) build(Pair2(l.text, ""), all - l.text, true, rnd).copy(voice = l.speaker) else Exercise.Dictate(l.text, "", l.speaker) }
-        val q = questions(p, t.questions, Skill.LISTENING, rnd); val g = gaps(p, 5 - short.size, true, rnd)
+        val q = questions(p, t.questions, Skill.LISTENING, rnd); val g = gaps(p, 5 - short.size, true, rnd, short.map { if (it is Exercise.Build) it.en else (it as Exercise.Dictate).en }.toSet())
         return listOf(Exercise.Story(p, true)) + q + (0 until 5).flatMap { listOfNotNull(g.getOrNull(it), short.getOrNull(it)) }
     }
 

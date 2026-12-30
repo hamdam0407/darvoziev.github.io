@@ -234,6 +234,8 @@ class LessonTest {
             val l = builder.lesson(u.nodes.single { it.kind == k }, rnd = Random(seed)); assertTrue(l.first() is Exercise.Story); assertTrue(l.size in 8..11, "${u.topic.id} $k ${l.size}")
             assertTrue(l.filterIsInstance<Exercise.Choice>().filter { it.q.id.startsWith("path:gap") }.all { "_____" in it.q.prompt })
             if (k == NodeKind.AUDIO) { val s = LessonState(l, true).silent(); assertTrue(s.queue.none { it.needsSound }); assertTrue(s.queue.count { it.graded } >= 3); assertEquals(s.queue.size, s.total); assertTrue(s.queue.filterIsInstance<Exercise.Choice>().all { it.skill == Skill.READING }) }
+            val heard = l.filter { it.needsSound }.mapNotNull { when (it) { is Exercise.Build -> it.en; is Exercise.Dictate -> it.en; is Exercise.Choice -> it.line?.text; else -> null } }
+            if (u.topic.level >= Level.A2) assertTrue(heard.size - heard.toSet().size <= 1, "${u.topic.id}: $heard")
             if (seed == 0 && u.number % 7 == 1) l.filterIsInstance<Exercise.Choice>().filter { it.q.id.startsWith("path:") }.forEach { println("${u.topic.level} ${it.q.prompt.replace('\n', ' ')} ${it.options} = ${it.q.answers}") }
         }
     }
