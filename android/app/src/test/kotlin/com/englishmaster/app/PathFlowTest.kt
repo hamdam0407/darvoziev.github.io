@@ -77,7 +77,7 @@ class PathFlowTest {
                 if (n.kind == NodeKind.WORDS) n.words.forEach { w -> assertTrue(w, runBlocking { c.repo.dao.word(w)!!.active }) }
                 tap("Продолжить")
             }
-            assertTrue(runBlocking { c.repo.dao.topic(u.topic.id)!!.passed }); ui.onAllNodes(hasContentDescription("раздел 2,", true) and hasContentDescription("можно начать", true)).assertCountEquals(1); shot("51_path2")
+            assertTrue(runBlocking { c.repo.dao.topic(u.topic.id)!!.passed }); ui.waitUntil(20_000) { ui.onAllNodes(hasContentDescription("раздел 2,", true) and hasContentDescription("можно начать", true)).fetchSemanticsNodes().size == 1 }; shot("51_path2")
             // выход посреди урока переспрашивает
             ui.onNode(hasContentDescription("можно начать", true)).performClick(); tap("Начать урок"); tap("Запомнил", true); ui.onNodeWithContentDescription("Закрыть урок").performClick(); wait("Выйти из урока?"); shot("52_leave"); tap("Выйти"); wait("План на сегодня")
             assertEquals(0, runBlocking { c.repo.dao.allCompletions().count { it.refId.contains(c.path.units[1].topic.id) } })

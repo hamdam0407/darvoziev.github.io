@@ -267,7 +267,7 @@ fun TapText(text: String, modifier: Modifier = Modifier, style: TextStyle = Mate
 @Composable
 fun WordSheet(raw: String, onClose: () -> Unit) {
     val c = LocalContainer.current; val scope = rememberCoroutineScope()
-    val e by produceState<Result<DictEntry?>?>(null, raw) { value = withContext(Dispatchers.IO) { runCatching { c.dictionary.find(raw) } } }
+    val e by produceState<Result<DictEntry?>?>(null, raw) { val v = withContext(Dispatchers.IO) { runCatching { c.dictionary.find(raw) } }; onMain { value = v } }
     var added by remember(raw) { mutableStateOf(false) }
     ModalBottomSheet(onClose) {
         Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 24.dp).padding(bottom = 32.dp), Arrangement.spacedBy(8.dp)) {
@@ -287,5 +287,7 @@ fun WordSheet(raw: String, onClose: () -> Unit) {
 }
 
 @Composable fun Loading() = Box(Modifier.fillMaxWidth().height(240.dp), Alignment.Center) { CircularProgressIndicator() }
-@Composable fun <T> load(vararg keys: Any?, f: suspend () -> T): T? = produceState<T?>(null, *keys) { value = null; value = f() }.value
+/** Состояние экрана меняем только на главном потоке: запись из фонового во время построения экрана может потеряться. */
+suspend fun onMain(f: () -> Unit) = withContext(Dispatchers.Main.immediate) { f() }
+@Composable fun <T> load(vararg keys: Any?, f: suspend () -> T): T? = produceState<T?>(null, *keys) { value = null; val v = f(); onMain { value = v } }.value
 fun plural(n: Int, one: String, few: String, many: String): String { val a = n % 100; val b = n % 10; return "$n " + if (a in 11..14) many else when (b) { 1 -> one; in 2..4 -> few; else -> many } }

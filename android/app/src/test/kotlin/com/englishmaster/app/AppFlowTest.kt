@@ -22,7 +22,7 @@ class AppFlowTest {
     private val c get() = ApplicationProvider.getApplicationContext<App>().container
     private val out = File("build/screens").apply { mkdirs() }
 
-    private fun wait(text: String, sub: Boolean = false) = ui.waitUntil(20_000) { ui.onAllNodesWithText(text, sub).fetchSemanticsNodes().isNotEmpty() }
+    private fun wait(text: String, sub: Boolean = false) = try { ui.waitUntil(20_000) { ui.onAllNodesWithText(text, sub).fetchSemanticsNodes().isNotEmpty() } } catch (e: ComposeTimeoutException) { throw AssertionError("Нет «$text». На экране: " + ui.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.Text)).fetchSemanticsNodes().flatMap { it.config[SemanticsProperties.Text].map { t -> t.text } }.take(40), e) }
     private fun shot(n: String) { ui.waitForIdle(); ui.runOnIdle { (ui.onAllNodes(isRoot()).fetchSemanticsNodes().last().root as androidx.compose.ui.node.RootForTest as androidx.compose.ui.platform.ViewRootForTest).view.rootView.let { v -> Bitmap.createBitmap(v.width, v.height, Bitmap.Config.ARGB_8888).also { b -> v.draw(android.graphics.Canvas(b)) } } }.let { b -> File(out, "$n.png").outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 90, it) } } }
     private fun tap(t: String, sub: Boolean = false) { wait(t, sub); val n = ui.onAllNodes(hasText(t, sub) and hasClickAction()).onFirst(); runCatching { n.performScrollTo() }; n.performClick(); ui.waitForIdle() }
     private fun back() { ui.onNodeWithContentDescription("Назад").performClick(); ui.waitForIdle() }

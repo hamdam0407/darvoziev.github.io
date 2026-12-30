@@ -13,6 +13,7 @@ class Dictionary(private val ctx: Context) {
     private val db: SQLiteDatabase by lazy {
         val f = File(ctx.noBackupFilesDir, "dictionary-${BuildConfig.VERSION_CODE}.db")
         if (!f.exists()) {
+            ctx.noBackupFilesDir.listFiles { x -> x.name.startsWith("dictionary-") }?.forEach { it.delete() } // копия прошлой версии
             val tmp = File(f.path + ".tmp")
             ctx.assets.open("dictionary.db").use { i -> tmp.outputStream().use { i.copyTo(it) } }
             tmp.renameTo(f)

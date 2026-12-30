@@ -189,7 +189,7 @@ fun CardsScreen(back: () -> Unit) {
 @Composable
 fun DictionaryScreen(back: () -> Unit) {
     val c = LocalContainer.current; var q by remember { mutableStateOf("") }; var word by remember { mutableStateOf<String?>(null) }
-    val res by produceState<List<DictEntry>>(emptyList(), q) { delay(200); value = withContext(Dispatchers.IO) { c.dictionary.search(q) } }
+    val res by produceState<List<DictEntry>>(emptyList(), q) { delay(200); val v = withContext(Dispatchers.IO) { c.dictionary.search(q) }; onMain { value = v } }
     Screen("Словарь", back) {
         OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth(), placeholder = { Text("Слово на английском или русском") }, leadingIcon = { Icon(Icons.Default.Search, null) }, trailingIcon = { if (q.isNotEmpty()) IconButton({ q = "" }) { Icon(Icons.Default.Close, "Очистить") } }, singleLine = true)
         if (q.isBlank()) Muted("Нажмите на слово, чтобы увидеть значения и добавить его в карточки.") else if (res.isEmpty()) Muted("Ничего не найдено.")

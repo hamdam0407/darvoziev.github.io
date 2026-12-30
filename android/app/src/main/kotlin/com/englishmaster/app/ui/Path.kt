@@ -32,13 +32,16 @@ private sealed interface Row { data class Head(val u: PathUnit, val done: Int) :
 fun PathScreen(go: (String) -> Unit) {
     val c = LocalContainer.current; val r = c.repo
     val comp by r.dao.completions().collectAsStateWithLifecycle(null); val topics by r.dao.topics().collectAsStateWithLifecycle(null); val reports by r.reports.collectAsStateWithLifecycle(null)
-    val act by r.dao.activity().collectAsStateWithLifecycle(emptyList()); val plan by r.dao.plan().collectAsStateWithLifecycle(emptyList()); val words by r.dao.words().collectAsStateWithLifecycle(emptyList())
+    val actNow by r.dao.activity().collectAsStateWithLifecycle(null); val planNow by r.dao.plan().collectAsStateWithLifecycle(null); val wordsNow by r.dao.words().collectAsStateWithLifecycle(null)
     val today = r.today; val rep = reports?.lastOrNull(); val rows = remember(comp, topics, reports) {
         if (comp == null || topics == null || reports == null) null else {
             val st = c.path.statuses(comp!!.filter { it.refId.startsWith("path:") }.map { it.refId }.toSet(), topics!!.filter { it.passed }.map { it.topicId }.toSet(), rep?.level(Skill.GRAMMAR))
             c.path.units.flatMap { u -> listOf(Row.Head(u, u.nodes.count { st[it.id] == NodeStatus.DONE })) + u.nodes.mapIndexed { i, n -> Row.Step(u, n, i, st.getValue(n.id)) } }
         }
     }
+    // экран появляется целиком: иначе карточка плана сдвигала бы дорожку под пальцем
+    val act = actNow; val plan = planNow; val words = wordsNow
+    if (rows == null || act == null || plan == null || words == null) return Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background), Alignment.Center) { CircularProgressIndicator() }
     var open by remember { mutableStateOf<Row.Step?>(null) }
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).statusBarsPadding(), horizontalAlignment = Alignment.CenterHorizontally) {
         val streak = Streak.current(r.activeDays(act), today); val xp = act.firstOrNull { it.day == today }?.xp ?: 0; val due = words.count { it.active && it.due <= today }
@@ -52,7 +55,6 @@ fun PathScreen(go: (String) -> Unit) {
                 Row(verticalAlignment = Alignment.CenterVertically) { Text("План на сегодня", Modifier.weight(1f), style = MaterialTheme.typography.titleMedium); Text("$done из ${tasks.size}", style = MaterialTheme.typography.titleMedium); Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null) }
                 Bar(done / tasks.size.toFloat(), color = okColor)
             } }
-        if (rows == null) return@Column Loading()
         val at = rows.indexOfFirst { it is Row.Step && it.st == NodeStatus.CURRENT }.let { if (it < 0) rows.lastIndex else it }
         val list = rememberLazyListState((at - 2).coerceAtLeast(0))
         // после урока дорожка сама доезжает до следующего шага
