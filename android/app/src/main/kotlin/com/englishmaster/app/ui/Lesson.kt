@@ -153,7 +153,7 @@ private fun Listen(text: String) { val c = LocalContainer.current
 }
 
 @Composable
-private fun Field(m: LessonVm, label: String) = OutlinedTextField(m.given, { if (m.feedback == null) m.given = it }, Modifier.fillMaxWidth(), readOnly = m.feedback != null, label = { Text(label) }, isError = m.feedback?.ok == false, shape = MaterialTheme.shapes.medium,
+private fun Field(m: LessonVm, label: String) = OutlinedTextField(m.given, { if (m.feedback == null) { m.given = it.replace("\n", ""); if ('\n' in it && m.given.isNotBlank()) m.check() } }, Modifier.fillMaxWidth(), readOnly = m.feedback != null, label = { Text(label) }, isError = m.feedback?.ok == false, shape = MaterialTheme.shapes.medium,
     keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false, keyboardType = KeyboardType.Text, imeAction = ImeAction.Done), keyboardActions = KeyboardActions(onDone = { if (m.given.isNotBlank()) m.check() }))
 
 @OptIn(ExperimentalLayoutApi::class)

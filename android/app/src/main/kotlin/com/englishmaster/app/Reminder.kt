@@ -24,7 +24,10 @@ object Reminder {
     /** [minuteOfDay] < 0 выключает напоминание. */
     fun schedule(ctx: Context, minuteOfDay: Int) {
         val am = ctx.getSystemService(AlarmManager::class.java); am.cancel(pending(ctx))
-        if (minuteOfDay >= 0) am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, nextTime(minuteOfDay).toInstant().toEpochMilli(), pending(ctx))
+        if (minuteOfDay < 0) return
+        val at = nextTime(minuteOfDay).toInstant().toEpochMilli()
+        // До Android 12 неточный будильник на сутки вперёд может опоздать на 18 часов, а точный не требует разрешения. С Android 12 задержка не больше часа.
+        if (Build.VERSION.SDK_INT < 31) am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pending(ctx)) else am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pending(ctx))
     }
 
     /** Сработал будильник ([byAlarm]) или телефон перезагрузился: во втором случае только ставим будильник заново. */

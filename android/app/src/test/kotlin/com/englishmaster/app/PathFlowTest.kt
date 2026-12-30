@@ -95,6 +95,10 @@ class PathFlowTest {
         assertEquals(now.plusHours(1), Reminder.nextTime(19 * 60, now)); assertEquals(now.plusDays(1), Reminder.nextTime(18 * 60, now)); assertEquals(now.plusDays(1).minusMinutes(1), Reminder.nextTime(18 * 60 - 1, now))
     }
 
+    @Config(sdk = [30]) @Test fun `reminder is exact before android 12`() {
+        val am = shadowOf(app.getSystemService(AlarmManager::class.java)); Reminder.schedule(app, 600); assertEquals(0L, am.scheduledAlarms.single().windowLengthMs)
+    }
+
     @Config(sdk = [34]) @Test fun `reminder comes only on idle days`() {
         val nm = app.getSystemService(NotificationManager::class.java); val am = shadowOf(app.getSystemService(AlarmManager::class.java)); shadowOf(app).grantPermissions(android.Manifest.permission.POST_NOTIFICATIONS)
         fun fire() { am.scheduledAlarms.clear(); runBlocking { Reminder.fired(app, c, byAlarm = true) } }
