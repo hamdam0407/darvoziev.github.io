@@ -38,7 +38,7 @@ class PathFlowTest {
     /** Решает урок до конца, определяя задание по экрану. [fail] — ошибиться в первом подходящем задании. */
     private fun solve(n: PathNode, fail: Boolean = false, allWrong: Boolean = false) {
         val t = c.content.topic(n.topicId)!!; val words = c.content.words.filter { it.curated && it.level == t.level }; var wrong = fail; var guard = 0
-        val phrases = t.examples + words.map { Pair2(it.example, it.exampleRu) }
+        val phrases = c.content.listening.firstOrNull { it.id == n.material }?.lines.orEmpty().map { Pair2(it.text, "") } + t.examples + words.map { Pair2(it.example, it.exampleRu) }
         while (!has("Продолжить") && !has("Попробовать ещё раз")) { assertTrue("${++guard}", guard < 60)
             when {
                 has("Дальше") -> tap("Дальше")
@@ -50,9 +50,14 @@ class PathFlowTest {
                     val e = phrases.first { p -> (if (listen) true else has(p.ru)) && Sentences.tokens(p.en).size in 3..10 && Sentences.tokens(p.en).groupBy { it.lowercase() }.all { (w, k) -> bank.count { it.equals(w, true) } >= k.size } && (!listen || c.speakerText() == p.en) }
                     if (wrong) { tap(bank.first { b -> Sentences.tokens(e.en).any { it.equals(b, true) } }); tap("Проверить"); wait("Пока неверно"); shot("43_wrong"); wrong = false }
                     else { Sentences.tokens(e.en).forEach { w -> val l = texts().last { it.equals(w, true) }; val k = ui.onAllNodes(hasText(l) and hasClickAction() and isEnabled()); k[k.fetchSemanticsNodes().lastIndex].performScrollTo().performClick(); ui.waitForIdle() }; shot(if (listen) "44_listen" else "42_build"); tap("Проверить"); assertFalse(e.en, has("Пока неверно")); shot("45_right") } }
+                has("К вопросам") -> { shot(if (n.kind == NodeKind.TEXT) "54_text" else "55_audio"); if (n.kind == NodeKind.AUDIO) { ui.onNode(hasText("К вопросам") and hasClickAction()).assertIsNotEnabled(); ui.onNodeWithContentDescription("Слушать запись").performClick(); ui.waitForIdle() }; tap("К вопросам") }
+                n.material != null && has("Показать текст") && !has("Дальше") && shots.add("open") -> { tap("Показать текст"); shot("56_question"); tap("Скрыть текст") }
+                has("Вставьте слово", true) || has("Какое слово пропущено", true) || has("Как это сказать по-английски", true) -> { val on = texts()
+                    val e = (0..400).firstNotNullOf { s -> c.lessons.lesson(n, rnd = kotlin.random.Random(s)).filterIsInstance<Exercise.Choice>().firstOrNull { it.q.id.startsWith("path:") && has(it.q.prompt) && it.q.answers.first() in on } }
+                    tap(e.q.answers.first()); shot(if (e.line != null) "58_gap_audio" else "57_gap"); tap("Проверить"); assertFalse(has("Пока неверно")) }
                 has("Произнесите вслух") -> { shot("46_speak"); tap("Сейчас не могу говорить") }
                 !has("Проверить") -> { Thread.sleep(50); ui.waitForIdle() } // результат ещё записывается
-                else -> { val all = t.exercises + t.test; val q = all.firstOrNull { has(it.prompt) } ?: n.words.map { c.content.word(it)!! }.firstNotNullOf { w -> (0..2).map { WordQuiz.make(w, c.content.words, it, kotlin.random.Random(1)) }.firstOrNull { has(it.prompt) } }
+                else -> { val all = t.exercises + t.test + (c.content.reading.flatMap { it.questions } + c.content.listening.flatMap { it.questions }).filter { it.id.startsWith("${n.material}_") }; val q = all.firstOrNull { has(it.prompt) } ?: n.words.map { c.content.word(it)!! }.firstNotNullOf { w -> (0..2).map { WordQuiz.make(w, c.content.words, it, kotlin.random.Random(1)) }.firstOrNull { has(it.prompt) } }
                     val good = !wrong && !allWrong
                     if (q.isChoice) tap(if (good) q.answers.first() else texts().first { x -> x !in q.answers && x != "Проверить" }) else ui.onNode(hasSetTextAction()).performTextInput(if (good) q.answers.first() else "zzz")
                     shot("47_choice"); tap("Проверить"); if (!good) { wait("Пока неверно"); shot("43_wrong"); wrong = false } }
@@ -77,6 +82,8 @@ class PathFlowTest {
                 if (n.kind == NodeKind.WORDS) n.words.forEach { w -> assertTrue(w, runBlocking { c.repo.dao.word(w)!!.active }) }
                 tap("Продолжить")
             }
+            // материалы уроков отмечены и в разделе «Навыки»
+            assertTrue(runBlocking { c.repo.dao.allCompletions().map { it.refId }.containsAll(u.nodes.mapNotNull { it.material }) })
             assertTrue(runBlocking { c.repo.dao.topic(u.topic.id)!!.passed }); ui.waitUntil(20_000) { ui.onAllNodes(hasContentDescription("раздел 2,", true) and hasContentDescription("можно начать", true)).fetchSemanticsNodes().size == 1 }; shot("51_path2")
             // выход посреди урока переспрашивает
             ui.onNode(hasContentDescription("можно начать", true)).performClick(); tap("Начать урок"); tap("Запомнил", true); ui.onNodeWithContentDescription("Закрыть урок").performClick(); wait("Выйти из урока?"); shot("52_leave"); tap("Выйти"); wait("План на сегодня")

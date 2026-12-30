@@ -11,6 +11,7 @@ import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.*
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.*
@@ -33,11 +34,13 @@ class LessonVm(private val c: Container, val node: PathNode) : ViewModel() {
     var state by mutableStateOf<LessonState?>(null); var intro by mutableStateOf(node.kind == NodeKind.RULE); var feedback by mutableStateOf<Feedback?>(null); var result by mutableStateOf<LessonResult?>(null)
     /** Номер показа: одно и то же задание может вернуться, и поля ввода должны очиститься. */
     var turn by mutableIntStateOf(0)
+    /** Запись уже включали; ученик попросил текст вместо звука. */
+    var heard by mutableStateOf(false); var listened by mutableStateOf(true); private set
     var given by mutableStateOf(""); val picked = mutableStateListOf<Int>()
     private val seen = HashSet<Exercise>(); private val wrongWords = HashSet<String>(); private val writes = ArrayList<Job>(); private var xpBefore = 0
     init { start() }
 
-    fun start() { state = null; result = null; feedback = null; seen.clear(); wrongWords.clear(); reset()
+    fun start() { state = null; result = null; feedback = null; seen.clear(); wrongWords.clear(); heard = false; listened = true; reset()
         viewModelScope.launch { xpBefore = xpToday(); val known = c.repo.dao.allWords().filter { it.active }.map { it.wordId }.toSet(); state = LessonState(withContext(Dispatchers.Default) { c.lessons.lesson(node, known) }, node.kind != NodeKind.TEST) } }
     private suspend fun xpToday() = c.repo.dao.allActivity().firstOrNull { it.day == c.repo.today }?.xp ?: 0
     private fun reset() { given = ""; picked.clear(); turn++ }
@@ -53,12 +56,14 @@ class LessonVm(private val c: Container, val node: PathNode) : ViewModel() {
 
     fun check() { if (feedback != null) return
         when (val e = state?.current ?: return) {
-            is Exercise.Choice -> { val g = given.trim(); val ok = Answers.isCorrect(e.q, g); judge(e, ok, g, e.q, e.skill, if (ok) null else e.q.answers.first(), e.q.explanation) }
+            is Exercise.Choice -> { val g = given.trim(); val ok = Answers.isCorrect(e.q, g); 
+                // в работе над ошибками вариантов на экране нет, поэтому они записываются в само задание
+                judge(e, ok, g, if (e.q.id.startsWith("path:")) e.q.copy(prompt = e.q.prompt + "\nВарианты: " + e.options.joinToString(", ")) else e.q, e.skill, if (ok) null else e.q.answers.first(), e.q.explanation) }
             is Exercise.Build -> { val g = picked.joinToString(" ") { e.bank[it] }; phrase(e, e.en, e.ru, g, if (e.listen) Skill.LISTENING else Skill.GRAMMAR) }
             is Exercise.Dictate -> phrase(e, e.en, e.ru, given.trim(), Skill.LISTENING)
             else -> {}
         } }
-    private fun phrase(e: Exercise, en: String, ru: String, g: String, s: Skill) { val ok = Sentences.same(g, en); judge(e, ok, g, Question("path:s:${en.hashCode()}", "Напишите по-английски:\n$ru", "input", emptyList(), listOf(en), "$en — $ru"), s, if (ok) null else en, ru) }
+    private fun phrase(e: Exercise, en: String, ru: String, g: String, s: Skill) { val ok = Sentences.same(g, en); judge(e, ok, g, Question("path:s:${en.hashCode()}", if (ru.isBlank()) "Составьте фразу из слов:\n${Sentences.tokens(en).map { it.lowercase() }.sorted().joinToString(" / ")}" else "Напишите по-английски:\n$ru", "input", emptyList(), listOf(en), if (ru.isBlank()) en else "$en — $ru"), s, if (ok) null else en, ru) }
     fun spoke(r: SpeechResult) { val e = state?.current as? Exercise.Speak ?: return; val p = c.speaking.readAloud(e.en, r); val ok = p.score >= 60
         judge(e, ok, r.text, Question("path:v:${e.en.hashCode()}", "Произнесите: ${e.en}", "input", emptyList(), listOf(""), e.ru), Skill.SPEAKING, null, if (ok) "Программа поняла вас на ${p.score} %." else p.comments.firstOrNull() ?: "Попробуйте произнести медленнее.", p.words) }
     fun matchMiss(en: String) { wrongWords += en; viewModelScope.launch { if (c.settings.flow.first().sounds) c.sounds.bad() } }
@@ -66,9 +71,11 @@ class LessonVm(private val c: Container, val node: PathNode) : ViewModel() {
     fun next(ok: Boolean = feedback?.ok ?: true) { c.speaker.stop(); feedback = null; val s = state!!.next(ok); reset(); state = s; if (s.finished) finish(s) }
     fun drop(f: (Exercise) -> Boolean) { c.speaker.stop(); val s = state!!.without(f); reset(); state = s; if (s.finished) finish(s) }
 
+    fun silent() { c.speaker.stop(); listened = false; val s = state!!.silent(); reset(); state = s }
+
     // запись идёт в общей области: выход с экрана в этот момент не теряет результат
     private fun finish(s: LessonState) { viewModelScope.launch {
-        result = c.scope.async { writes.joinAll(); val ok = c.repo.lessonFinished(node, s.score, wrongWords.toSet()); LessonResult(ok, xpToday() - xpBefore, Streak.current(c.repo.activeDays(c.repo.dao.allActivity()), c.repo.today)) }.await()
+        result = c.scope.async { writes.joinAll(); val ok = c.repo.lessonFinished(node, s.score, wrongWords.toSet(), listened); LessonResult(ok, xpToday() - xpBefore, Streak.current(c.repo.activeDays(c.repo.dao.allActivity()), c.repo.today)) }.await()
         if (result!!.passed && c.settings.flow.first().sounds) c.sounds.done()
     } }
 }
@@ -102,9 +109,10 @@ fun LessonScreen(id: String, settings: Settings, back: () -> Unit) {
         val f = m.feedback
         if (f != null) FeedbackPanel(f) { m.next() }
         else Column(Modifier.widthIn(max = 720.dp).fillMaxWidth().navigationBarsPadding().padding(16.dp, 8.dp, 16.dp, 16.dp), Arrangement.spacedBy(4.dp), Alignment.CenterHorizontally) {
-            if (e.needsSound) TextButton({ m.drop { it.needsSound } }) { Text("Сейчас не могу слушать") }
+            if (e.needsSound) TextButton({ if (m.node.kind == NodeKind.AUDIO) m.silent() else m.drop { it.needsSound } }) { Text("Сейчас не могу слушать") }
             if (e is Exercise.Speak) TextButton({ m.drop { it is Exercise.Speak } }) { Text("Сейчас не могу говорить") }
             when (e) { is Exercise.Learn -> BigButton("Запомнил(а), дальше", { m.next(true) }); is Exercise.Match, is Exercise.Speak -> {}
+                is Exercise.Story -> BigButton("К вопросам", { m.next(true) }, enabled = !e.listen || m.heard)
                 else -> BigButton("Проверить", m::check, enabled = if (e is Exercise.Build) m.picked.isNotEmpty() else m.given.isNotBlank()) }
         }
     }
@@ -123,7 +131,7 @@ private fun FeedbackPanel(f: Feedback, next: () -> Unit) { val cs = MaterialThem
                     Column(Modifier.weight(1f), Arrangement.spacedBy(4.dp)) {
                         Text(f.title, style = MaterialTheme.typography.headlineSmall); f.answer?.let { Text("Правильный ответ: $it", style = MaterialTheme.typography.titleMedium) }
                         if (f.words.isNotEmpty()) Surface(shape = MaterialTheme.shapes.small, color = cs.surface) { Column(Modifier.padding(10.dp)) { MarkedText(f.words) } }
-                        Text(ipa(f.note), style = MaterialTheme.typography.bodyMedium)
+                        if (f.note.isNotBlank()) Text(ipa(f.note), style = MaterialTheme.typography.bodyMedium)
                     }
                 }
                 BigButton("Дальше", next, color = if (f.ok) cs.tertiary else cs.error, content = if (f.ok) cs.onTertiary else cs.onError)
@@ -144,11 +152,12 @@ private fun Tile(text: String, onClick: () -> Unit, modifier: Modifier = Modifie
 }
 
 @Composable
-private fun Listen(text: String) { val c = LocalContainer.current
-    LaunchedEffect(Unit) { c.speaker.say(text) }
+private fun Listen(text: String, voice: String = "F1") { val c = LocalContainer.current
+    fun say(rate: Float = 1f) = c.speaker.play(listOf(text), rate, text, listOf(voice))
+    LaunchedEffect(Unit) { say() }
     Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(16.dp, Alignment.CenterHorizontally), Alignment.CenterVertically) {
-        Chunky({ c.speaker.say(text) }, Modifier.size(104.dp, 104.dp), shape = RoundedCornerShape(26.dp), depth = 6.dp, label = "Прослушать") { Icon(Icons.AutoMirrored.Filled.VolumeUp, null, Modifier.padding(26.dp).size(46.dp)) }
-        Chunky({ c.speaker.say(text, .65f) }, Modifier.width(72.dp), MaterialTheme.colorScheme.secondaryContainer, MaterialTheme.colorScheme.onSecondaryContainer, shape = RoundedCornerShape(20.dp), label = "Прослушать медленно") { Text("🐢", Modifier.padding(16.dp), style = MaterialTheme.typography.headlineSmall) }
+        Chunky({ say() }, Modifier.size(104.dp, 104.dp), shape = RoundedCornerShape(26.dp), depth = 6.dp, label = "Прослушать") { Icon(Icons.AutoMirrored.Filled.VolumeUp, null, Modifier.padding(26.dp).size(46.dp)) }
+        Chunky({ say(.65f) }, Modifier.width(72.dp), MaterialTheme.colorScheme.secondaryContainer, MaterialTheme.colorScheme.onSecondaryContainer, shape = RoundedCornerShape(20.dp), label = "Прослушать медленно") { Text("🐢", Modifier.padding(16.dp), style = MaterialTheme.typography.headlineSmall) }
     }
 }
 
@@ -166,18 +175,55 @@ private fun ExerciseBody(e: Exercise, m: LessonVm) { val c = LocalContainer.curr
                 Text(e.word.ru, style = MaterialTheme.typography.titleLarge)
                 if (e.word.example.isNotBlank()) { HorizontalDivider(Modifier.padding(vertical = 8.dp)); Row(verticalAlignment = Alignment.CenterVertically) { Column(Modifier.weight(1f)) { TapText(e.word.example); if (e.word.exampleRu.isNotBlank()) Muted(e.word.exampleRu) }; SpeakButton(e.word.example) } }
             } }
-        is Exercise.Choice -> { Task(e.q.prompt)
+        is Exercise.Story -> StoryBody(e, m)
+        is Exercise.Choice -> { e.line?.let { Listen(it.text, it.speaker) }; e.from?.let { Source(it, m) }; Task(e.q.prompt)
             if (e.q.isChoice) e.options.forEach { o -> Tile(o, { m.given = o }, Modifier.fillMaxWidth(), m.given == o, !done, if (!done) null else if (o in e.q.answers) true else if (o == m.given) false else null) } else Field(m, "Ваш ответ") }
-        is Exercise.Build -> { Task(if (e.listen) "Соберите то, что услышали" else "Соберите перевод"); if (e.listen) Listen(e.en) else FoxSays(e.ru)
+        is Exercise.Build -> { Task(if (e.listen) "Соберите то, что услышали" else "Соберите перевод"); if (e.listen) Listen(e.en, e.voice) else FoxSays(e.ru)
             Surface(Modifier.fillMaxWidth().heightIn(min = 118.dp), color = Color.Transparent, shape = MaterialTheme.shapes.medium, border = BorderStroke(2.dp, MaterialTheme.colorScheme.outlineVariant)) {
                 FlowRow(Modifier.padding(10.dp), Arrangement.spacedBy(8.dp), Arrangement.spacedBy(8.dp)) { m.picked.toList().forEachIndexed { i, b -> Tile(e.bank[b], { m.picked.removeAt(i) }, enabled = !done, mark = m.feedback?.ok) } }
             }
             FlowRow(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), Arrangement.spacedBy(8.dp)) { e.bank.forEachIndexed { i, w ->
                 // на месте взятой плашки остаётся пустое место, чтобы остальные не прыгали
                 if (i in m.picked) Box(Modifier.background(MaterialTheme.colorScheme.surfaceContainerHighest, RoundedCornerShape(14.dp)).padding(15.5.dp, 13.5.dp).clearAndSetSemantics { }) { Text(w, color = Color.Transparent, style = MaterialTheme.typography.bodyLarge) } else Tile(w, { m.picked += i }, enabled = !done) } } }
-        is Exercise.Dictate -> { Task("Напишите то, что услышали"); Listen(e.en); Field(m, "Фраза по-английски") }
+        is Exercise.Dictate -> { Task("Напишите то, что услышали"); Listen(e.en, e.voice); Field(m, "Фраза по-английски") }
         is Exercise.Speak -> { Task("Произнесите вслух"); Panel(color = MaterialTheme.colorScheme.surfaceContainer) { Row(verticalAlignment = Alignment.CenterVertically) { SpeakButton(e.en); Text(e.en, Modifier.weight(1f), style = MaterialTheme.typography.titleLarge) }; Muted(e.ru) }; if (!done) MicButton(maxSeconds = 20) { m.spoke(it) } }
         is Exercise.Match -> MatchBody(e, m)
+    }
+}
+
+@Composable
+private fun Player(p: Passage, m: LessonVm, onLine: (Int) -> Unit = {}) { val c = LocalContainer.current; val now by c.speaker.playing.collectAsStateWithLifecycle(); var line by remember { mutableIntStateOf(0) }
+    // начинающим запись звучит медленнее
+    var rate by rememberSaveable { mutableFloatStateOf(when (p.level) { Level.A0 -> .8f; Level.A1 -> .85f; Level.A2 -> .95f; else -> 1f }) }; val on = now == p.id
+    Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(16.dp), Alignment.CenterVertically) {
+        Chunky({ if (on) { c.speaker.stop(); onLine(-1) } else { m.heard = true; c.speaker.play(p.lines.map { it.text }, rate, p.id, p.lines.map { it.speaker }, { line = it; onLine(it) }, { onLine(-1) }) } }, Modifier.size(68.dp, 68.dp), shape = RoundedCornerShape(20.dp), label = if (on) "Остановить запись" else "Слушать запись") { Icon(if (on) Icons.Default.Stop else Icons.Default.PlayArrow, null, Modifier.padding(14.dp).size(36.dp)) }
+        Column(Modifier.weight(1f), Arrangement.spacedBy(6.dp)) { Bar(if (on) (line + 1) / p.lines.size.toFloat() else 0f)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { listOf(.75f, 1f).forEach { r -> FilterChip(kotlin.math.abs(rate - r) < .06f, { rate = r }, { Text(if (r < 1) "Медленно" else "Обычно") }) } } }
+    }
+}
+
+@Composable
+private fun Passage(p: Passage, line: Int) = Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    val roles = p.lines.map { it.speaker }.distinct()
+    p.lines.forEachIndexed { i, l -> TapText((if (roles.size > 1) "— " else "") + l.text, Modifier.fillMaxWidth().then(if (i == line) Modifier.background(MaterialTheme.colorScheme.secondaryContainer, RoundedCornerShape(8.dp)) else Modifier).padding(6.dp, 2.dp)) }
+}
+
+@Composable
+private fun StoryBody(e: Exercise.Story, m: LessonVm) { val p = e.p; var line by remember { mutableIntStateOf(-1) }
+    Column { Task(p.title); Muted("${p.titleRu} · ${p.kind}") }
+    if (e.listen) FoxSays("Послушайте запись. Потом я задам вопросы.") else Muted("Нажмите на слово, чтобы увидеть перевод.")
+    Panel(color = MaterialTheme.colorScheme.surfaceContainer) { Player(p, m) { line = it } }
+    if (!e.listen) { Passage(p, line); if (p.glossary.isNotEmpty()) Panel { Text("Пригодится", style = MaterialTheme.typography.titleMedium); p.glossary.forEach { Text("${it.en} — ${it.ru}", style = MaterialTheme.typography.bodyMedium) } } }
+}
+
+/** К вопросу можно вернуться в текст или ещё раз включить запись. */
+@Composable
+private fun Source(p: Passage, m: LessonVm) { var open by rememberSaveable { mutableStateOf(false) }; var line by remember { mutableIntStateOf(-1) }; val audio = m.node.kind == NodeKind.AUDIO && m.listened
+    Panel(color = MaterialTheme.colorScheme.surfaceContainer) {
+        if (audio) Player(p, m) { line = it }
+        // расшифровка записи открывается после ответа, чтобы сначала сработал слух
+        if (!audio || m.feedback != null) TextButton({ open = !open }, contentPadding = PaddingValues(0.dp)) { Text(if (open) "Скрыть текст" else "Показать текст") }
+        if (open) Passage(p, line)
     }
 }
 

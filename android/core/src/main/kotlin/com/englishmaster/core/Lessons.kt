@@ -4,8 +4,9 @@ import kotlin.math.ceil
 import kotlin.random.Random
 
 /** Шаг дорожки. Раздел дорожки — одна тема грамматики со словами её уровня. */
-enum class NodeKind(val titleRu: String, val icon: String) { WORDS("Новые слова", "🗂️"), RULE("Правило", "💡"), PHRASES("Фразы", "💬"), TEST("Проверка", "🏆") }
-data class PathNode(val id: String, val topicId: String, val kind: NodeKind, val words: List<String> = emptyList())
+enum class NodeKind(val titleRu: String, val icon: String) { WORDS("Новые слова", "🗂️"), RULE("Правило", "💡"), TEXT("Чтение", "📖"), AUDIO("Аудирование", "🎧"), PHRASES("Фразы", "💬"), TEST("Проверка", "🏆") }
+/** [material] — текст или запись для уроков чтения и аудирования. */
+data class PathNode(val id: String, val topicId: String, val kind: NodeKind, val words: List<String> = emptyList(), val material: String? = null)
 data class PathUnit(val number: Int, val topic: GrammarTopic, val nodes: List<PathNode>)
 enum class NodeStatus { DONE, CURRENT, OPEN, LOCKED }
 
@@ -14,12 +15,14 @@ class LearningPath(content: Content) {
         var number = 0
         Level.entries.flatMap { lv ->
             val topics = content.grammar.filter { it.level == lv }; val words = content.words.filter { it.level == lv && it.curated }
+            val texts = content.reading.filter { it.level == lv }; val audio = content.listening.filter { it.level == lv }
             topics.mapIndexed { i, t ->
                 val own = words.filterIndexed { n, _ -> n % topics.size == i }.map { it.id }
                 val parts = if (own.isEmpty()) emptyList() else own.chunked(ceil(own.size / ceil(own.size / 6.0)).toInt())
                 val w = parts.mapIndexed { n, p -> PathNode("path:${t.id}:w$n", t.id, NodeKind.WORDS, p) }
-                fun node(k: NodeKind) = PathNode("path:${t.id}:${k.name.lowercase()}", t.id, k)
-                PathUnit(++number, t, w.take(1) + node(NodeKind.RULE) + w.drop(1).take(1) + node(NodeKind.PHRASES) + w.drop(2) + node(NodeKind.TEST))
+                fun node(k: NodeKind, m: String? = null) = PathNode("path:${t.id}:${k.name.lowercase()}", t.id, k, material = m)
+                val read = texts.getOrNull(i)?.let { node(NodeKind.TEXT, it.id) }; val listen = audio.getOrNull(i)?.let { node(NodeKind.AUDIO, it.id) }
+                PathUnit(++number, t, w.take(1) + node(NodeKind.RULE) + listOfNotNull(read) + w.drop(1).take(1) + node(NodeKind.PHRASES) + listOfNotNull(listen) + w.drop(2) + node(NodeKind.TEST))
             }
         }
     }
@@ -46,21 +49,29 @@ class LearningPath(content: Content) {
     }
 }
 
+/** Текст или запись внутри урока. */
+data class Passage(val id: String, val level: Level, val kind: String, val title: String, val titleRu: String, val lines: List<DialogLine>, val glossary: List<Pair2>)
+
 sealed interface Exercise {
+    /** Прочитать текст ([listen] = false) или прослушать запись. Без оценки. */
+    data class Story(val p: Passage, val listen: Boolean) : Exercise
     /** Знакомство с новым словом: без ответа и оценки. */
     data class Learn(val word: Word) : Exercise
-    data class Choice(val q: Question, val skill: Skill, val options: List<String>) : Exercise
+    /** [from] — текст, к которому относится вопрос; [line] — реплика, которую нужно прослушать. */
+    data class Choice(val q: Question, val skill: Skill, val options: List<String>, val from: Passage? = null, val line: DialogLine? = null) : Exercise
     /** Собрать предложение из слов: по переводу или на слух. */
-    data class Build(val en: String, val ru: String, val bank: List<String>, val listen: Boolean) : Exercise
+    data class Build(val en: String, val ru: String, val bank: List<String>, val listen: Boolean, val voice: String = "F1") : Exercise
     data class Match(val pairs: List<Pair2>, val left: List<String>, val right: List<String>) : Exercise
-    data class Dictate(val en: String, val ru: String) : Exercise
+    data class Dictate(val en: String, val ru: String, val voice: String = "F1") : Exercise
     data class Speak(val en: String, val ru: String) : Exercise
 
-    val graded get() = this !is Learn
-    val needsSound get() = this is Dictate || this is Build && listen
+    val graded get() = this !is Learn && this !is Story
+    val needsSound get() = this is Dictate || this is Build && listen || this is Story && listen || this is Choice && line != null
 }
 
 object Sentences {
+    /** Длинная реплика делится на предложения; для каждого есть своя запись (content/build_audio.py, clips). */
+    fun clips(l: DialogLine): List<DialogLine> = if (l.text.split(' ').size > 20) l.text.split(Regex("(?<=[.!?])\\s+(?=[A-Z])")).map { l.copy(text = it) } else listOf(l)
     fun tokens(s: String): List<String> = Regex("[\\p{L}\\p{N}]+(?:['’:.,-][\\p{L}\\p{N}]+)*").findAll(s).map { it.value }.toList()
     fun same(a: String, b: String) = tokens(Answers.normalize(a)) == tokens(Answers.normalize(b))
 }
@@ -89,6 +100,41 @@ class LessonBuilder(private val content: Content) {
     fun match(words: List<Word>, rnd: Random): Exercise.Match {
         val p = words.map { Pair2(it.id, short(it.ru)) }.distinctBy { it.ru.lowercase() }.take(5)
         return Exercise.Match(p, p.map { it.en }.shuffled(rnd), p.map { it.ru }.shuffled(rnd))
+    }
+
+    /** Пропуск в предложении текста. Слова-обманки той же части речи и уровня, в самом тексте их нет. */
+    private fun gaps(p: Passage, count: Int, audio: Boolean, rnd: Random): List<Exercise.Choice> {
+        val inText = p.lines.flatMap { Sentences.tokens(it.text) }.map { it.lowercase() }.toSet(); val used = HashSet<String>()
+        return p.lines.flatMapIndexed { i, l -> if (audio) Sentences.clips(l).map { Triple(i, it, it.text) } else l.text.split(Regex("(?<=[.!?])\\s+")).map { Triple(i, l, it) } }.shuffled(rnd).let { it + it.shuffled(rnd) + it.shuffled(rnd) }.mapNotNull { (i, l, s) ->
+            if (Sentences.tokens(s).size < 4) return@mapNotNull null
+            val m = Regex("\\b[a-z]{4,}\\b(?!['’-])").findAll(s).filter { m -> m.value !in used && content.word(m.value)?.pos in setOf("n", "v", "adj", "adv") }.toList().shuffled(rnd).maxByOrNull { minOf(content.word(it.value)!!.level, p.level) } ?: return@mapNotNull null
+            val w = content.word(m.value)!!
+            val wrong = content.words.filter { it.pos == w.pos && it.curated && ' ' !in it.id && it.id !in inText && it.id !in w.synonyms && w.id !in it.synonyms && it.ru != w.ru && it.level <= maxOf(p.level, Level.A1) }.shuffled(rnd).sortedByDescending { it.level }.take(12).shuffled(rnd).take(3).map { it.id }
+            if (wrong.size < 3) return@mapNotNull null
+            used += w.id; val head = if (audio) "Какое слово пропущено?" else "Вставьте слово из текста"
+            val q = Question("path:gap:${p.id}:$i:${w.id}", "$head\n${s.replaceRange(m.range, "_____")}", "choice", listOf(w.id) + wrong, listOf(w.id), "${w.id} — ${w.ru}")
+            Exercise.Choice(q, if (audio) Skill.LISTENING else Skill.READING, q.options.shuffled(rnd), if (audio) null else p, if (audio) l else null)
+        }.take(count)
+    }
+
+    private fun questions(p: Passage, qs: List<Question>, s: Skill, rnd: Random) = qs.map { choice(it, s, rnd).copy(from = p) }
+
+    private fun text(t: ReadingText, rnd: Random): List<Exercise> {
+        val p = Passage(t.id, t.level, t.kind, t.title, t.titleRu, t.paragraphs.map { DialogLine("F1", it) }, t.glossary)
+        val others = content.reading.filter { it.level == t.level && it.id != t.id }.flatMap { it.glossary }.filter { o -> t.glossary.none { it.ru == o.ru || it.en == o.en } }
+        val phrases = t.glossary.shuffled(rnd).take(2).map { g ->
+            val o = (t.glossary - g + others.shuffled(rnd)).map { it.en }.distinct().filter { it != g.en }.take(3)
+            val q = Question("path:term:${t.id}:${g.en}", "Как это сказать по-английски?\n${g.ru}", "choice", listOf(g.en) + o, listOf(g.en), "${g.en} — ${g.ru}"); choice(q, Skill.VOCABULARY, rnd)
+        }
+        val q = questions(p, t.questions, Skill.READING, rnd); val g = gaps(p, 3, false, rnd)
+        return listOf(Exercise.Story(p, false)) + q.take(2) + phrases.take(1) + g.take(1) + q.drop(2) + phrases.drop(1) + g.drop(1)
+    }
+
+    private fun audio(t: ListeningItem, rnd: Random): List<Exercise> {
+        val p = Passage(t.id, t.level, t.kind, t.title, t.titleRu, t.lines, emptyList()); val all = t.lines.map { it.text }
+        val short = t.lines.flatMap(Sentences::clips).filter { Sentences.tokens(it.text).size in 3..10 }.shuffled(rnd).take(2).map { l -> if (t.level <= Level.A2 || l.text.any { it.isDigit() }) build(Pair2(l.text, ""), all - l.text, true, rnd).copy(voice = l.speaker) else Exercise.Dictate(l.text, "", l.speaker) }
+        val q = questions(p, t.questions, Skill.LISTENING, rnd); val g = gaps(p, 5 - short.size, true, rnd)
+        return listOf(Exercise.Story(p, true)) + q + (0 until 5).flatMap { listOfNotNull(g.getOrNull(it), short.getOrNull(it)) }
     }
 
     /** [known] — слова, которые ученик уже учит: для них знакомство не нужно. */
@@ -121,6 +167,8 @@ class LessonBuilder(private val content: Content) {
                 all.mapIndexed { i, e -> when (i) { 1, 4 -> hear(e, exEn); 2, 6 -> Exercise.Speak(e.en, e.ru); else -> build(e, exEn + u.take(6).map { it.en }, false, rnd) } } +
                     t.exercises.shuffled(rnd).take(2).map { choice(it, Skill.GRAMMAR, rnd) }
             }
+            NodeKind.TEXT -> text(content.reading.first { it.id == n.material }, rnd)
+            NodeKind.AUDIO -> audio(content.listening.first { it.id == n.material }, rnd)
             NodeKind.TEST -> t.test.shuffled(rnd).map { choice(it, Skill.GRAMMAR, rnd) }
         }
     }
@@ -147,4 +195,7 @@ data class LessonState(
 
     /** «Сейчас не могу слушать / говорить»: такие задания убираются без штрафа. */
     fun without(f: (Exercise) -> Boolean): LessonState { val q = queue.filterNot(f); return copy(queue = q, total = total - (queue.size - q.size), missed = missed.filterNot(f).toSet()) }
+
+    /** Без звука: запись превращается в текст, вопросы к ней остаются, задания на слух уходят. */
+    fun silent() = without { it.needsSound && it !is Exercise.Story }.let { s -> s.copy(queue = s.queue.map { if (it is Exercise.Story) it.copy(listen = false) else if (it is Exercise.Choice && it.skill == Skill.LISTENING) it.copy(skill = Skill.READING) else it }) }
 }

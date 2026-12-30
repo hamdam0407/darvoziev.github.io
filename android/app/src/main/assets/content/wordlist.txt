@@ -5220,6 +5220,7 @@ beets 5 31
 beeves x 15
 befall 6 27
 befallen 6 24
+befalls x 20
 befell 6 25
 befit x 21
 befits 6 24
@@ -16320,6 +16321,7 @@ diarchy x 10
 diaries 2 36
 diario x 26
 diarist x 22
+diarists x 20
 diarize x 0
 diarrhea 4 36
 diarrhoea 4 30
@@ -17560,6 +17562,7 @@ dogmata x 0
 dogmatic 6 29
 dogmatically x 20
 dogmatics x 17
+dogmatism x 20
 dogmatize x 0
 dogs 1 48
 dogshores x 0
@@ -17764,6 +17767,7 @@ dos 1 37
 dosage 6 35
 dosages 1 28
 dose 4 42
+dosed x 20
 doses 4 38
 dosimeter x 19
 dosing 4 30
@@ -22804,6 +22808,7 @@ fomentation x 0
 fond 3 39
 fonda 3 30
 fondant 3 26
+fonder x 20
 fondest 3 25
 fondle 6 25
 fondling 6 26
@@ -25313,6 +25318,7 @@ granting 3 37
 grantor x 22
 grants 3 42
 granular 6 30
+granularity x 20
 granulate x 15
 granulation x 21
 granule x 23
@@ -26871,6 +26877,7 @@ heating 2 42
 heaton 6 29
 heatproof x 17
 heats 2 34
+heatwave x 20
 heave 6 29
 heaved 6 24
 heaven 3 46
@@ -29754,6 +29761,7 @@ inflationary 6 29
 inflect x 17
 inflected 6 26
 inflection 6 29
+inflections x 20
 inflective x 0
 inflexibility x 22
 inflexible 6 29
@@ -33367,6 +33375,7 @@ leads 3 46
 leadsman x 0
 leaf 1 42
 leafage x 0
+leafing x 20
 leaflet 4 31
 leaflets 4 33
 leafs 1 36
@@ -34219,6 +34228,7 @@ litigious 6 24
 litmus 2 28
 litotes x 12
 litre 2 35
+litres x 20
 litt 2 27
 litter 4 37
 litterateur x 14
@@ -34669,6 +34679,7 @@ loveless 6 27
 loveliness 6 25
 lovell 6 30
 lovelock x 23
+lovelorn x 20
 lovely 1 47
 lovemaking 6 26
 lover 2 43
@@ -37975,6 +37986,7 @@ mondrian 6 24
 mone 5 25
 monet 6 31
 monetary 4 41
+monetise x 20
 monetize 6 28
 money 1 56
 moneyed 1 24
@@ -41298,6 +41310,8 @@ organically 3 30
 organics 3 28
 organisation 3 44
 organisations x 42
+organised x 20
+organisers x 20
 organism 3 36
 organisms 3 38
 organist 6 29
@@ -42621,6 +42635,7 @@ paralogism x 0
 paralogize x 0
 paralympic x 32
 paralyse x 21
+paralysed x 20
 paralyses x 18
 paralysis 4 35
 paralytic 6 25
@@ -46553,6 +46568,7 @@ proconsul x 21
 proconsular x 12
 proconsulate x 0
 procrastinate 6 27
+procrastinated x 20
 procrastinating 6 27
 procrastination 3 30
 procreate 6 25
@@ -47960,6 +47976,7 @@ rackrailway x 0
 rackrent x 0
 racks 4 34
 rackwheel x 0
+raconteur x 20
 racoon x 22
 racquet 6 27
 racquetball 6 24
@@ -49335,6 +49352,7 @@ rehearsal 4 37
 rehearsals 4 34
 rehearse 6 29
 rehearsed 6 31
+rehearses x 20
 rehearsing 6 31
 reheat 2 26
 rehired 6 24
@@ -49864,6 +49882,7 @@ reprisal 6 29
 reprisals 6 29
 reprise 6 30
 reproach 6 29
+reproaches x 20
 reproachful x 15
 reproachfully x 13
 reprobate x 22
@@ -51033,6 +51052,7 @@ romanov 6 25
 romans 2 39
 romantic 2 44
 romantically 4 31
+romanticise x 20
 romanticism 2 30
 romanticist x 17
 romanticized 2 25
@@ -55099,6 +55119,7 @@ slothful x 19
 slots 3 38
 slotted 3 31
 slouch 6 27
+slouching x 20
 slough 6 31
 sloughy x 0
 slovak 6 32
@@ -55820,6 +55841,7 @@ soups 1 31
 sour 3 39
 source 2 52
 sourcebook x 25
+sourced x 20
 sources 2 48
 sourcing x 33
 sourdine x 0
@@ -56887,6 +56909,7 @@ stedman 6 25
 steed 6 30
 steel 3 47
 steele 3 36
+steeled x 20
 steelers 3 37
 steelhead 6 26
 steels 3 28
@@ -62525,6 +62548,7 @@ understock x 0
 understood 2 46
 understrapper x 0
 understratum x 0
+understudied x 20
 understudy 6 28
 undertake 4 37
 undertaken 4 38
@@ -62714,6 +62738,7 @@ ung 6 27
 ungainly 3 24
 ungear x 0
 unger 6 27
+unglamorous x 20
 ungloved x 12
 ungodly 4 29
 ungovernable x 23
@@ -66553,6 +66578,7 @@ yau x 26
 yaw 6 29
 yawl x 20
 yawn 4 31
+yawned x 20
 yawning 4 30
 yawns 4 27
 yay 6 39

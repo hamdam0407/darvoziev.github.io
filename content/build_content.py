@@ -298,6 +298,9 @@ def main():
             lv = cefr.get_average_word_level_CEFR(w); sp[w] = LEVELS.index(str(lv)) if lv else -1
     for w in list(m) + [x for i in data["words"] for x in re.findall(r"[a-z]+", i["id"].lower())]:
         if re.fullmatch(r"[a-z]{3,}", w): sp.setdefault(w, -1)
+    # слова из текстов курса проверка орфографии обязана знать
+    for t in [p for x in data["reading"] for p in x["paragraphs"]] + [l["text"] for x in data["listening"] for l in x["lines"]]:
+        for w in re.findall(r"(?<![\w'’])[a-z]{3,}(?![\w'’])", t): sp.setdefault(w, -1)
     (out / "content/wordlist.txt").write_text("\n".join(f"{w} {'x' if l < 0 else l} {round(zipf_frequency(w,'en')*10)}" for w, l in sorted(sp.items())), "utf-8")
     from collections import Counter
     print("темы", len(data["grammar"]), "вопросов", sum(len(t["exercises"])+len(t["test"]) for t in data["grammar"]), "| слова", dict(Counter((w["level"]) for w in data["words"])), len(data["words"]), "| словарь", n, "| орфография", len(sp))

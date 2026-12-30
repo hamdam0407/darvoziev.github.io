@@ -103,16 +103,19 @@ class Repository(private val db: StudyDb, val settings: SettingsStore, val conte
 
     // ---------- дорожка ----------
     /** Записывает итог урока. Возвращает true, если шаг пройден (для проверки нужно 75 %). */
-    suspend fun lessonFinished(n: PathNode, score: Int, wrongWords: Set<String>): Boolean {
+    suspend fun lessonFinished(n: PathNode, score: Int, wrongWords: Set<String>, listened: Boolean = true): Boolean {
         val passed = n.kind != NodeKind.TEST || testDone(n.topicId, score)
         if (!passed) return false
-        complete(n.id, Skill.GRAMMAR, score); addXp(Xp.LESSON)
+        complete(n.id, when (n.kind) { NodeKind.TEXT -> Skill.READING; NodeKind.AUDIO -> Skill.LISTENING; else -> Skill.GRAMMAR }, score); addXp(Xp.LESSON)
         when (n.kind) {
             // новые слова сразу попадают в интервальное повторение; уже знакомые живут по своему расписанию
             NodeKind.WORDS -> n.words.mapNotNull { id -> (dao.word(id) ?: WordProgress(id)).takeIf { !it.active }?.let { card(it) } }.forEach { review(it, if (it.id in wrongWords) Grade.AGAIN else Grade.GOOD) }
             NodeKind.RULE -> { lessonDone(n.topicId); taskDone(TaskKind.GRAMMAR_LESSON, n.topicId) }
             NodeKind.TEST -> taskDone(TaskKind.GRAMMAR_TEST, n.topicId)
-            else -> {}
+            // тот же текст в разделе «Навыки» и в плане дня тоже считается пройденным
+            NodeKind.TEXT -> { complete(n.material!!, Skill.READING, score); taskDone(TaskKind.READING, n.material) }
+            NodeKind.AUDIO -> if (listened) { complete(n.material!!, Skill.LISTENING, score); taskDone(TaskKind.LISTENING, n.material) }
+            NodeKind.PHRASES -> {}
         }
         return true
     }

@@ -20,8 +20,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.englishmaster.core.*
 
-private val NodeKind.vector: ImageVector get() = when (this) { NodeKind.WORDS -> Icons.Default.Translate; NodeKind.RULE -> Icons.Default.Lightbulb; NodeKind.PHRASES -> Icons.AutoMirrored.Filled.Chat; NodeKind.TEST -> Icons.Default.EmojiEvents }
-private val NodeKind.about get() = when (this) { NodeKind.WORDS -> "Новые слова со звуком, затем упражнения на них. Слова попадут в карточки для повторения."; NodeKind.RULE -> "Короткое правило и упражнения на него."; NodeKind.PHRASES -> "Соберите фразы, запишите на слух и произнесите вслух."; NodeKind.TEST -> "Вопросы по всему разделу. Нужно 75 % верных ответов." }
+private val NodeKind.vector: ImageVector get() = when (this) { NodeKind.WORDS -> Icons.Default.Translate; NodeKind.RULE -> Icons.Default.Lightbulb; NodeKind.TEXT -> Icons.AutoMirrored.Filled.MenuBook; NodeKind.AUDIO -> Icons.Default.Headphones; NodeKind.PHRASES -> Icons.AutoMirrored.Filled.Chat; NodeKind.TEST -> Icons.Default.EmojiEvents }
+private val NodeKind.about get() = when (this) { NodeKind.WORDS -> "Новые слова со звуком, затем упражнения на них. Слова попадут в карточки для повторения."; NodeKind.RULE -> "Короткое правило и упражнения на него."; NodeKind.TEXT -> "Короткий текст с озвучкой, вопросы к нему и новые выражения. Нажмите на слово, чтобы увидеть перевод."; NodeKind.AUDIO -> "Запись с вопросами: сначала на общий смысл, потом на отдельные слова и фразы. Можно пройти и без звука, по тексту."; NodeKind.PHRASES -> "Соберите фразы, запишите на слух и произнесите вслух."; NodeKind.TEST -> "Вопросы по всему разделу. Нужно 75 % верных ответов." }
 
 fun lessonRoute(id: String) = "lesson/${android.net.Uri.encode(id)}"
 

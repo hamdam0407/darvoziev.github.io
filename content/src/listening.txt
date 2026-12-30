@@ -244,3 +244,323 @@ M1: Heavens, no. I forgave him very handsomely. It seemed the least I could do.
 ? What did Douglas want to do? | Apologise | Boast | Borrow money || Речь о том, каким он был скверным мальчишкой.
 ? What was embarrassing for the speaker? | He had forgotten the incident | He had also been cruel | He didn't recognise Douglas || Couldn't remember what he was talking about.
 ? Why did he forgive Douglas anyway? | Out of kindness, to spare his feelings | He was afraid of him | Douglas insisted || It seemed the least I could do.
+#A0|l_a0_3|Короткий диалог|Where Is My Phone?|Где мой телефон?
+F1: Where is my phone?
+M1: Is it in your bag?
+F1: No, it is not.
+M1: Is it on the table?
+F1: No. My book is on the table.
+M1: Look! It is under the chair.
+F1: Oh, yes! Thank you!
+? What is on the table? | A book | A phone | A bag || My book is on the table.
+? Where is the phone? | Under the chair | In the bag | On the table || It is under the chair.
+? Who finds the phone? | The man | The woman | A child || Look! It is under the chair, — говорит мужчина.
+#A1|l_a1_5|Сообщение|A Message from Kate|Сообщение от Кейт
+F2: Hi, Tom, it's Kate. I'm at the supermarket.
+F2: We need milk and cheese, but what about eggs? Are there any eggs in the fridge?
+F2: And please call your sister. She wants to know about Sunday.
+F2: I'm coming home at six. I'm on foot today because the car is at the garage.
+F2: Can you make some tea? It's very cold. Bye!
+? Where is Kate? | At the supermarket | At home | At the garage || I'm at the supermarket.
+? What does Kate ask about? | Eggs | Milk | Tea || Are there any eggs in the fridge?
+? Who must Tom call? | His sister | His mother | The garage || Please call your sister.
+? How is Kate coming home? | On foot | By car | By bus || I'm on foot today.
+#A1|l_a1_6|Повседневный разговор|At the Restaurant|В ресторане
+M2: Good evening. Are you ready to order?
+F1: Yes. I'd like the chicken with rice, please.
+M2: I'm sorry, there isn't any chicken today. The fish is very good.
+F1: OK, the fish, then. And a salad.
+M2: Would you like something to drink?
+F1: Just water, please.
+M2: And for dessert? We've got apple pie and ice cream.
+F1: Apple pie, please. But a small piece!
+? What does the woman want first? | Chicken | Fish | Soup || I'd like the chicken with rice.
+? Why doesn't she have it? | There isn't any | It's expensive | She doesn't like it || There isn't any chicken today.
+? What does she drink? | Water | Juice | Coffee || Just water, please.
+? What dessert does she choose? | Apple pie | Ice cream | Nothing || Apple pie, please.
+#A1|l_a1_7|Объявление|Welcome to the Museum|Добро пожаловать в музей
+F1: Good morning, and welcome to the City Museum.
+F1: The museum is open from ten to six. Today is Tuesday, so tickets are free.
+F1: On the first floor you can see old maps and ships. On the second floor there are paintings.
+F1: The café is next to the shop. Please don't eat or drink in the rooms.
+F1: You can take photos, but please don't use a flash. Have a nice day!
+? When does the museum close? | At six | At ten | At two || From ten to six.
+? How much is a ticket today? | It's free | Six pounds | Ten pounds || Today is Tuesday, so tickets are free.
+? Where are the paintings? | On the second floor | On the first floor | In the café || On the second floor there are paintings.
+? What can visitors do? | Take photos | Eat in the rooms | Use a flash || You can take photos.
+#A1|l_a1_8|Повседневный разговор|How Do I Get to the Station?|Как пройти к вокзалу?
+F2: Excuse me, how do I get to the station?
+M1: Go straight ahead and turn left at the bank.
+F2: Left at the bank. OK.
+M1: Then walk past the park. The station is on your right.
+F2: Is it far?
+M1: No, about ten minutes. Or you can take bus number seven.
+F2: Thanks, I'll walk. I love this weather!
+? Where must the woman turn left? | At the bank | At the park | At the bus stop || Turn left at the bank.
+? What is before the station? | A park | A school | A bridge || Walk past the park. The station is on your right.
+? How far is it on foot? | About ten minutes | About seven minutes | An hour || About ten minutes.
+? Why does she walk? | The weather is nice | There is no bus | She has no money || I love this weather!
+#A1|l_a1_9|История|My Morning|Моё утро
+M1: I get up at half past five because I work at a bakery.
+M1: My wife and children are asleep, so I'm very quiet.
+M1: I don't have breakfast at home. I have fresh bread at work, with butter and honey.
+M1: We open the shop at seven. The first customer is always Mrs Green, and she always buys two rolls.
+M1: I finish at one. Then I go home and sleep for an hour.
+? What time does the man get up? | At 5:30 | At 5:00 | At 7:00 || Half past five.
+? Why is he quiet? | His family is asleep | He is ill | He is sad || My wife and children are asleep.
+? What does he have for breakfast? | Bread with butter and honey | Two eggs | Nothing || Fresh bread… with butter and honey.
+? What does he do after work? | Sleeps | Goes shopping | Plays with the children || I go home and sleep for an hour.
+#A1|l_a1_10|Повседневный разговор|A New Hobby|Новое хобби
+F1: What are you doing, Sam?
+M2: I'm learning to play the guitar.
+F1: Really? Can you play a song?
+M2: Not yet. I can play three notes!
+F1: How often do you practise?
+M2: Every evening, for twenty minutes. My neighbours don't like it very much.
+F1: Oh no! My sister teaches music. She can help you.
+M2: That's great. And my neighbours can say thank you to her!
+? What is Sam learning? | The guitar | The piano | A new language || I'm learning to play the guitar.
+? How often does he practise? | Every evening | Once a week | Every morning || Every evening, for twenty minutes.
+? Who can help him? | The woman's sister | His neighbour | His brother || My sister teaches music. She can help you.
+? How do the neighbours feel? | They don't like the music | They love it | They can't hear it || My neighbours don't like it very much.
+#A1|l_a1_11|Прогноз погоды|The Weather Today|Погода сегодня
+F2: Good morning! Here is the weather for today.
+F2: In the north it is cold and windy, and there is some snow in the mountains.
+F2: In the south it is sunny, and it's a good day for a walk.
+F2: This evening it's going to rain in the west, so take an umbrella.
+F2: Tomorrow is going to be warmer. We can say goodbye to our winter coats!
+? What is the weather like in the south? | Sunny | Snowy | Rainy || In the south it is sunny.
+? Where is there snow? | In the mountains | In the south | In the west || There is some snow in the mountains.
+? When is it going to rain? | This evening | This morning | Tomorrow || This evening it's going to rain in the west.
+? What is tomorrow going to be like? | Warmer | Colder | Windy || Tomorrow is going to be warmer.
+#A2|l_a2_5|Повседневный разговор|The Broken Laptop|Сломанный ноутбук
+F2: Hello, I bought this laptop here two weeks ago, and it has stopped working.
+M2: I'm sorry about that. What happened?
+F2: Nothing special. I was watching a film when the screen went black.
+M2: Did you drop it, or spill anything on it?
+F2: No, I didn't. Well, my cat sometimes sleeps on it.
+M2: That's probably the reason. It gets too hot. Have you got the receipt?
+F2: Yes, here it is.
+M2: Good. We'll repair it for free, but it will take about five days.
+F2: Five days! And I've got an important presentation on Monday.
+M2: Don't worry. We can lend you another one until then.
+? When did the woman buy the laptop? | Two weeks ago | Two days ago | Last year || I bought this laptop here two weeks ago.
+? What was she doing when it stopped? | Watching a film | Working | Sleeping || I was watching a film when the screen went black.
+? What is probably the reason? | The cat slept on it | She dropped it | She spilt coffee on it || My cat sometimes sleeps on it. — That's probably the reason.
+? What will the shop do? | Repair it and lend her another one | Give her money back | Sell her a new one || We'll repair it for free… We can lend you another one.
+#A2|l_a2_6|История|The Night Bus|Ночной автобус
+F1: Last winter I took the wrong bus. It was late, I was tired, and I fell asleep.
+F1: When I woke up, the bus was empty and there were no houses outside, only trees.
+F1: The driver was very surprised to see me. "This is the last stop," he said. "There are no more buses tonight."
+F1: I nearly cried. But then he phoned his wife and said, "Put another plate on the table."
+F1: They gave me hot soup, and their son drove me home in his old car.
+F1: Now I visit them every New Year, and I always take the right bus.
+? Why did the woman miss her stop? | She fell asleep | She was reading | The bus didn't stop || I was tired, and I fell asleep.
+? What did she see outside? | Only trees | A lot of houses | The sea || There were no houses outside, only trees.
+? What did the driver do? | Phoned his wife | Called the police | Drove her home himself || He phoned his wife and said, "Put another plate on the table."
+? How did she get home? | The driver's son took her | By taxi | By bus || Their son drove me home.
+#A2|l_a2_7|Объявление|Attention, Passengers|Внимание, пассажиры
+M2: Good afternoon. This is an announcement for passengers travelling to Edinburgh.
+M2: The three fifteen train is running about forty minutes late because of snow on the line.
+M2: It will leave from platform nine, not from platform two.
+M2: Passengers who can't wait may take the bus from the front of the station. Your train ticket is valid on the bus.
+M2: Free hot drinks are available in the waiting room. We are very sorry for the delay.
+? Why is the train late? | Because of snow | Because of an accident | Because of a broken door || …because of snow on the line.
+? Which platform will it leave from? | Nine | Two | Fifteen || It will leave from platform nine.
+? What do passengers need for the bus? | Their train ticket | A new ticket | Some cash || Your train ticket is valid on the bus.
+? What is free in the waiting room? | Hot drinks | Sandwiches | Newspapers || Free hot drinks are available in the waiting room.
+#A2|l_a2_8|Повседневный разговор|Moving House|Переезд
+M1: So, how's the new flat?
+F2: It's lovely, but there are boxes everywhere. I can't find my plates!
+M1: Is it bigger than the old one?
+F2: No, it's smaller, but it has a balcony. And it's much closer to my work.
+M1: What are the neighbours like?
+F2: Very friendly. The man upstairs brought me a cake on the first day.
+M1: That's nice! Do you need any help this weekend?
+F2: Actually, yes. I have to paint the bedroom. Have you ever painted a wall?
+M1: Once. It was supposed to be white, but it was pink in the end. Don't ask.
+? What can't the woman find? | Her plates | Her keys | Her books || I can't find my plates!
+? What is better about the new flat? | It is closer to work | It is bigger | It is cheaper || It's much closer to my work.
+? What did the neighbour bring? | A cake | Some plates | A plant || The man upstairs brought me a cake.
+? What does she have to do at the weekend? | Paint the bedroom | Move more boxes | Bake a cake || I have to paint the bedroom.
+#B1|l_b1_5|Интервью|The Woman Who Repairs Clocks|Женщина, которая чинит часы
+M1: Today I'm talking to Ruth Ellis, who has been repairing clocks for thirty years. Ruth, how did you start?
+F2: By accident, really. My grandfather's clock stopped, and nobody wanted to repair it, so I opened it myself.
+M1: And did you manage to fix it?
+F2: No, I made it worse! But I was fascinated. The next week I signed up for a course.
+M1: Isn't it a dying profession? Everybody looks at their phone these days.
+F2: That's what people told me thirty years ago. In fact, I've never been so busy. When everything is digital, people want something they can hear and touch.
+M1: What's the strangest thing you've ever found inside a clock?
+F2: A love letter from 1911. We found the family, and they're still arguing about who wrote it.
+? How did Ruth become interested in clocks? | She tried to repair a family clock | She studied history | Her father taught her || My grandfather's clock stopped… so I opened it myself.
+? What happened the first time? | She made the clock worse | She fixed it at once | She sold it || No, I made it worse!
+? What does Ruth say about her work now? | She has never been so busy | There is less and less work | She wants to retire || I've never been so busy.
+? What did she find in a clock? | A letter | Money | A ring || A love letter from 1911.
+#B1|l_b1_6|Повседневный разговор|The Missing Reservation|Пропавшая бронь
+F1: Good evening. We've booked a table for four, under the name Harris.
+M2: Let me check. I'm afraid I can't see that name for tonight.
+F1: That's strange. I called on Tuesday and spoke to a woman called Julia.
+M2: Could it be for another day? I have a Harris for the sixteenth.
+F1: Today is the sixteenth, isn't it?
+M2: It's the fifteenth, madam.
+F1: Oh, how embarrassing. I've brought my whole family, and it's my husband's birthday. Well, tomorrow, apparently.
+M2: Give me two minutes. If you don't mind sitting near the kitchen, I can find something.
+F1: You're very kind. And please don't tell my husband. He thinks he's already a year older.
+? What is the problem? | She has come on the wrong day | The restaurant lost her booking | She gave the wrong name || It's the fifteenth, madam.
+? When is her husband's birthday? | On the sixteenth | On the fifteenth | On Tuesday || It's my husband's birthday. Well, tomorrow.
+? What does the man offer? | A table near the kitchen | A free dinner | A table tomorrow only || If you don't mind sitting near the kitchen, I can find something.
+? How does the woman feel? | Embarrassed but grateful | Angry | Bored || How embarrassing… You're very kind.
+#B1|l_b1_7|Экскурсия|A Walk through the Old Town|Прогулка по старому городу
+M1: Right, is everybody here? Welcome to the walking tour. My name is Oscar, and I'll be your guide.
+M1: The bridge in front of you was built in 1462. According to the legend, the builders added eggs to the stone to make it stronger.
+M1: Villages all over the country sent carts full of eggs. One village was so worried they would break on the way that it boiled them first.
+M1: Whether it's true or not, the bridge is still standing.
+M1: We'll cross it in a minute. Please keep your bags closed, as it gets crowded, and stay behind the yellow umbrella.
+M1: If you get lost, don't panic. We'll be having lunch at one o'clock in the square with the green fountain.
+? What did the builders add to the stone, according to the legend? | Eggs | Milk | Sand || The builders added eggs to the stone.
+? What was funny about one village? | It sent boiled eggs | It sent no eggs | It sent the eggs too late || It boiled them first.
+? What should people follow? | A yellow umbrella | A green flag | A map || Stay behind the yellow umbrella.
+? Where will they have lunch? | In the square with the fountain | On the bridge | In a museum || In the square with the green fountain.
+#B1|l_b1_8|Разговор|I've Decided to Quit|Я решил бросить
+F2: You look different. Have you lost weight?
+M1: A bit. But that's not it. I've given up social media.
+F2: You? You used to check your phone every five minutes!
+M1: I know. One day my son asked me something, and I said "Just a second". When I looked up, he'd gone to bed.
+F2: Ouch. So what did you do?
+M1: I deleted everything that evening. The first week was awful. I kept picking up my phone for no reason.
+F2: And now?
+M1: Now I read, I sleep better, and I've started cooking. If I had known it was so easy, I would have done it years ago.
+F2: You just said the first week was awful.
+M1: All right. Fairly easy.
+? What has the man given up? | Social media | Smoking | Sweets || I've given up social media.
+? What made him decide? | A moment with his son | A doctor's advice | A bad review || My son asked me something… he'd gone to bed.
+? How was the first week? | Very hard | Very easy | He doesn't remember || The first week was awful.
+? What has changed in his life? | He sleeps better and cooks | He works more | He has moved house || I read, I sleep better, and I've started cooking.
+#B1|l_b1_9|История|A Letter to Myself|Письмо самой себе
+F2: When I was twelve, our teacher asked us to write a letter to ourselves. She promised to post the letters in fifteen years.
+F2: Of course, I forgot all about it. Then last month an envelope arrived at my parents' house, with my own handwriting on it.
+F2: I had written: "Dear me, I hope you are a vet and you have at least four dogs. If you are not happy, please change something."
+F2: I'm not a vet. I work in a bank, and I don't have any dogs. I read the letter three times on the train.
+F2: I haven't left my job. But I've been helping at an animal shelter every Saturday since then, and there is a brown dog there who thinks I belong to her.
+? When did the woman write the letter? | At the age of twelve | Fifteen days ago | At university || When I was twelve…
+? What did she want to be? | A vet | A teacher | A banker || I hope you are a vet.
+? What is her job now? | She works in a bank | She works on a train | She is a vet || I work in a bank.
+? What did she do after reading the letter? | Started helping at an animal shelter | Left her job | Wrote to her teacher || I've been helping at an animal shelter every Saturday since then.
+#B1|l_b1_10|Радиопередача|Five Minutes about Bees|Пять минут о пчёлах
+F1: Welcome back. Our guest is Doctor Alan Reed, who studies bees. Alan, is it true that bees can dance?
+M2: It is. When a bee finds good flowers, she flies home and dances to tell the others where they are.
+F1: So the dance is a kind of map?
+M2: Exactly. The direction of the dance shows the direction of the flowers, and the longer she dances, the further away they are.
+F1: That's incredible. And how can listeners help bees?
+M2: Plant different flowers, so that there's something in bloom from spring to autumn. And don't cut your grass too often. A slightly untidy garden is a good garden.
+F1: I'll tell my husband. He'll be delighted.
+? Why do bees dance? | To show where flowers are | To keep warm | To scare enemies || She dances to tell the others where they are.
+? What does a longer dance mean? | The flowers are further away | The flowers are better | It is going to rain || The longer she dances, the further away they are.
+? What does Doctor Reed advise? | Don't cut the grass too often | Buy bees | Water the garden daily || Don't cut your grass too often.
+? What does the presenter suggest about her husband? | He doesn't like cutting grass | He is afraid of bees | He is a scientist || He'll be delighted: совет стричь газон реже его обрадует.
+#B1|l_b1_11|Разговор|Planning a Surprise|Готовим сюрприз
+M1: Has anyone told Alice about the party?
+F2: No, and nobody should! She thinks we're going to the cinema.
+M1: Good. I've ordered the cake, but it won't be ready until five.
+F1: That's fine. She finishes work at half past. I'll meet her and bring her here.
+M1: What if she wants to go home first?
+F1: I'll tell her the film starts at six.
+F2: Did you invite her brother?
+M1: I did, but he can't come. He's going to call her on video at seven.
+F1: Perfect. And whose idea was it to put a hundred balloons in the lift?
+F2: Mine. Why?
+F1: Because we're on the ninth floor, and now we can't use it.
+? What does Alice think? | They are going to the cinema | There is a party | Nobody remembered || She thinks we're going to the cinema.
+? When will the cake be ready? | At five | At six | At seven || It won't be ready until five.
+? What will Alice's brother do? | Call her on video | Bring the cake | Come at seven || He's going to call her on video at seven.
+? What is the problem with the balloons? | They have filled the lift | They are too expensive | Alice has seen them || Now we can't use it.
+#B2|l_b2_5|Интервью|Working at the End of the World|Работа на краю света
+F1: Hannah, you've just come back from fourteen months at a research station in Antarctica. What did you miss most?
+F2: People always expect me to say family, and of course I did. But honestly? Smells. There's no soil, no grass, no rain. When I got off the plane in New Zealand, I stood in the car park and just breathed.
+F1: And what about the darkness?
+F2: The sun disappears for months in winter. You'd think that would be the hardest part, but we were prepared for it. What nobody warns you about is other people's habits. By July I could identify everyone by the way they stirred their tea.
+F1: Did people argue?
+F2: Constantly, and about nothing. The trick was a rule we had: you could complain about anything you liked, as long as you were washing up at the time.
+F1: Would you go back?
+F2: I said never again on the day I left. I've already filled in the form.
+? What did Hannah miss surprisingly strongly? | Smells | Sunlight | Good food || But honestly? Smells.
+? What was harder than the darkness? | Other people's habits | The cold | The work || What nobody warns you about is other people's habits.
+? What was the rule about complaining? | You had to do the washing-up while complaining | You could only complain in writing | You couldn't complain at all || …as long as you were washing up at the time.
+? What does the last answer show? | She wants to return | She regrets going | She is looking for a job in New Zealand || I've already filled in the form.
+#B2|l_b2_6|Разговор носителей|The Group Project|Групповой проект
+M1: Have you seen what Greg sent? It's two paragraphs, and one of them is about the font.
+F2: To be fair, he did warn us he was snowed under this week.
+M1: He's been snowed under since September. I'm tempted to leave his name off.
+F2: I wouldn't. If we go behind his back, it'll look worse for us than for him.
+M1: So we just cover for him again?
+F2: No. Let's ring him, tell him exactly which section is his, and give him until Thursday noon. In writing as well.
+M1: And if he doesn't deliver?
+F2: Then we go to the tutor, and we've got the messages to back us up.
+M1: You've clearly done this before.
+F2: I've got three brothers.
+? What is the problem? | Greg hasn't done his share | The project is too long | They have lost the file || It's two paragraphs, and one of them is about the font.
+? Why is the woman against removing his name? | It would make them look bad | He is her brother | He did most of the work || It'll look worse for us than for him.
+? What do they decide to do first? | Give Greg a clear task and a deadline | Go to the tutor | Do his part themselves || Tell him exactly which section is his, and give him until Thursday noon.
+? What does "I've got three brothers" imply? | She is used to handling such situations | Her brothers will help | She has no time || Она привыкла улаживать такие ситуации дома.
+#B2|l_b2_7|Лекция|Why We Procrastinate|Почему мы откладываем дела
+M2: Most of us assume that procrastination is a problem of time management. Buy a better planner, the thinking goes, and it will disappear.
+M2: Research suggests otherwise. We don't avoid tasks because we can't tell the time. We avoid them because of how they make us feel: bored, anxious, or simply not good enough.
+M2: Putting the task off brings instant relief, and that relief is a reward. So the brain learns to do it again.
+M2: This explains why being hard on yourself backfires. In one study, students who forgave themselves for putting off their revision actually procrastinated less before the next exam.
+M2: So what helps? Make the first step ridiculously small. Not "write the essay", but "open the document and type the title".
+M2: Once you've started, the feeling you were running away from usually turns out to be much smaller than it looked.
+? What do most people think causes procrastination? | Poor time management | Bad mood | Too much work || Most of us assume that procrastination is a problem of time management.
+? Why does the habit get stronger? | Relief works as a reward | People forget deadlines | Planners don't work || That relief is a reward. So the brain learns to do it again.
+? What did the study of students show? | Forgiving yourself helps | Punishment helps | Planning doesn't matter || Students who forgave themselves… procrastinated less.
+? What does the speaker advise? | Start with a tiny step | Work only at night | Buy a better planner || Make the first step ridiculously small.
+#C1|l_c1_4|Дискуссия|Should Museums Give It Back?|Должны ли музеи возвращать экспонаты?
+F1: Tonight's question: should museums return objects acquired in colonial times? Martin, you've been sceptical.
+M1: Sceptical of blanket solutions, yes. These collections have been preserved, studied and seen by millions. I worry about reducing two centuries of scholarship to a question of ownership.
+F2: With respect, Martin, it was always a question of ownership. It's just that one side wasn't in the room when it was asked.
+M1: That's a fair point, though some of those objects were bought perfectly legally.
+F2: Legally according to whom? If I hold your house at gunpoint and offer you a fiver for the piano, there'll be a receipt.
+M1: Granted. But who decides, and case by case or wholesale?
+F2: Case by case, by all means, provided the burden of proof falls on the museum rather than on the people asking.
+F1: So you're closer than I'd expected.
+M1: Don't tell my trustees.
+? What is Martin's main concern? | A single solution for every case | The cost of transport | The number of visitors || Sceptical of blanket solutions, yes.
+? What is the point of the piano comparison? | A purchase may be legal on paper but unfair | Museums should buy pianos | Receipts are always reliable || Legally according to whom?.. there'll be a receipt.
+? What condition does the woman set? | Museums must prove their right to the objects | Everything must be returned at once | The public must vote || Provided the burden of proof falls on the museum.
+? What does Martin's last remark suggest? | He has conceded more than his employers would like | He will leave his job | He wasn't serious || Don't tell my trustees.
+#C1|l_c1_5|История|The Understudy|Дублёрша
+F2: For two years I understudied the lead in a play that ran eight times a week, and in all that time she never so much as sneezed.
+F2: You learn every line, you warm up every night, and then you sit in a corridor doing crosswords. It does odd things to your character. I caught myself looking hopefully at patches of ice.
+F2: Then one evening, twenty minutes before curtain up, she lost her voice. I had rehearsed that moment in my head a thousand times. What I hadn't rehearsed was her face.
+F2: She couldn't speak, so she wrote on her hand and held it up: "They cough in Act Two. It isn't you."
+F2: And they did cough, right on cue, and I nearly laughed with relief.
+F2: I've had bigger parts since. But when somebody asks me about generosity, I don't think of money. I think of ink on the palm of a hand.
+? What was the narrator's job? | To replace the lead actress if necessary | To write the play | To sell tickets || I understudied the lead.
+? What does the remark about ice reveal? | She secretly hoped for an accident | She was afraid of winter | She liked skating || I caught myself looking hopefully at patches of ice.
+? Why did the actress write that message? | To reassure her | To warn her about illness | To criticise the audience || They cough in Act Two. It isn't you.
+? What does the story illustrate? | Real generosity can be a small gesture | Fame is expensive | Actors are competitive || When somebody asks me about generosity… I think of ink on the palm of a hand.
+#C2|l_c2_3|Лекция|The Trouble with Common Sense|В чём беда здравого смысла
+F1: Common sense enjoys an enviable reputation. We appeal to it when arguments fail, and we deplore its absence in others, though seldom, you'll notice, in ourselves.
+F1: Yet consider its track record. It was common sense that heavy objects fall faster than light ones, and that the sun goes round the earth. One had only to look.
+F1: The sociologist Duncan Watts has pointed out that common sense supplies us with a proverb for every outcome. Absence makes the heart grow fonder; out of sight, out of mind. Whatever happens, we knew it all along.
+F1: That, I'd suggest, is precisely the difficulty. An explanation that would have fitted the opposite result just as snugly has explained nothing.
+F1: I'm not proposing that we dispense with it. It gets us across the road. I would merely ask that when something strikes you as too obvious to need checking, you regard that as the beginning of the enquiry and not the end.
+? What irony does the speaker point out at the start? | We notice a lack of common sense only in others | Common sense is rare | Scientists have no common sense || …we deplore its absence in others, though seldom… in ourselves.
+? Why does she quote two proverbs? | They contradict each other, yet both sound true | They are both false | They are very old || Common sense supplies us with a proverb for every outcome.
+? When does an explanation explain nothing? | When it would also fit the opposite result | When it is too short | When it is based on numbers || An explanation that would have fitted the opposite result just as snugly has explained nothing.
+? What is her final advice? | Treat the obvious as something to check | Give up common sense | Trust your first impression || Regard that as the beginning of the enquiry and not the end.
+#C2|l_c2_4|Разговор носителей|The Obituary|Некролог
+M2: They've asked me to write Gerald's obituary, and I haven't the faintest idea how to be truthful without being sued.
+F2: Oh, come on. He had his moments.
+M2: He did. Most of them at other people's expense. I've got "He did not suffer fools gladly" so far.
+F2: Which everyone knows means he was insufferable himself.
+M2: Precisely. It's a code. "Convivial" means drunk, and "a tireless raconteur" means you couldn't get away from him.
+F2: You know he paid for Rosa's treatment? All of it. He made her swear not to breathe a word.
+M2: Gerald did? The man who sent me an invoice for half a taxi?
+F2: The very same.
+M2: Well, that's thrown a spanner in the works. I was rather enjoying disliking him.
+F2: So put that in.
+M2: Do you know, I think I might.
+? What is the man's difficulty? | Being honest about someone unpleasant | Finding facts about Gerald | Meeting the deadline || …how to be truthful without being sued.
+? What does "a tireless raconteur" really mean here? | He never stopped talking | He worked hard | He wrote well || It means you couldn't get away from him.
+? What does the woman reveal? | Gerald had secretly been generous | Gerald owed her money | Gerald is still alive || He paid for Rosa's treatment… He made her swear not to breathe a word.
+? What will the man probably do? | Write about his mixed feelings | Refuse to write it | Leave out the good deed || I was rather enjoying disliking him. — So put that in. — I think I might.

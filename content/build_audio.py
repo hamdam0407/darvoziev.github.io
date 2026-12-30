@@ -4,7 +4,7 @@
 Имя файла = sha1("голос|текст")[:16].ogg — так же его вычисляет Speaker.kt.
 Запуск: python build_audio.py --voices DIR   (в DIR лежат en_US-ljspeech-high.onnx и en_US-libritts_r-medium.onnx + .json)
 """
-import argparse, hashlib, io, json, subprocess, wave
+import argparse, hashlib, io, json, os, re, subprocess, wave
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
@@ -15,7 +15,14 @@ _v = {}
 
 def name(voice, text): return hashlib.sha1(f"{voice}|{text}".encode()).hexdigest()[:16] + ".ogg"
 
+def clips(line):
+    """Длинные реплики озвучиваются ещё и по предложениям, для заданий на слух. То же правило — в Lessons.kt."""
+    return re.split(r"(?<=[.!?])\s+(?=[A-Z])", line) if len(line.split(" ")) > 20 else []
+
 def init(d):
+    # один процесс на ядро: иначе потоки onnxruntime мешают друг другу
+    from multiprocessing import current_process
+    cpus = sorted(os.sched_getaffinity(0)); os.sched_setaffinity(0, {cpus[current_process()._identity[0] % len(cpus)]})
     import onnxruntime as ort
     from piper_tts import PiperVoice
     for k, f in (("ljspeech", "en_US-ljspeech-high.onnx"), ("libritts", "en_US-libritts_r-medium.onnx")):
@@ -37,7 +44,7 @@ def jobs():
     for w in load("words"): j += [("F1", w["id"]), ("F1", w["example"])] if w["source"] == "course" else [("F1", w["id"])]
     for t in load("grammar"): j += [("F1", e["en"]) for e in t["examples"]]
     for t in load("reading"): j += [("F1", p) for p in t["paragraphs"]]
-    for t in load("listening"): j += [(l["speaker"], l["text"]) for l in t["lines"]]
+    for t in load("listening"): j += [(l["speaker"], x) for l in t["lines"] for x in [l["text"], *clips(l["text"])]]
     s = load("speaking")
     for sc in s["scenarios"]:
         for t in sc["turns"]: j += [("F1", t["ai"]), ("F1", t["samples"][0])]

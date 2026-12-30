@@ -99,6 +99,10 @@ class GrammarCheckerTest {
             "I have seen him yesterday." to "I saw him yesterday.",
         ).forEach { (a, b) -> if (b != null) assertEquals(b, fix(a)) else assertNotEquals(a, fix(a)) }
     }
+    @Test fun correctPhrasesStayUntouched() {
+        for (s in listOf("You're welcome.", "The bridge in front of you was built in 1462.")) assertEquals(emptyList(), checker.check(s), s)
+        assertEquals("You're welcome.", fix("Your welcome.")); assertEquals("You were late.", fix("You was late."))
+    }
     @Test fun noFalsePositivesOnCourseTexts() {
         val texts = content.reading.map { it.id to it.paragraphs.joinToString(" ") } + content.writing.map { it.id to it.model } +
             content.listening.map { it.id to it.lines.joinToString(" ") { l -> l.text } } + content.words.filter { it.curated }.map { it.id to it.example } +
@@ -199,7 +203,9 @@ class LessonTest {
     @Test fun pathCoversTheCourse() {
         assertEquals(content.grammar.size, path.units.size)
         assertEquals(content.words.count { it.curated }, path.units.flatMap { u -> u.nodes.flatMap { it.words } }.distinct().size)
-        path.units.forEach { u -> assertTrue(u.nodes.size in 4..9, u.topic.id); assertEquals(NodeKind.TEST, u.nodes.last().kind) }
+        path.units.forEach { u -> assertTrue(u.nodes.size in 6..11, u.topic.id); assertEquals(NodeKind.TEST, u.nodes.last().kind) }
+        // в каждом разделе есть свой текст и своя запись, ни один материал не потерян
+        assertEquals(content.reading.sortedBy { it.level }.map { it.id }, path.units.map { u -> u.nodes.single { it.kind == NodeKind.TEXT }.material }); assertEquals(content.listening.sortedBy { it.level }.map { it.id }, path.units.map { u -> u.nodes.single { it.kind == NodeKind.AUDIO }.material })
         println("уроков на дорожке: ${path.units.sumOf { it.nodes.size }}")
     }
 
@@ -209,18 +215,33 @@ class LessonTest {
             val l = builder.lesson(n, rnd = Random(seed)); assertTrue(l.count { it.graded } >= if (n.kind == NodeKind.TEST) 4 else 5, "${n.id}: ${l.size}"); assertTrue(l.size <= 22, "${n.id}: ${l.size}")
             for (e in l) { kinds += e::class.simpleName!!
                 when (e) {
-                    is Exercise.Build -> { val left = e.bank.map { it.lowercase() }.toMutableList(); for (t in Sentences.tokens(e.en)) assertTrue(left.remove(t.lowercase()), "$t: $e"); assertTrue(Sentences.same(Sentences.tokens(e.en).joinToString(" "), e.en)); assertTrue(left.size in 1..3, "$e"); assertTrue(e.ru.isNotBlank()) }
+                    is Exercise.Build -> { val left = e.bank.map { it.lowercase() }.toMutableList(); for (t in Sentences.tokens(e.en)) assertTrue(left.remove(t.lowercase()), "$t: $e"); assertTrue(Sentences.same(Sentences.tokens(e.en).joinToString(" "), e.en)); assertTrue(left.size in 1..3, "$e"); assertTrue(e.ru.isNotBlank() || e.listen) }
                     is Exercise.Match -> { assertEquals(5, e.pairs.size, n.id); assertEquals(5, e.right.toSet().size) }
                     is Exercise.Dictate -> assertTrue(Sentences.same(e.en.lowercase().trimEnd('.', '?', '!'), e.en))
-                    is Exercise.Choice -> assertTrue(!e.q.isChoice || e.options.any { it in e.q.answers })
+                    is Exercise.Choice -> { assertTrue(!e.q.isChoice || e.options.count { it in e.q.answers } == 1, "$e"); assertEquals(e.options.size, e.options.toSet().size, "$e"); if (e.q.id.startsWith("path:")) assertEquals(4, e.options.size) }
                     else -> {}
                 } }
         }
-        assertEquals(setOf("Learn", "Choice", "Build", "Match", "Dictate", "Speak"), kinds)
+        assertEquals(setOf("Learn", "Choice", "Build", "Match", "Dictate", "Speak", "Story"), kinds)
         assertTrue("what" in builder.build(Pair2("What is your name?", "Как вас зовут?"), listOf("She is here."), false, Random(1)).bank); assertTrue("Monday" in builder.build(Pair2("Monday is fine.", "Понедельник подойдёт."), listOf("She is here."), false, Random(1)).bank)
         // все предложения уроков: какие первые слова остались с заглавной
         println("с заглавной: " + (content.grammar.flatMap { it.examples } + content.words.filter { it.curated }.map { Pair2(it.example, it.exampleRu) }).filter { Sentences.tokens(it.en).size > 1 }.mapNotNull { e -> val f = Sentences.tokens(e.en).first(); f.takeIf { it in builder.build(e, emptyList(), false, Random(1)).bank } }.toSortedSet())
         println(builder.build(Pair2("Anna lives in London.", "Анна живёт в Лондоне."), listOf("She has two cats."), false, Random(1)).bank)
+    }
+
+    @Test fun storyLessons() {
+        for (u in path.units) for (k in listOf(NodeKind.TEXT, NodeKind.AUDIO)) repeat(5) { seed ->
+            val l = builder.lesson(u.nodes.single { it.kind == k }, rnd = Random(seed)); assertTrue(l.first() is Exercise.Story); assertTrue(l.size in 8..11, "${u.topic.id} $k ${l.size}")
+            assertTrue(l.filterIsInstance<Exercise.Choice>().filter { it.q.id.startsWith("path:gap") }.all { "_____" in it.q.prompt })
+            if (k == NodeKind.AUDIO) { val s = LessonState(l, true).silent(); assertTrue(s.queue.none { it.needsSound }); assertTrue(s.queue.count { it.graded } >= 3); assertEquals(s.queue.size, s.total); assertTrue(s.queue.filterIsInstance<Exercise.Choice>().all { it.skill == Skill.READING }) }
+            if (seed == 0 && u.number % 7 == 1) l.filterIsInstance<Exercise.Choice>().filter { it.q.id.startsWith("path:") }.forEach { println("${u.topic.level} ${it.q.prompt.replace('\n', ' ')} ${it.options} = ${it.q.answers}") }
+        }
+    }
+    /** Каждая фраза, которую урок может произнести, лежит в приложении готовой записью. */
+    @Test fun everyLineHasARecording() {
+        val dir = File("../app/src/main/assets/audio").list()!!.toSet()
+        val md = java.security.MessageDigest.getInstance("SHA-1"); fun name(v: String, s: String) = md.digest("$v|$s".toByteArray()).joinToString("") { "%02x".format(it) }.take(16) + ".ogg"
+        content.reading.forEach { t -> t.paragraphs.forEach { assertTrue(name("F1", it) in dir, "${t.id}: $it") } }; content.listening.forEach { t -> t.lines.flatMap { listOf(it) + Sentences.clips(it) }.forEach { assertTrue(name(it.speaker, it.text) in dir, "${t.id}: ${it.text}") } }
     }
 
     @Test fun lessonsOpenOneByOne() {

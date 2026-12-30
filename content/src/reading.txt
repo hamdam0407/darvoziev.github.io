@@ -307,3 +307,333 @@ Last night, as I was covering his cage, he said something new. "Mind how you go,
 ? "Grief is less a visitor than a lodger" means that grief... | stays for a long time | comes only at night | is unwelcome || Жилец остаётся надолго.
 ? How does the narrator's relationship with the parrot change? | From hostility to companionship | From love to dislike | It doesn't change || Общая утрата сблизила их.
 ? What does "The roof can be persuaded" imply? | The narrator will stay and repair the house | The house will be sold | The roof is beyond repair || Отменил риелтора — остаётся.
+#A1|r_a1_5|Короткая история|The New Neighbour|Новая соседка
+Mr Brown lives in flat number five. He is seventy years old, and he lives alone. One Saturday he hears a noise. There are a lot of boxes on the stairs. A young woman is carrying a big plant.
+"Hello," she says. "I'm Nina. I'm your new neighbour."
+"Let me help you," says Mr Brown. He takes a small box. It is very heavy! "What is in this box?" he asks.
+"Books," says Nina. "I'm a librarian. Do you like reading?"
+Mr Brown smiles. "I love it," he says. Now they have tea together every Sunday, and they talk about books.
+~a neighbour = сосед, соседка
+~stairs = лестница
+~heavy = тяжёлый
+? Where does Nina meet Mr Brown? | On the stairs | In the library | In a café || There are a lot of boxes on the stairs.
+? What is in the small box? | Books | Plants | Cups || "Books," says Nina.
+? What is Nina's job? | A librarian | A teacher | A doctor || I'm a librarian.
+? What do they do every Sunday? | Have tea and talk | Carry boxes | Go to the library || They have tea together every Sunday.
+#A1|r_a1_6|Образовательный текст|The School Bus Boat|Школьный автобус-лодка
+In some places there are no roads near the houses. There is only water. Children who live there cannot take a bus. They go to school by boat.
+Rafi is nine. He lives in a village next to a big river. Every morning at seven o'clock a blue boat stops near his house. There are fifteen children on it. The driver knows all their names.
+The trip takes thirty minutes. Rafi and his friends sing songs or look at the birds. When it rains a lot, the river is high and the boat cannot go. Then the children stay at home. "I don't like those days," says Rafi. "I miss my friends."
+~a road = дорога
+~a trip = поездка
+~to miss someone = скучать по кому-то
+? How does Rafi go to school? | By boat | By bus | On foot || They go to school by boat.
+? What colour is the boat? | Blue | White | Red || A blue boat stops near his house.
+? How long is the trip? | Thirty minutes | Fifteen minutes | An hour || The trip takes thirty minutes.
+? When do the children stay at home? | When it rains a lot | When it is hot | At seven o'clock || When it rains a lot… the children stay at home.
+#A1|r_a1_7|Письмо|Come to My Party!|Приходи на мой праздник!
+Hi Leo,
+How are you? It is my birthday on Friday, but I have an exam that day. So my party is on Saturday, the fifth of May. It starts at four in the afternoon.
+The party is not at my house because my flat is too small. We are going to meet in Green Park, next to the lake. If it rains, we can go to my grandmother's house. It is near the park.
+Please bring something to drink. My brother is making the food, and my sister is bringing her guitar. Can you bring your football?
+Please don't buy me an expensive present. A card is fine!
+See you soon,
+Maya
+~an exam = экзамен
+~a lake = озеро
+~a present = подарок
+? When is the party? | On Saturday | On Friday | On Sunday || My party is on Saturday.
+? Where is the party? | In the park | At Maya's flat | At school || We are going to meet in Green Park.
+? Who is making the food? | Maya's brother | Maya's sister | Leo || My brother is making the food.
+? What does Maya want Leo to bring? | A football | A guitar | A cake || Can you bring your football?
+#A1|r_a1_9|Образовательный текст|A Very Small Library|Очень маленькая библиотека
+In my street there is a small wooden box on a tree. It has a glass door. It is not for letters and it is not for birds. It is a library!
+There are about twenty books in the box. You can take a book and read it at home. You don't need a card, and you don't pay. But there is one rule: when you take a book, bring one back.
+There are books for children and books for adults. I often find stories in English there. Last week I found a cookbook, and now I can make very good soup.
+~wooden = деревянный
+~an adult = взрослый
+~a rule = правило
+? What is the box for? | Books | Letters | Birds || It is a library!
+? How much does a book cost? | Nothing | One dollar | Twenty dollars || You don't pay.
+? What is the rule? | Bring a book when you take one | Read the book in one week | Don't take books home || When you take a book, bring one back.
+? What did the writer find last week? | A cookbook | A card | A children's story || Last week I found a cookbook.
+#A1|r_a1_10|Диалог|Which Bag Is Yours?|Какая сумка ваша?
+— Good evening. I lost my bag this morning.
+— I'm sorry to hear that. Where did you lose it?
+— On the bus. The number twelve bus, I think.
+— OK. We have three bags from that bus. What colour is yours?
+— It's black, and it isn't very big.
+— There are two black bags here. What is there in your bag?
+— There's an umbrella, a red notebook and my lunch.
+— Let me see. A notebook, an umbrella… and a cheese sandwich?
+— Yes! That's my bag! Thank you so much.
+— You're welcome. Please write your name here. And I'm sorry about the sandwich. It isn't very fresh now.
+~an umbrella = зонт
+~a notebook = блокнот
+~fresh = свежий
+? Where did the person lose the bag? | On the bus | On the train | At work || On the bus. The number twelve bus.
+? How many black bags are there? | Two | Three | One || There are two black bags here.
+? What colour is the notebook? | Red | Black | Blue || A red notebook.
+? What must the person do? | Write a name | Pay some money | Come back tomorrow || Please write your name here.
+#A1|r_a1_11|Образовательный текст|Why Is the Sea Salty?|Почему море солёное?
+You can swim in the sea, but you can't drink the water. It is too salty. Where does the salt come from?
+It comes from the land. When it rains, water runs over rocks and takes a little salt from them. Rivers carry this salt to the sea. River water has salt too, but there is only a little, so we can't taste it.
+The sun makes the sea warm, and some water goes up into the air. But the salt can't go up. It stays in the sea. This happens again and again for millions of years, so today the sea is very salty.
+~salty = солёный
+~a rock = камень, скала
+~to taste = чувствовать вкус
+? Where does the salt come from? | From rocks on land | From fish | From the sun || Water runs over rocks and takes a little salt from them.
+? What carries the salt to the sea? | Rivers | Ships | The wind || Rivers carry this salt to the sea.
+? Why can't we taste salt in a river? | There is only a little | The water is cold | There is no salt || There is only a little, so we can't taste it.
+? What happens to the salt when water goes up into the air? | It stays in the sea | It goes up too | It goes to the rivers || The salt can't go up. It stays in the sea.
+#A1|r_a1_8|Короткая история|The Cat on the Train|Кот в поезде
+Yesterday Olga was on a train. She was tired, and the train was very quiet. She put her bag on the seat next to her and closed her eyes.
+After ten minutes she opened her eyes. There was a grey cat on her bag! It looked at her, and then it slept.
+"Is this your cat?" Olga asked an old man. "No," he said. "That's Max. He lives at the station. He takes this train every day. He gets off at the sea because he likes fish."
+At the last station the doors opened. Max stood up, looked at Olga again and walked out. Olga laughed. It was the best trip of her week.
+~quiet = тихий
+~to get off = выходить (из транспорта)
+~a seat = сиденье
+? Where did Olga see the cat? | On her bag | Under the seat | At the station || There was a grey cat on her bag!
+? Where does Max live? | At the station | With the old man | With Olga || He lives at the station.
+? Why does Max go to the sea? | He likes fish | He likes water | He lives there || …because he likes fish.
+? How did Olga feel at the end? | Happy | Angry | Sad || Olga laughed. It was the best trip of her week.
+#A2|r_a2_5|Рассказ|The Birthday Cake|Торт на день рождения
+Daniel wanted to make a cake for his wife's birthday. He didn't usually cook, but he found a simple recipe on the internet. "It can't be difficult," he thought.
+He mixed the eggs, the flour and the butter. Then the phone rang. It was his mother, and they talked for twenty minutes. When he came back to the kitchen, he couldn't remember one thing: was the sugar already in the bowl? He decided to add some more.
+The cake looked beautiful. Daniel put candles on it and turned off the lights. His wife came home, blew out the candles and tried the first piece. She stopped. Her face was strange.
+"Is it too sweet?" asked Daniel.
+"No," she said slowly. "It isn't sweet at all. I think you used salt."
+They looked at each other and started to laugh. Then they went out and had pizza. "It was my best birthday," his wife said later. "But next year, please buy a cake."
+~flour = мука
+~a bowl = миска
+~a candle = свеча
+~to blow out = задуть
+? Why did Daniel forget about the sugar? | He talked on the phone | He lost the recipe | He was tired || The phone rang… he couldn't remember.
+? What was wrong with the cake? | There was salt in it | It was too sweet | It was burnt || I think you used salt.
+? How did they feel about it? | They found it funny | They were angry | They were sad || They looked at each other and started to laugh.
+? What did they eat in the end? | Pizza | The cake | Nothing || They went out and had pizza.
+#A2|r_a2_6|Статья|The Man Who Walks to Work|Человек, который ходит на работу пешком
+Every morning Peter Hill leaves his house at half past six. His office is eight kilometres away, and he walks there. It takes him about an hour and a half. In the evening he takes the bus home.
+"People think I'm crazy," says Peter. "But I started because my car broke down. I didn't have enough money to repair it, so I had to walk for a month. After that month I felt so good that I sold the car."
+Peter says he sleeps better now and he has lost ten kilos. He also knows his town much better than before. "When you drive, you only see other cars," he says. "When you walk, you see people. I say hello to the same baker every day. Sometimes he gives me a warm roll."
+What does he do when the weather is bad? "I have a good coat," he laughs. "And there is always the bus."
+~to break down = сломаться (о машине)
+~to repair = чинить
+~a baker = пекарь
+~a roll = булочка
+? How does Peter get home in the evening? | By bus | On foot | By car || In the evening he takes the bus home.
+? Why did he start walking? | His car broke down | His doctor told him to | He moved to a new house || I started because my car broke down.
+? What did he do with his car? | He sold it | He repaired it | He gave it to a friend || I sold the car.
+? What does he like about walking? | He sees people | It is faster than driving | It is always quiet || When you walk, you see people.
+#A2|r_a2_7|Новость|Children Design a Playground|Дети придумали площадку
+A small town has opened a new playground, and it is different from all the others. Children designed it.
+Last year the town asked three local schools for ideas. More than two hundred pupils sent pictures. Some ideas were impossible, for example a slide from the top of the church. But many ideas were very good.
+"Adults always think about safety," says Emma Clark, who works for the town. "The children thought about other things. They wanted places to hide. They wanted a quiet corner for children who don't like noise. And they wanted a bench for grandparents, near the swings, not far away."
+The playground cost less than a normal one because parents helped to build it at weekends. On the first day more than three hundred people came. Nine-year-old Sam drew the picture of the wooden ship in the middle. "It's bigger than in my picture," he said. "It's perfect."
+~a playground = детская площадка
+~a slide = горка
+~a swing = качели
+~safety = безопасность
+? Who had the ideas for the playground? | Pupils from local schools | Emma Clark | Parents || Last year the town asked three local schools for ideas.
+? Which idea was impossible? | A slide from the church | A wooden ship | A quiet corner || Some ideas were impossible, for example a slide from the top of the church.
+? Why was the playground cheaper? | Parents helped to build it | It is very small | A school paid for it || …because parents helped to build it at weekends.
+? What did Sam draw? | A ship | A bench | A swing || Sam drew the picture of the wooden ship.
+#A2|r_a2_8|Статья|How to Remember New Words|Как запоминать новые слова
+Many students learn a new word in the evening and forget it by the morning. This is normal. Your brain gets a lot of information every day, and it keeps only the important things. So how can you tell your brain that a word is important?
+First, meet the word again. Look at it after one day, then after three days, then after a week. Five short meetings are better than one long one.
+Second, don't write only the translation. Write a short sentence about your own life. "My sister is stubborn" is easier to remember than just "stubborn".
+Third, use your voice. When you say a word aloud, you remember it better than when you only read it.
+Finally, don't learn too many words at once. Ten new words a day is enough for most people. If you learn fifty, you will probably remember five.
+~a brain = мозг
+~stubborn = упрямый
+~aloud = вслух
+~at once = сразу, одновременно
+? Why do we forget new words? | The brain keeps only important things | We are too old | We sleep badly || It keeps only the important things.
+? What is better, according to the text? | Five short meetings | One long lesson | Learning at night || Five short meetings are better than one long one.
+? What should you write with a new word? | A sentence about your life | Three translations | Its history || Write a short sentence about your own life.
+? How many new words a day are enough? | Ten | Five | Fifty || Ten new words a day is enough for most people.
+#B1|r_b1_5|Рассказ|The Umbrella|Зонт
+It was raining hard when Clara came out of the theatre. She had forgotten her umbrella, and the last bus was leaving in five minutes. A man in a long grey coat was standing by the door. He looked at her, then held out his own umbrella.
+"Take it," he said. "I live just around the corner."
+"But how will I give it back to you?" asked Clara.
+"You won't need to. Just give it to somebody else one day."
+Clara caught her bus. For weeks the umbrella stood in her hall, and every time she saw it she felt a little guilty. It was a good umbrella, with a wooden handle and the letters "R.M." on it.
+In November she was waiting at a station when the rain started. A student next to her was trying to protect his laptop with a newspaper. Clara smiled and gave him the umbrella. She repeated the man's words exactly.
+Two years later, Clara was having coffee in another city when a girl walked in, shook the rain off her umbrella and left it by the door. It had a wooden handle. Clara didn't need to look at the letters, but she did anyway.
+~to hold out = протянуть
+~guilty = виноватый
+~a handle = ручка
+~to protect = защищать
+? What did the man ask Clara to do? | Give the umbrella to someone else | Return it the next day | Buy a new one || Just give it to somebody else one day.
+? Why did Clara feel guilty? | She still had the umbrella | She had stolen it | She had broken it || Every time she saw it she felt a little guilty.
+? Why did the student need help? | He wanted to protect his laptop | He had missed his train | He was ill || …trying to protect his laptop with a newspaper.
+? What do we understand at the end? | The umbrella was still travelling between people | The girl was the man's daughter | Clara had lost the umbrella || It had a wooden handle… She did look at the letters anyway.
+#B1|r_b1_6|Статья|The Café Where Things Get Fixed|Кафе, где чинят вещи
+What do you do when your toaster stops working? Most people throw it away and buy a new one. But in many towns there is now another choice: a repair café.
+A repair café is not really a café, although there is usually coffee and cake. It is a meeting where volunteers help you mend broken things for free. You can bring a lamp, a pair of jeans, a bicycle or an old radio. You sit down next to somebody who knows how to fix it, and you do it together.
+The idea started in Amsterdam in 2009. Martine Postma, a journalist, was worried about how much we throw away. She organised the first meeting in a theatre, and it was so successful that people in other countries soon began to copy it. Today there are thousands of repair cafés around the world.
+Not everything can be saved. Some modern products are made so that they are almost impossible to open. But visitors say that they go home with something more important than a working toaster: they have learned that broken does not always mean finished.
+~to mend, to fix = чинить
+~a volunteer = волонтёр
+~to throw away = выбрасывать
+~successful = успешный
+? What happens at a repair café? | Volunteers help people fix things | People sell old things | People buy cheap toasters || Volunteers help you mend broken things for free.
+? Why did Martine Postma start the idea? | She was worried about waste | She wanted to open a café | Her toaster was broken || …was worried about how much we throw away.
+? What problem do some modern products have? | They are very hard to open | They are too heavy | They are too cheap || They are almost impossible to open.
+? What do visitors learn? | Broken things can often be saved | New things are better | Repairs cost a lot || Broken does not always mean finished.
+#B1|r_b1_7|Новость|Village Shop Saved by Its Customers|Покупатели спасли деревенский магазин
+When the owners of the only shop in a small village decided to retire, nobody wanted to buy the business. It looked as if the shop would close, and the nearest supermarket was twenty kilometres away.
+"My first thought was about my neighbour," says Helen Price, a retired nurse. "She is eighty-six and she doesn't drive. For her the shop isn't just a shop. It's where she talks to people."
+Helen called a meeting, and almost a hundred people came. They agreed to buy the shop together. Each family paid what it could, from ten pounds to a thousand. In four months they collected enough money.
+Now the shop has one paid manager and thirty volunteers, who each work for three hours a week. They have added a small post office and a table with free coffee. Surprisingly, the shop is making more money than before. "People buy more," explains the manager, "because it belongs to them."
+Three other villages have already asked Helen for advice.
+~to retire = уйти на пенсию
+~the owner = владелец
+~to belong to = принадлежать
+~advice = совет
+? Why was the shop going to close? | The owners were retiring | It had too few customers | A supermarket opened nearby || The owners… decided to retire, nobody wanted to buy the business.
+? Why was the shop important for Helen's neighbour? | She could talk to people there | She worked there | It was very cheap || It's where she talks to people.
+? How did the village get the money? | Families paid what they could | A bank gave it | The owners helped || Each family paid what it could.
+? Why do people buy more now? | They feel the shop is theirs | Prices are lower | The coffee is good || Because it belongs to them.
+#B1|r_b1_8|Статья|Why Do We Yawn?|Почему мы зеваем?
+You are probably going to yawn while you are reading this. Just thinking about yawning can make people do it. But why does it happen?
+For a long time people believed that we yawn because we need more oxygen. It sounds logical, but experiments have shown that it is not true. When scientists gave people extra oxygen, they yawned just as often.
+Another idea is that yawning cools the brain. When we open our mouths wide, cool air comes in and more blood moves through the head. In some studies, people yawned less when they held something cold against their foreheads. However, not all scientists agree with this explanation.
+The strangest thing is that yawning is catching. If one person starts, others often follow. Dogs sometimes yawn after their owners do. Small children, however, do not usually "catch" yawns until they are about four years old. Some researchers think this is because the ability to understand other people's feelings develops at about the same age, but this is still being discussed.
+So if somebody yawns while you are talking, don't be offended. Perhaps they just understand you very well.
+~to yawn = зевать
+~oxygen = кислород
+~a forehead = лоб
+~catching = заразительный
+~to be offended = обижаться
+? What did the oxygen experiments show? | Extra oxygen didn't change yawning | People need more oxygen | Yawning is dangerous || When scientists gave people extra oxygen, they yawned just as often.
+? What made people yawn less in some studies? | Something cold on the forehead | More sleep | Loud music || People yawned less when they held something cold against their foreheads.
+? What is true about small children? | They don't usually catch yawns | They yawn more than adults | They never yawn || Small children do not usually "catch" yawns until they are about four.
+? What does the writer say about the explanations? | Scientists still don't agree | Everything is clear now | Nobody has studied it || Not all scientists agree… this is still being discussed.
+#B1|r_b1_9|Рассказ|The Interview|Собеседование
+Marek arrived for his job interview forty minutes early, so he decided to wait in a café opposite the office. The place was full, and the waiter had clearly lost control. An elderly man at the next table had been waiting for ages.
+"Excuse me," the man said to Marek. "Do you work here?"
+Marek was wearing a white shirt and black trousers. He opened his mouth to say no, but then he saw the waiter's tired face. "What would you like?" he asked.
+For the next quarter of an hour he carried cups, cleaned tables and made two people laugh. The waiter kept saying, "I don't know who you are, but thank you." Then Marek looked at the clock, ran across the street and arrived at the office with coffee on his sleeve.
+"I'm so sorry about my shirt," he began. "I was helping in the café, and…"
+The woman behind the desk held up her hand. "I know," she said. "I was sitting by the window. We can teach you to use our computer system. We can't teach people to do what you did this morning." She smiled. "Shall we talk about when you can start?"
+~elderly = пожилой
+~for ages = очень долго
+~a sleeve = рукав
+~opposite = напротив
+? Why did the man think Marek worked in the café? | Because of his clothes | Because he was carrying cups | Because he was smiling || Marek was wearing a white shirt and black trousers.
+? Why did Marek help? | He saw that the waiter was tired | He needed the money | He was bored || He saw the waiter's tired face.
+? How did the woman know about it? | She was in the café too | The waiter called her | Marek told her everything || I was sitting by the window.
+? What will probably happen next? | Marek will get the job | Marek will work in the café | Marek will have another interview || Shall we talk about when you can start?
+#B1|r_b1_10|Статья|Living on a Boat|Жизнь на лодке
+Two years ago Sofia and James sold most of their things and moved onto a narrow boat. It is eighteen metres long but only two metres wide. "When we have guests, somebody has to stand," says Sofia.
+They made the decision because they couldn't afford a flat in London. Now their home moves. They are not allowed to stay in one place for more than two weeks, so every other Sunday they start the engine and look for a new neighbourhood.
+Friends often imagine a romantic life, and sometimes it is. In summer they have breakfast with ducks. But there is another side. In winter they have to carry coal and fill the water tank before it freezes. If they forget to buy milk, the shop may be an hour away on foot.
+"You learn how much water you really use," says James. "You also learn how to have an argument in a very small space." Would they go back to an ordinary flat? They look at each other for a moment. "Maybe when we're seventy," says Sofia. "Ask us again in January."
+~narrow = узкий
+~can't afford = не могут себе позволить
+~coal = уголь
+~an argument = спор, ссора
+? Why did they move onto a boat? | A flat was too expensive | They love water | They both work on the river || They couldn't afford a flat in London.
+? How often do they have to move? | At least every two weeks | Every day | Once a year || They are not allowed to stay in one place for more than two weeks.
+? What is difficult in winter? | Carrying coal and getting water | Finding friends | Cooking breakfast || In winter they have to carry coal and fill the water tank before it freezes.
+? What does "Ask us again in January" suggest? | Winter makes them less sure | They will move in January | They love winter most || Зимой жить труднее: ответ может оказаться другим.
+#B1|r_b1_11|Эссе|The Best Teacher I Ever Had|Мой лучший учитель
+Mr Osman was not the kindest teacher in our school. He never told us that our work was wonderful when it wasn't. In fact, the first time he gave back my essay, there was only one sentence at the bottom: "This is what you think I want to hear. What do you think?"
+I was fifteen, and I was angry for a week. Then I wrote the essay again. It was shorter, and I was sure he would hate it, because I had disagreed with him. He gave me the highest mark in the class.
+What made him special was that he listened. If you said something in his lesson, he might use it three weeks later: "As Lena told us in March…" You suddenly felt that your words had weight.
+I have forgotten most of the dates and names he taught us. But whenever I write something today, a letter or a report, I still hear his question. I think that is the difference between a good teacher and a great one. A good teacher gives you answers. A great one leaves you with a question that you never stop asking.
+~a mark = оценка
+~to disagree = не соглашаться
+~weight = вес
+~whenever = каждый раз, когда
+? What was wrong with the first essay? | It didn't show the writer's own opinion | It was too short | It had many spelling mistakes || This is what you think I want to hear. What do you think?
+? Why was the writer sure he would hate the second essay? | She had disagreed with him | She had copied it | It was late || …because I had disagreed with him.
+? What made Mr Osman special? | He really listened to students | He was very kind | He gave high marks || What made him special was that he listened.
+? According to the writer, what does a great teacher leave you with? | A question | A lot of facts | Good marks || A great one leaves you with a question that you never stop asking.
+#B2|r_b2_5|Статья|The Hidden Cost of Fast Fashion|Скрытая цена быстрой моды
+A T-shirt that costs less than a sandwich ought to make us suspicious. Somebody grew the cotton, spun it, dyed it, cut it, sewed it and shipped it halfway around the world. If the final price is a few pounds, someone along that chain has been paid very little, or some of the costs have been left out of the bill.
+Water is one of those costs. Producing the cotton for a single T-shirt is commonly estimated to take around 2,700 litres, roughly what one person drinks in two and a half years. The dyes are another. Where factories are poorly controlled, waste water ends up in rivers that people depend on.
+Defenders of the industry point out that it employs millions of people, many of them women with few alternatives, and that boycotts may hurt precisely those workers. It is a fair objection. Yet it assumes that the only choice is between bad jobs and no jobs, when campaigners are asking for something else: slightly higher prices, longer contracts and factories that inspectors can actually visit.
+What can an individual do? Less than advertisers of "green" collections would like us to believe, but more than nothing. The most sustainable garment is usually the one already hanging in your wardrobe. Wearing it for another year requires no new technology at all, merely a small act of resistance to the feeling that you need something new.
+~suspicious = подозрительный
+~to dye = красить (ткань)
+~a chain = цепочка
+~an objection = возражение
+~sustainable = экологичный
+? What does the low price of a T-shirt suggest? | Some costs are hidden or someone is underpaid | Cotton is easy to grow | Shops lose money || Someone along that chain has been paid very little, or some of the costs have been left out.
+? What do defenders of the industry argue? | Boycotts may harm workers | Clothes are too expensive | Water use is a myth || Boycotts may hurt precisely those workers.
+? What does the writer think is wrong with this argument? | It ignores a third option | It is based on false numbers | It comes from factory owners || It assumes that the only choice is between bad jobs and no jobs.
+? What does the writer recommend? | Wearing what you already own for longer | Buying "green" collections | Avoiding cotton completely || The most sustainable garment is usually the one already hanging in your wardrobe.
+#B2|r_b2_6|Рассказ|The Night Shift|Ночная смена
+Nobody chooses the night shift at an airport information desk, or so my colleagues believed. I chose it. At three in the morning people stop pretending.
+There was the businessman who had missed his daughter's birthday because of fog, and who bought a stuffed giraffe so large that it needed its own seat. There was the couple who had been arguing since midnight and who, when their flight was finally cancelled, sat down on the floor and shared a packet of crisps like teenagers.
+And there was the old woman with no luggage. She came on Thursdays, always neatly dressed, and asked me when the flight from Lisbon would land. For months I simply told her. Then one night there was no flight from Lisbon, and I had to say so.
+"Oh, I know, dear," she said. "It hasn't come on Thursdays since 1998. My husband used to be on it." She straightened her gloves. "But you have such a nice way of checking."
+I have a day job now, with a window and a proper lunch break. It is better in every way that can be measured. Still, on Thursdays, when I can't sleep, I look up arrivals from Lisbon. I would hate for someone to ask and for nobody to know.
+~a shift = смена
+~to pretend = притворяться
+~fog = туман
+~to straighten = поправлять
+? Why did the narrator like the night shift? | People were more genuine at night | The pay was better | There was less work || At three in the morning people stop pretending.
+? Why did the old woman really come? | To keep a memory of her husband alive | To meet her husband | To buy a ticket || My husband used to be on it.
+? What did she already know? | The flight no longer came on that day | The narrator was leaving | Her husband was late || It hasn't come on Thursdays since 1998.
+? What does the ending show? | The narrator was deeply touched by her | The narrator wants to fly to Lisbon | The narrator hates the new job || I would hate for someone to ask and for nobody to know.
+#B2|r_b2_7|Статья|Can Cities Learn to Be Quiet?|Могут ли города научиться тишине?
+We complain about dirty air, and rightly so, but noise is a form of pollution that we tend to accept as the price of city life. Perhaps we shouldn't. Long-term exposure to traffic noise has been linked not only to poor sleep but also to a higher risk of heart disease. The body, it seems, goes on listening even when the mind has stopped noticing.
+Some cities have begun to act. Paris has tested roadside devices that photograph vehicles which are too loud, much as speed cameras catch drivers who are too fast. Elsewhere, engineers have laid asphalt with tiny holes that absorb the sound of tyres. The simplest measure is also the most effective: at thirty kilometres an hour, a street is noticeably quieter than at fifty.
+Not everyone is enthusiastic. Delivery companies worry about time, and motorcyclists feel they have been singled out. There is a subtler objection too. A completely silent city would be unpleasant, even frightening. Markets, playgrounds and street musicians are noisy, yet few of us would want to lose them.
+The goal, then, is not silence but choice. A good city would let us hear a conversation across a café table, a blackbird in the evening and, now and then, nothing whatsoever.
+~exposure to = воздействие
+~to absorb = поглощать
+~to be singled out = быть выделенным (несправедливо)
+~a blackbird = чёрный дрозд
+? What does the first paragraph suggest? | Noise affects us even if we don't notice it | Noise is less serious than dirty air | People complain too much || The body goes on listening even when the mind has stopped noticing.
+? What do the devices in Paris do? | Photograph vehicles that are too loud | Measure speed | Absorb sound || …photograph vehicles which are too loud.
+? Which measure is described as the most effective? | Lower speed | Special asphalt | Banning motorcycles || The simplest measure is also the most effective: at thirty kilometres an hour…
+? What is the writer's conclusion? | People should be able to choose between noise and quiet | Cities must become silent | Noise can't be reduced || The goal, then, is not silence but choice.
+#C1|r_c1_4|Статья|The Paradox of Choice Revisited|Ещё раз о парадоксе выбора
+Few findings in psychology have travelled as well as the jam study. Shoppers offered twenty-four varieties of jam, we were told, were far less likely to buy any than those offered six. The moral wrote itself: too much choice paralyses us. It has since been invoked to justify everything from shorter menus to simpler pension plans.
+The difficulty is that the effect has proved rather elusive. When researchers pooled dozens of comparable experiments in 2010, the average effect of having more options turned out to be close to zero. In some studies abundance put people off; in others it did precisely the opposite. The original result was not necessarily wrong, but it was plainly not a law of nature.
+Later work suggests that the question had been badly framed. What matters is not so much the number of options as the circumstances in which we meet them: whether they are arranged sensibly, whether we already know what we like, and whether we expect to have to justify our decision afterwards. An enthusiast in a record shop is not paralysed by ten thousand albums. He is in paradise.
+There is a lesson here that has little to do with jam. We are drawn to findings that flatter a suspicion we already hold, in this case that modern life has become absurdly complicated. A claim that feels true at once deserves not less scrutiny but more.
+~elusive = неуловимый
+~to pool = объединять (данные)
+~abundance = изобилие
+~scrutiny = тщательная проверка
+~to flatter = льстить
+? What does the writer say about the jam study? | Its result doesn't hold as a general rule | It was a deliberate fraud | It has been fully confirmed || It was plainly not a law of nature.
+? What did the 2010 analysis find? | On average, almost no effect | A very strong effect | More options always increase sales || The average effect… turned out to be close to zero.
+? Why is the record shop mentioned? | To show that knowledge changes how we experience choice | To criticise collectors | To prove that music is addictive || Важны обстоятельства: знаток не теряется среди десяти тысяч альбомов.
+? What is the broader lesson? | Be especially critical of claims that feel obviously true | Modern life is too complicated | Avoid psychology || A claim that feels true at once deserves not less scrutiny but more.
+#C1|r_c1_5|Рассказ|The Piano Tuner|Настройщик пианино
+My grandmother's piano had not been tuned since her death, and I had no intention of keeping it. I called the tuner only because the buyer had insisted.
+He was a slight man with an old leather case, and he struck a single note before he had even taken off his coat. "Who played this?" he asked.
+"My grandmother. Badly, I'm afraid."
+He played a few chords, wincing, then opened the lid and peered in as a doctor might peer into a throat. "Not badly," he said after a while. "Softly. Look here: the felt is worn almost through in the middle octaves, but only on the surface. That comes from years of playing very quietly." He glanced round the flat. "Thin walls?"
+I looked at the wall behind which, for eleven years, I had slept as a child whenever my parents were working nights. I had always believed that my grandmother gave up the piano when I came to live with her. She had said as much. She had never told me that she went on playing once I was asleep, so softly that it left no trace except this one.
+The tuner worked for two hours. When he had finished, he asked where the instrument was going. I heard myself say that it wasn't going anywhere, and that I would, if he had the time, be grateful for the name of a teacher.
+~to tune = настраивать (инструмент)
+~to wince = морщиться
+~felt = войлок
+~worn = изношенный
+~a trace = след
+? Why did the narrator call the tuner? | The buyer required it | She wanted to learn to play | The piano was broken || I called the tuner only because the buyer had insisted.
+? What does the tuner deduce from the felt? | The piano was played very quietly for years | It was never used | It was played by a professional || That comes from years of playing very quietly.
+? What had the narrator wrongly believed? | That her grandmother had stopped playing | That the piano was valuable | That the walls were thick || I had always believed that my grandmother gave up the piano when I came to live with her.
+? How does the narrator change? | She decides to keep the piano and learn | She raises the price | She apologises to the buyer || It wasn't going anywhere… the name of a teacher.
+#C2|r_c2_4|Эссе|On Keeping a Diary Badly|О том, как плохо вести дневник
+I have kept a diary for thirty years, in the sense in which one might be said to keep a dog that has long since run away. There are eleven notebooks. Not one is finished. Most open with a resolution, proceed briskly for a fortnight and then peter out in a list of groceries.
+For years I took this as evidence of a defective character. Real diarists, I supposed, sat down nightly by lamplight and rendered an account of themselves. Only lately, leafing through the wreckage in search of a date, did it occur to me that the gaps were the most truthful part. I had written when I was bored, lovelorn or abroad. Where nothing is recorded, I had, by and large, been too happy or too busy to notice that anything needed recording.
+It follows that anyone reconstructing me from these pages would arrive at a melancholy, much-travelled person with an inexplicable interest in onions. The portrait would be scrupulously sourced and wholly wrong. One wonders how many of the dead we have maligned in just this way, mistaking what they troubled to write down for what they were.
+I do not propose to reform. I have bought a twelfth notebook, and have so far confined myself to the first page, on which I have written the date and, after some thought, "Nothing to report." I can think of few happier sentences.
+~to peter out = сойти на нет
+~wreckage = обломки
+~lovelorn = страдающий от любви
+~scrupulously = скрупулёзно
+~to malign = оговаривать, очернять
+? What does the comparison with a dog imply? | The diary has hardly been kept at all | The author loves animals | The diary was lost || …a dog that has long since run away.
+? What do the gaps in the diaries reveal? | Periods of happiness or activity | Laziness | Lost notebooks || I had been too happy or too busy to notice that anything needed recording.
+? What is the warning for historians? | Written records may give a false picture of a person | Diaries are usually forged | Dates are often wrong || Scrupulously sourced and wholly wrong… mistaking what they troubled to write down for what they were.
+? Why is "Nothing to report" a happy sentence? | By his logic, silence means a good life | He is glad to have finished | He dislikes writing || Пробелы в дневнике приходились на счастливое время.
